@@ -1,0 +1,448 @@
+"","SpeciesCode","ScientificName","CommonName","Family","Group","SortSeq","synonymOf","GrowthHabitCode","Duration","Stabilizing","Invasive","Group2","Order"
+"3","ABCO","Abies concolor","white fir","Pinaceae","",NA,"ABCO",1,"Perennial",FALSE,FALSE,"",158
+"9","ABFR2","Abronia fragrans","snowball sand verbena","Nyctaginaceae","",NA,"ABFR2",5,"Perennial",FALSE,FALSE,"",3530
+"38","ACMI2","Achillea millefolium","common yarrow","Asteraceae","",NA,"ACMI2",5,"Perennial",FALSE,FALSE,"",475
+"44","ACHY","Achnatherum hymenoides","Indian ricegrass","Poaceae","",NA,"ACHY",6,"Perennial",FALSE,FALSE,"",5368
+"45","ACLE9","Achnatherum lettermanii","Letterman's needlegrass","Poaceae","",NA,"ACLE9",6,"Perennial",FALSE,FALSE,"",5369
+"50","ACRO7","Achnatherum robustum","sleepygrass","Poaceae","",NA,"ACRO7",6,"Perennial",FALSE,FALSE,"",5374
+"51","ACSC11","Achnatherum scribneri","Scribner needlegrass","Poaceae","",NA,"ACSC11",6,"Perennial",FALSE,FALSE,"",5375
+"129","AGCR","Agropyron cristatum","crested wheatgrass","Poaceae","",NA,"AGCR",6,"Perennial",FALSE,FALSE,"",5381
+"165","ALPI2","Aliciella pinnatifida","sticky gilia","Polemoniaceae","",NA,"ALPI2",5,"Annual",FALSE,FALSE,"",3977
+"183","ALCE2","Allium cernuum","nodding onion","Alliaceae","",NA,"ALCE2",5,"Perennial",FALSE,FALSE,"",4946
+"198","ALPA14","Almutaster pauciflorus","alkali marsh aster","Asteraceae","",NA,"ALPA14",5,"Perennial",FALSE,FALSE,"",504
+"220","AMAL","Amaranthus albus","prostrate pigweed","Amaranthaceae","",NA,"AMAL",5,"Annual",FALSE,FALSE,"",219
+"222","AMBL","Amaranthus blitoides","mat amaranth","Amaranthaceae","",NA,"AMBL",5,"Annual",FALSE,FALSE,"",221
+"228","AMHY","Amaranthus hybridus","slim amaranth","Amaranthaceae","",NA,"AMHY",5,"Annual",FALSE,FALSE,"",227
+"242","AMDI5","Amauriopsis dissecta","ragleaf bahia","Asteraceae","",NA,"BADI",5,"Perennial",FALSE,FALSE,"",507
+"245","AMAC2","Ambrosia acanthicarpa","flatspine bur ragweed","Asteraceae","",NA,"AMAC2",5,"Annual",FALSE,FALSE,"",510
+"246","AMAR2","Ambrosia artemisiifolia","annual ragweed","Asteraceae","",NA,"AMAR2",5,"Annual",FALSE,FALSE,"",511
+"247","AMARE","Ambrosia artemisiifolia var. elatior","annual ragweed","Asteraceae","",NA,"AMARE",NA,"",FALSE,FALSE,"",512
+"258","AMUT","Amelanchier utahensis","Utah serviceberry","Rosaceae","",NA,"AMUT",2,"Perennial",FALSE,FALSE,"",4387
+"300","ANOC2","Androsace occidentalis","western rockjasmine","Primulaceae","",NA,"ANOC2",5,"Annual",FALSE,FALSE,"",4245
+"301","ANSE4","Androsace septentrionalis","pygmyflower rockjasmine","Primulaceae","",NA,"ANSE4",5,"Annual",FALSE,FALSE,"",4246
+"323","ANTEN","Antennaria","pussytoes","Asteraceae","",NA,"ANTEN",5,"Perennial",FALSE,FALSE,"",525
+"326","ANMA5","Antennaria marginata","whitemargin pussytoes","Asteraceae","",NA,"ANMA5",5,"Perennial",FALSE,FALSE,"",528
+"328","ANMI3","Antennaria microphylla","littleleaf pussytoes","Asteraceae","",NA,"ANMI3",5,"Perennial",FALSE,FALSE,"",530
+"330","ANRO2","Antennaria rosea","rosy pussytoes","Asteraceae","",NA,"ANRO2",5,"Perennial",FALSE,FALSE,"",532
+"334","ANRO3","Antennaria rosulata","Kaibab pussytoes","Asteraceae","",NA,"ANRO3",5,"Perennial",FALSE,FALSE,"",536
+"430","ARIST","Aristida","threeawn","Poaceae","",NA,"ARIST",6,"Perennial",FALSE,FALSE,"",5412
+"439","ARPU9","Aristida purpurea","purple threeawn","Poaceae","",NA,"ARPU9",6,"Perennial",FALSE,FALSE,"",5421
+"461","ARFU3","Arnica fulgens","foothill arnica","Asteraceae","",NA,"ARFU3",5,"Perennial",FALSE,FALSE,"",555
+"465","ARTEM","Artemisia","sagebrush","Asteraceae","",NA,"ARTEM",2,"Perennial",FALSE,FALSE,"",557
+"466","ARBI2","Artemisia biennis","biennial wormwood","Asteraceae","",NA,"ARBI2",5,"Perennial",FALSE,FALSE,"",558
+"467","ARBI3","Artemisia bigelovii","Bigelow sage","Asteraceae","",NA,"ARBI3",2,"Perennial",FALSE,FALSE,"",559
+"473","ARCA14","Artemisia carruthii","Carruth's sagewort","Asteraceae","",NA,"ARCA14",5,"Perennial",FALSE,FALSE,"",565
+"476","ARDR4","Artemisia dracunculus","tarragon","Asteraceae","",NA,"ARDR4",5,"Perennial",FALSE,FALSE,"",568
+"477","ARFI2","Artemisia filifolia","sand sagebrush","Asteraceae","",NA,"ARFI2",2,"Perennial",FALSE,FALSE,"",569
+"478","ARFR3","Artemisia franserioides","ragweed sagebrush","Asteraceae","",NA,"ARFR3",5,"Perennial",FALSE,FALSE,"",570
+"479","ARFR4","Artemisia frigida","prairie sagewort","Asteraceae","",NA,"ARFR4",3,"Perennial",FALSE,FALSE,"",571
+"482","ARLU","Artemisia ludoviciana","white sagebrush","Asteraceae","",NA,"ARLU",5,"Perennial",FALSE,FALSE,"",574
+"488","ARNO4","Artemisia nova","black sagebrush","Asteraceae","",NA,"ARNO4",3,"Perennial",FALSE,FALSE,"",580
+"493","ARTR2","Artemisia tridentata","big sagebrush","Asteraceae","",NA,"ARTR2",2,"Perennial",FALSE,FALSE,"",585
+"495","ARTRV","Artemisia tridentata subsp. vaseyana","mountain big sagebrush","Asteraceae","",NA,"ARTRV",2,"Perennial",FALSE,FALSE,"",587
+"496","ARTRW8","Artemisia tridentata subsp. wyomingensis","Wyoming big sagebrush","Asteraceae","",NA,"ARTRW8",2,"Perennial",FALSE,FALSE,"",588
+"528","ASSP","Asclepias speciosa","showy milkweed","Asclepiadaceae","",NA,"ASSP",5,"Perennial",FALSE,FALSE,"",459
+"546","ASTRA","Astragalus","milkvetch","Fabaceae","",NA,"ASTRA",5,"Annual",FALSE,FALSE,"",2604
+"547","ASAG2","Astragalus agrestis","purple milkvetch","Fabaceae","",NA,"ASAG2",5,"Perennial",FALSE,FALSE,"",2605
+"580","ASCR2","Astragalus crassicarpus","groundplum milkvetch","Fabaceae","",NA,"ASCR2",5,"Perennial",FALSE,FALSE,"",2638
+"586","ASDR3","Astragalus drummondii","Drummond's milkvetch","Fabaceae","",NA,"ASDR3",5,"Perennial",FALSE,FALSE,"",2644
+"595","ASFL2","Astragalus flexuosus","flexile milkvetch","Fabaceae","",NA,"ASFL2",5,"Perennial",FALSE,FALSE,"",2653
+"619","ASKET","Astragalus kentrophyta var. tegetarius","mat milkvetch","Fabaceae","",NA,"ASKET",5,"Perennial",FALSE,FALSE,"",2677
+"622","ASLA27","Astragalus laxmannii","Laxmann's milkvetch","Fabaceae","",NA,"ASLA27",5,"Perennial",FALSE,FALSE,"",2680
+"627","ASLO3","Astragalus lonchocarpus","rushy milkvetch","Fabaceae","",NA,"ASLO3",5,"Perennial",FALSE,FALSE,"",2685
+"675","ASRI2","Astragalus ripleyi","Ripley's milkvetch","Fabaceae","",NA,"ASRI2",5,"Perennial",FALSE,FALSE,"",2733
+"685","ASTE8","Astragalus tephrodes","ashen milkvetch","Fabaceae","",NA,"ASTE8",5,"Perennial",FALSE,FALSE,"",2743
+"710","ATAR2","Atriplex argentea","silverscale saltbush","Chenopodiaceae","",NA,"ATAR2",5,"Annual",FALSE,FALSE,"",2208
+"714","ATCA2","Atriplex canescens","fourwing saltbush","Chenopodiaceae","",NA,"ATCA2",2,"Perennial",FALSE,FALSE,"",2212
+"715","ATCO","Atriplex confertifolia","shadscale saltbush","Chenopodiaceae","",NA,"ATCO",2,"Perennial",FALSE,FALSE,"",2213
+"720","ATGA","Atriplex gardneri","Gardner's saltbush","Chenopodiaceae","",NA,"ATGA",NA,"",FALSE,FALSE,"",2218
+"759","BAWR","Baccharis wrightii","Wright's baccharis","Asteraceae","",NA,"BAWR",2,"Perennial",FALSE,FALSE,"",603
+"774","BAHY","Bassia hyssopifolia","fivehorn smotherweed","Chenopodiaceae","",NA,"BAHY",5,"Annual",FALSE,FALSE,"",2236
+"782","BEFE","Berberis fendleri","Colorado barberry","Berberidaceae","",NA,"BEFE",2,"Perennial",FALSE,FALSE,"",1520
+"823","BLTR","Blepharoneuron tricholepis","pine dropseed","Poaceae","",NA,"BLTR",6,"Perennial",FALSE,FALSE,"",5448
+"831","BOFE","Boechera fendleri","Fendler's rockcress","Brassicaceae","",NA,"ARFEF",5,"Perennial",FALSE,FALSE,"",1676
+"842","BOST4","Boechera stricta","Drummond's rockcress","Brassicaceae","",NA,"ARDR",5,"Perennial",FALSE,FALSE,"",1687
+"852","BOER","Boerhavia erecta","erect spiderling","Nyctaginaceae","",NA,"BOER",5,"Annual",FALSE,FALSE,"",3551
+"903","BOCU","Bouteloua curtipendula","sideoats grama","Poaceae","",NA,"BOCU",6,"Perennial",FALSE,FALSE,"",5468
+"908","BOER4","Bouteloua eriopoda","black grama","Poaceae","",NA,"BOER4",6,"Perennial",FALSE,FALSE,"",5473
+"909","BOGR2","Bouteloua gracilis","blue grama","Poaceae","",NA,"BOGR2",6,"Perennial",FALSE,FALSE,"",5474
+"910","BOHI2","Bouteloua hirsuta","hairy grama","Poaceae","",NA,"BOHI2",6,"Perennial",FALSE,FALSE,"",5475
+"915","BOSI2","Bouteloua simplex","matted grama","Poaceae","",NA,"BOSI2",6,"Perennial",FALSE,FALSE,"",5480
+"924","BRASS2","Brassica","mustard","Brassicaceae","",NA,"BRASS2",5,"Annual",FALSE,FALSE,"",1690
+"935","BRCA3","Brickellia californica","California brickellbush","Asteraceae","",NA,"BRCA3",2,"Perennial",FALSE,FALSE,"",637
+"940","BREUC2","Brickellia eupatorioides var. chlorolepis","false boneset","Asteraceae","",NA,"BREUC2",5,"Perennial",FALSE,FALSE,"",642
+"943","BRGR","Brickellia grandiflora","tasselflower brickellbush","Asteraceae","",NA,"BRGR",5,"Perennial",FALSE,FALSE,"",645
+"967","BRCI2","Bromus ciliatus","fringed brome","Poaceae","",NA,"BRCI2",6,"Perennial",FALSE,FALSE,"",5491
+"974","BRIN2","Bromus inermis","smooth brome","Poaceae","",NA,"BRIN2",6,"Perennial",FALSE,TRUE,"BLM Noxious",5498
+"984","BRTE","Bromus tectorum","cheatgrass","Poaceae","",NA,"BRTE",6,"Annual",FALSE,TRUE,"NM C List",5508
+"1026","CAGU","Calochortus gunnisonii","Gunnison's mariposa lily","Liliaceae","",NA,"CAGU",5,"Perennial",FALSE,FALSE,"",5268
+"1029","CANU3","Calochortus nuttallii","sego lily","Liliaceae","",NA,"CANU3",5,"Perennial",FALSE,FALSE,"",5271
+"1068","CAAC","Carduus acanthoides","spiny plumeless thistle","Asteraceae","",NA,"CAAC",NA,"",FALSE,FALSE,"",666
+"1069","CANU4","Carduus nutans","nodding plumeless thistle","Asteraceae","",NA,"CANU4",5,"Perennial",FALSE,TRUE,"NM C List",667
+"1070","CAREX","Carex","sedge","Cyperaceae","",NA,"CAREX",7,"",FALSE,FALSE,"",4996
+"1095","CADO2","Carex douglasii","Douglas' sedge","Cyperaceae","",NA,"CADO2",7,"Perennial",FALSE,FALSE,"",5021
+"1096","CADU6","Carex duriuscula","needleleaf sedge","Cyperaceae","",NA,"CADU6",7,"Perennial",FALSE,FALSE,"",5022
+"1107","CAGE2","Carex geyeri","Geyer's sedge","Cyperaceae","",NA,"CAGE2",7,"Perennial",FALSE,FALSE,"",5033
+"1136","CAOC2","Carex occidentalis","western sedge","Cyperaceae","",NA,"CAOC2",7,"Perennial",FALSE,FALSE,"",5062
+"1148","CARO5","Carex rossii","Ross' sedge","Cyperaceae","",NA,"CARO5",7,"Perennial",FALSE,FALSE,"",5074
+"1152","CASC12","Carex scopulorum","mountain sedge","Cyperaceae","",NA,"CASC12",NA,"",FALSE,FALSE,"",5078
+"1155","CASI2","Carex simulata","analogue sedge","Cyperaceae","",NA,"CASI2",7,"Perennial",FALSE,FALSE,"",5081
+"1167","CAVA3","Carex vallicola","valley sedge","Cyperaceae","",NA,"CAVA3",7,"Perennial",FALSE,FALSE,"",5093
+"1184","CASTI2","Castilleja","Indian paintbrush","Orobanchaceae","",NA,"CASTI2",5,"Perennial",FALSE,FALSE,"",3722
+"1190","CAIN14","Castilleja integra","wholeleaf Indian paintbrush","Orobanchaceae","",NA,"CAIN14",5,"Perennial",FALSE,FALSE,"",3728
+"1192","CALI4","Castilleja linariifolia","Wyoming Indian paintbrush","Orobanchaceae","",NA,"CALI4",5,"Perennial",FALSE,FALSE,"",3730
+"1268","CEMO2","Cercocarpus montanus","alderleaf mountain mahogany","Rosaceae","",NA,"CEMO2",2,"Perennial",FALSE,FALSE,"",4391
+"1275","CHDO","Chaenactis douglasii","Douglas' dustymaiden","Asteraceae","",NA,"CHDO",5,"Perennial",FALSE,FALSE,"",685
+"1278","CHER2","Chaetopappa ericoides","rose heath","Asteraceae","",NA,"CHER2",3,"Perennial",FALSE,FALSE,"",688
+"1298","CHAMA15","Chamaesyce","sandmat","Euphorbiaceae","",NA,"CHAMA15",5,"Annual",FALSE,FALSE,"",2501
+"1301","CHAL11","Chamaesyce albomarginata","whitemargin sandmat","Euphorbiaceae","",NA,"CHAL11",5,"Perennial",FALSE,FALSE,"",2504
+"1306","CHFE3","Chamaesyce fendleri","Fendler's sandmat","Euphorbiaceae","",NA,"CHFE3",5,"Perennial",FALSE,FALSE,"",2509
+"1323","CHRE4","Chamaesyce revoluta","threadstem sandmat","Euphorbiaceae","",NA,"CHRE4",5,"Annual",FALSE,FALSE,"",2526
+"1324","CHSE4","Chamaesyce serpens","matted sandmat","Euphorbiaceae","",NA,"CHSE4",5,"Annual",FALSE,FALSE,"",2527
+"1325","CHSE6","Chamaesyce serpyllifolia","thymeleaf sandmat","Euphorbiaceae","",NA,"CHSE6",5,"Annual",FALSE,FALSE,"",2528
+"1340","CHFE2","Cheilanthes fendleri","Fendler's lipfern","Pteridaceae","",NA,"CHFE2",5,"Perennial",FALSE,FALSE,"",109
+"1349","CHENO","Chenopodium","goosefoot","Chenopodiaceae","",NA,"CHENO",5,"Perennial",FALSE,FALSE,"",2237
+"1350","CHAL7","Chenopodium album","lambsquarters","Chenopodiaceae","",NA,"CHAL7",5,"Annual",FALSE,FALSE,"",2238
+"1374","CHLE4","Chenopodium leptophyllum","narrowleaf goosefoot","Chenopodiaceae","",NA,"CHLE4",5,"Annual",FALSE,FALSE,"",2262
+"1382","CHWA","Chenopodium watsonii","Watson's goosefoot","Chenopodiaceae","",NA,"CHWA",5,"Annual",FALSE,FALSE,"",2270
+"1411","CHRYS9","Chrysothamnus","rabbitbrush","Asteraceae","",NA,"CHRYS9",NA,"",FALSE,FALSE,"",700
+"1412","CHDE2","Chrysothamnus depressus","longflower rabbitbrush","Asteraceae","",NA,"CHDE2",3,"Perennial",FALSE,FALSE,"",701
+"1413","CHGR6","Chrysothamnus greenei","Greene's rabbitbrush","Asteraceae","",NA,"CHGR6",2,"Perennial",FALSE,FALSE,"",702
+"1414","CHVA2","Chrysothamnus vaseyi","Vasey's rabbitbrush","Asteraceae","",NA,"CHVA2",2,"Perennial",FALSE,FALSE,"",703
+"1415","CHVI8","Chrysothamnus viscidiflorus","yellow rabbitbrush","Asteraceae","",NA,"CHVI8",2,"Perennial",FALSE,FALSE,"",704
+"1442","CIAR4","Cirsium arvense","Canada thistle","Asteraceae","",NA,"CIAR4",5,"Perennial",FALSE,TRUE,"NM A List",715
+"1460","CIVU","Cirsium vulgare","bull thistle","Asteraceae","",NA,"CIVU",5,"Annual",FALSE,TRUE,"NM B List",733
+"1480","CLCO2","Clematis columbiana","rock clematis","Ranunculaceae","",NA,"CLCO2",5,"Perennial",FALSE,FALSE,"",4277
+"1507","COUM","Comandra umbellata","bastard toadflax","Santalaceae","",NA,"COUM",5,"Perennial",FALSE,FALSE,"",4640
+"1538","COCA5","Conyza canadensis","Canadian horseweed","Asteraceae","",NA,"COCA5",5,"Annual",FALSE,FALSE,"",740
+"1555","COWR2","Cordylanthus wrightii","Wright's bird's beak","Orobanchaceae","",NA,"COWR2",5,"Annual",FALSE,FALSE,"",3753
+"1581","COAU2","Corydalis aurea","scrambled eggs","Fumariaceae","",NA,"COAU2",5,"Annual",FALSE,FALSE,"",3089
+"1600","COVI9","Coryphantha vivipara","spinystar","Cactaceae","",NA,"ESVIV",4,"Perennial",FALSE,FALSE,"",1938
+"1646","CRYPT","Cryptantha","cryptantha","Boraginaceae","",NA,"CRYPT",5,"Annual",FALSE,FALSE,"",1552
+"1651","CRCI3","Cryptantha cinerea","James' cryptantha","Boraginaceae","",NA,"CRCI3",5,"Perennial",FALSE,FALSE,"",1557
+"1731","CYIM2","Cylindropuntia imbricata","tree cholla","Cactaceae","",NA,"CYIM2",4,"Perennial",FALSE,FALSE,"",1942
+"1755","CYSP","Cymopterus spellenbergii","Spellenberg's springparsley","Apiaceae","",NA,"CYSP",NA,"",FALSE,FALSE,"",329
+"1812","DACA7","Dalea candida","white prairie clover","Fabaceae","",NA,"DACA7",5,"Perennial",FALSE,FALSE,"",2786
+"1815","DACY","Dalea cylindriceps","Andean prairie clover","Fabaceae","",NA,"DACY",5,"Perennial",FALSE,FALSE,"",2789
+"1819","DAFO","Dalea formosa","featherplume","Fabaceae","",NA,"DAFO",2,"Perennial",FALSE,FALSE,"",2793
+"1823","DAJA","Dalea jamesii","James' prairie clover","Fabaceae","",NA,"DAJA",5,"Perennial",FALSE,FALSE,"",2797
+"1825","DALA3","Dalea lanata","woolly prairie clover","Fabaceae","",NA,"DALA3",5,"Perennial",FALSE,FALSE,"",2799
+"1843","DAVI","Dalea villosa","silky prairie clover","Fabaceae","",NA,"DAVI",5,"Perennial",FALSE,FALSE,"",2817
+"1855","DAPU7","Dasyochloa pulchella","low woollygrass","Poaceae","",NA,"DAPU7",6,"Perennial",FALSE,FALSE,"",5555
+"1898","DEPI","Descurainia pinnata","western tansymustard","Brassicaceae","",NA,"DEPI",5,"Annual",FALSE,FALSE,"",1725
+"1902","DESO2","Descurainia sophia","herb sophia","Brassicaceae","",NA,"DESO2",5,"Annual",FALSE,FALSE,"",1729
+"1952","DIBI8","Dieteria bigelovii","Bigelow's tansyaster","Asteraceae","",NA,"MABI",5,"Perennial",FALSE,FALSE,"",780
+"1954","DICA18","Dieteria canescens","hoary tansyaster","Asteraceae","",NA,"MACA2",5,"Perennial",FALSE,FALSE,"",782
+"1956","DIECANA2","Dieteria canescens var. aristata","hoary tansyaster","Asteraceae","",NA,"MACAA2",5,"Perennial",FALSE,FALSE,"",784
+"1978","DISP","Distichlis spicata","saltgrass","Poaceae","",NA,"DISP",6,"Perennial",FALSE,FALSE,"",5574
+"2033","DYGR","Dysphania graveolens","fetid goosefoot","Chenopodiaceae","",NA,"DYGR",5,"Annual",FALSE,FALSE,"",2282
+"2048","ECCO5","Echinocereus coccineus","scarlet hedgehog cactus","Cactaceae","",NA,"ECCO5",4,"Perennial",FALSE,FALSE,"",1957
+"2061","ECTR","Echinocereus triglochidiatus","kingcup cactus","Cactaceae","",NA,"ECTR",4,"Perennial",FALSE,FALSE,"",1970
+"2062","ECVI2","Echinocereus viridiflorus","nylon hedgehog cactus","Cactaceae","",NA,"ECVI2",4,"Perennial",FALSE,FALSE,"",1971
+"2133","ELEL5","Elymus elymoides","squirreltail","Poaceae","",NA,"ELEL5",6,"Perennial",FALSE,FALSE,"",5595
+"2144","ELSM3","Elymus smithii","western wheatgrass","Poaceae","",NA,"PASM",6,"Perennial",FALSE,FALSE,"",5606
+"2146","ELTR7","Elymus trachycaulus","slender wheatgrass","Poaceae","",NA,"ELTR7",6,"Perennial",FALSE,FALSE,"",5608
+"2166","EPTO","Ephedra torreyana","Torrey's jointfir","Ephedraceae","",NA,"EPTO",2,"Perennial",FALSE,FALSE,"",152
+"2169","EPVI","Ephedra viridis","mormon tea","Ephedraceae","",NA,"EPVI",2,"Perennial",FALSE,FALSE,"",155
+"2180","EPHO","Epilobium hornemannii","Hornemann's willowherb","Onagraceae","",NA,"EPHO",5,"Perennial",FALSE,FALSE,"",3639
+"2226","ERTR3","Eragrostis trichodes","sand lovegrass","Poaceae","",NA,"ERTR3",6,"Perennial",FALSE,FALSE,"",5642
+"2246","ERNA10","Ericameria nauseosa","rubber rabbitbrush","Asteraceae","",NA,"ERNA10",2,"Perennial",FALSE,FALSE,"",802
+"2258","ERPA30","Ericameria parryi","Parry's rabbitbrush","Asteraceae","",NA,"ERPA30",2,"Perennial",FALSE,FALSE,"",814
+"2263","ERIGE2","Erigeron","fleabane","Asteraceae","",NA,"ERIGE2",5,"",FALSE,FALSE,"",819
+"2277","ERCA4","Erigeron canus","hoary fleabane","Asteraceae","",NA,"ERCA4",5,"Perennial",FALSE,FALSE,"",834
+"2284","ERDI4","Erigeron divergens","spreading fleabane","Asteraceae","",NA,"ERDI4",5,"Annual",FALSE,FALSE,"",840
+"2288","EREX4","Erigeron eximius","sprucefir fleabane","Asteraceae","",NA,"EREX4",5,"Perennial",FALSE,FALSE,"",844
+"2289","ERFL","Erigeron flagellaris","trailing fleabane","Asteraceae","",NA,"ERFL",5,"Annual",FALSE,FALSE,"",845
+"2290","ERFO3","Erigeron formosissimus","beautiful fleabane","Asteraceae","",NA,"ERFO3",5,"Perennial",FALSE,FALSE,"",846
+"2293","ERGL2","Erigeron glabellus","streamside fleabane","Asteraceae","",NA,"ERGL2",5,"Perennial",FALSE,FALSE,"",849
+"2308","ERPU9","Erigeron pulcherrimus","basin fleabane","Asteraceae","",NA,"ERPU9",5,"Perennial",FALSE,FALSE,"",864
+"2315","ERSP4","Erigeron speciosus","aspen fleabane","Asteraceae","",NA,"ERSP4",5,"Perennial",FALSE,FALSE,"",871
+"2318","ERSU2","Erigeron subtrinervis","threenerve fleabane","Asteraceae","",NA,"ERSU2",5,"Perennial",FALSE,FALSE,"",874
+"2319","ERITRA","Erigeron tracyi","running fleabane","Asteraceae","",NA,"ERCO28",5,"Annual",FALSE,FALSE,"",875
+"2331","ERIOG","Eriogonum","buckwheat","Polygonaceae","",NA,"ERIOG",5,"Annual",FALSE,FALSE,"",4076
+"2335","ERAL4","Eriogonum alatum","winged buckwheat","Polygonaceae","",NA,"ERAL4",5,"Perennial",FALSE,FALSE,"",4080
+"2338","ERAL11","Eriogonum aliquantum","Cimarron buckwheat","Polygonaceae","",NA,"ERAL11",5,"Annual",FALSE,FALSE,"",4083
+"2339","ERAN4","Eriogonum annuum","annual buckwheat","Polygonaceae","",NA,"ERAN4",5,"Annual",FALSE,FALSE,"",4084
+"2345","ERCE2","Eriogonum cernuum","nodding buckwheat","Polygonaceae","",NA,"ERCE2",5,"Annual",FALSE,FALSE,"",4090
+"2350","ERDE6","Eriogonum deflexum","flatcrown buckwheat","Polygonaceae","",NA,"ERDE6",5,"Annual",FALSE,FALSE,"",4095
+"2360","ERJA","Eriogonum jamesii","James' buckwheat","Polygonaceae","",NA,"ERJA",5,"Perennial",FALSE,FALSE,"",4105
+"2361","ERJAJ","Eriogonum jamesii var. jamesii","James' buckwheat","Polygonaceae","",NA,"ERJAJ",5,"Perennial",FALSE,FALSE,"",4106
+"2370","ERLE10","Eriogonum leptophyllum","slenderleaf buckwheat","Polygonaceae","",NA,"ERLE10",2,"Perennial",FALSE,FALSE,"",4115
+"2375","ERMI4","Eriogonum microthecum","slender buckwheat","Polygonaceae","",NA,"ERMI4",2,"Perennial",FALSE,FALSE,"",4120
+"2382","ERRA3","Eriogonum racemosum","redroot buckwheat","Polygonaceae","",NA,"ERRA3",5,"Perennial",FALSE,FALSE,"",4127
+"2391","ERUM","Eriogonum umbellatum","sulphur-flower buckwheat","Polygonaceae","",NA,"ERUM",5,"Perennial",FALSE,FALSE,"",4136
+"2409","ERNA","Eritrichium nanum","arctic alpine forget-me-not","Boraginaceae","",NA,"ERNA",5,"Perennial",FALSE,FALSE,"",1594
+"2412","ERCI6","Erodium cicutarium","redstem stork's bill","Geraniaceae","",NA,"ERCI6",6,"Annual",FALSE,TRUE,"BLM Noxious",3135
+"2422","ERAS2","Erysimum asperum","western wallflower","Brassicaceae","",NA,"ERAS2",5,"Perennial",FALSE,FALSE,"",1766
+"2423","ERCA14","Erysimum capitatum","sanddune wallflower","Brassicaceae","",NA,"ERCA14",5,"Perennial",FALSE,FALSE,"",1767
+"2494","FAPA","Fallugia paradoxa","Apache plume","Rosaceae","",NA,"FAPA",2,"Perennial",FALSE,FALSE,"",4407
+"2496","FERU","Fendlera rupicola","cliff fendlerbush","Hydrangeaceae","",NA,"FERU",2,"Perennial",FALSE,FALSE,"",3177
+"2508","FEAR2","Festuca arizonica","Arizona fescue","Poaceae","",NA,"FEAR2",6,"Perennial",FALSE,FALSE,"",5656
+"2513","FEEA3","Festuca earlei","Earle's fescue","Poaceae","",NA,"FEEA3",NA,"",FALSE,FALSE,"",5661
+"2515","FEID","Festuca idahoensis","Idaho fescue","Poaceae","",NA,"FEID",6,"Perennial",FALSE,FALSE,"",5663
+"2518","FERU2","Festuca rubra","red fescue","Poaceae","",NA,"FERU2",6,"Perennial",FALSE,FALSE,"",5666
+"2519","FESA","Festuca saximontana","Rocky Mountain fescue","Poaceae","",NA,"FESA",6,"Perennial",FALSE,FALSE,"",5667
+"2521","FETH","Festuca thurberi","Thurber's fescue","Poaceae","",NA,"FETH",6,"Perennial",FALSE,FALSE,"",5669
+"2540","FOPU2","Forestiera pubescens","stretchberry","Oleaceae","",NA,"FOPU2",2,"Perennial",FALSE,FALSE,"",3592
+"2545","FRVE","Fragaria vesca","woodland strawberry","Rosaceae","",NA,"FRVE",5,"Perennial",FALSE,FALSE,"",4409
+"2547","FRVI","Fragaria virginiana","Virginia strawberry","Rosaceae","",NA,"FRVI",5,"Perennial",FALSE,FALSE,"",4411
+"2618","GADI2","Gayophytum diffusum","spreading groundsmoke","Onagraceae","",NA,"GADI2",5,"Annual",FALSE,FALSE,"",3650
+"2644","GEVI2","Geranium viscosissimum","sticky purple geranium","Geraniaceae","",NA,"GEVI2",5,"Perennial",FALSE,FALSE,"",3143
+"2652","GERO2","Geum rossii","Ross' avens","Rosaceae","",NA,"GERO2",5,"Perennial",FALSE,FALSE,"",4418
+"2730","GRHI","Grindelia hirsutula","hairy gumweed","Asteraceae","",NA,"GRHI",5,"Perennial",FALSE,FALSE,"",921
+"2732","GRSQ","Grindelia squarrosa","curlycup gumweed","Asteraceae","",NA,"GRSQ",5,"Perennial",FALSE,FALSE,"",923
+"2743","GUSA2","Gutierrezia sarothrae","broom snakeweed","Asteraceae","",NA,"GUSA2",3,"Perennial",FALSE,FALSE,"",926
+"2754","HACKE","Hackelia","stickseed","Boraginaceae","",NA,"HACKE",NA,"",FALSE,FALSE,"",1596
+"2771","HAGL","Halogeton glomeratus","saltlover","Chenopodiaceae","",NA,"HAGL",5,"Annual",FALSE,TRUE,"NM B List",2287
+"2818","HELIA","Helianthella","helianthella","Asteraceae","",NA,"HELIA",5,"Perennial",FALSE,FALSE,"",947
+"2820","HEPA","Helianthella parryi","Parry's dwarf-sunflower","Asteraceae","",NA,"HEPA",5,"Perennial",FALSE,FALSE,"",949
+"2822","HEUN","Helianthella uniflora","oneflower helianthella","Asteraceae","",NA,"HEUN",5,"Perennial",FALSE,FALSE,"",951
+"2824","HEAN3","Helianthus annuus","common sunflower","Asteraceae","",NA,"HEAN3",5,"Annual",FALSE,FALSE,"",953
+"2847","HEMU3","Heliomeris multiflora","showy goldeneye","Asteraceae","",NA,"HEMU3",5,"Perennial",FALSE,FALSE,"",973
+"2870","HELI6","Hesperidanthus linearifolius","slimleaf plainsmustard","Brassicaceae","",NA,"SCLI12",5,"Perennial",FALSE,FALSE,"",1776
+"2876","HECO26","Hesperostipa comata","needle and thread","Poaceae","",NA,"HECO26",6,"Perennial",FALSE,FALSE,"",5682
+"2879","HENE5","Hesperostipa neomexicana","New Mexico feathergrass","Poaceae","",NA,"HENE5",6,"Perennial",FALSE,FALSE,"",5685
+"2899","HEVI4","Heterotheca villosa","hairy false goldenaster","Asteraceae","",NA,"HEVI4",5,"Perennial",FALSE,FALSE,"",997
+"2912","HEPA11","Heuchera parvifolia","littleleaf alumroot","Saxifragaceae","",NA,"HEPA11",5,"Perennial",FALSE,FALSE,"",4674
+"2951","HODU","Holodiscus dumosus","rockspirea","Rosaceae","",NA,"HODU",2,"Perennial",FALSE,FALSE,"",4424
+"2957","HOJU","Hordeum jubatum","foxtail barley","Poaceae","",NA,"HOJU",6,"Perennial",FALSE,FALSE,"",5701
+"2971","HORU","Houstonia rubra","red bluet","Rubiaceae","",NA,"HORU",5,"Perennial",FALSE,FALSE,"",4566
+"2991","HYFI","Hymenopappus filifolius","fineleaf hymenopappus","Asteraceae","",NA,"HYFI",5,"Perennial",FALSE,FALSE,"",1017
+"2996","HYFL","Hymenopappus flavescens","collegeflower","Asteraceae","",NA,"HYFL",5,"Perennial",FALSE,FALSE,"",1022
+"3000","HYNE","Hymenopappus newberryi","Newberry's hymenopappus","Asteraceae","",NA,"HYNE",5,"Perennial",FALSE,FALSE,"",1026
+"3014","HYOD","Hymenoxys odorata","bitter rubberweed","Asteraceae","",NA,"HYOD",5,"Annual",FALSE,FALSE,"",1040
+"3016","HYRI","Hymenoxys richardsonii","pingue rubberweed","Asteraceae","",NA,"HYRI",5,"Perennial",FALSE,FALSE,"",1042
+"3017","HYRIF","Hymenoxys richardsonii var. floribunda","Colorado rubberweed","Asteraceae","",NA,"HYRIF",5,"Perennial",FALSE,FALSE,"",1043
+"3063","IPAG","Ipomopsis aggregata","scarlet gilia","Polemoniaceae","",NA,"IPAG",5,"Annual",FALSE,FALSE,"",3998
+"3072","IPLA2","Ipomopsis laxiflora","iron ipomopsis","Polemoniaceae","",NA,"IPLA2",5,"Annual",FALSE,FALSE,"",4007
+"3073","IPLO2","Ipomopsis longiflora","flaxflowered ipomopsis","Polemoniaceae","",NA,"IPLO2",5,"Annual",FALSE,FALSE,"",4008
+"3077","IPMA2","Ipomopsis macombii","Macomb's ipomopsis","Polemoniaceae","",NA,"IPMA2",5,"Perennial",FALSE,FALSE,"",4012
+"3078","IPMU3","Ipomopsis multiflora","manyflowered ipomopsis","Polemoniaceae","",NA,"IPMU3",5,"Perennial",FALSE,FALSE,"",4013
+"3090","IRMI","Iris missouriensis","Rocky Mountain iris","Iridaceae","",NA,"IRMI",5,"Perennial",FALSE,FALSE,"",5203
+"3120","JUNCU","Juncus","rush","Juncaceae","",NA,"JUNCU",6,"Perennial",FALSE,FALSE,"",5214
+"3154","JUCO6","Juniperus communis","common juniper","Cupressaceae","",NA,"JUCO6",2,"Perennial",FALSE,FALSE,"",140
+"3158","JUMO","Juniperus monosperma","oneseed juniper","Cupressaceae","",NA,"JUMO",1,"Perennial",FALSE,FALSE,"",144
+"3159","JUOS","Juniperus osteosperma","Utah juniper","Cupressaceae","",NA,"JUOS",1,"Perennial",FALSE,FALSE,"",145
+"3161","JUSC2","Juniperus scopulorum","Rocky Mountain juniper","Cupressaceae","",NA,"JUSC2",1,"Perennial",FALSE,FALSE,"",147
+"3180","KOSC","Kochia scoparia","burningbush","Chenopodiaceae","",NA,"BASC5",5,"Annual",FALSE,TRUE,"BLM Noxious",2290
+"3185","KOMA","Koeleria macrantha","prairie Junegrass","Poaceae","",NA,"KOMA",6,"Perennial",FALSE,FALSE,"",5714
+"3191","KRLA2","Krascheninnikovia lanata","winterfat","Chenopodiaceae","",NA,"KRLA2",2,"Perennial",FALSE,FALSE,"",2292
+"3205","LASE","Lactuca serriola","prickly lettuce","Asteraceae","",NA,"LASE",5,"Annual",FALSE,FALSE,"",1075
+"3217","LAPPU","Lappula","stickseed","Boraginaceae","",NA,"LAPPU",5,"Annual",FALSE,FALSE,"",1606
+"3218","LAOC3","Lappula occidentalis","flatspine stickseed","Boraginaceae","",NA,"LAOC3",5,"Annual",FALSE,FALSE,"",1607
+"3221","LASQ","Lappula squarrosa","European stickseed","Boraginaceae","",NA,"LASQ",5,"Annual",FALSE,FALSE,"",1610
+"3269","LEAL4","Lepidium alyssoides","mesa pepperwort","Brassicaceae","",NA,"LEAL4",5,"Perennial",FALSE,FALSE,"",1786
+"3275","LEDE","Lepidium densiflorum","common pepperweed","Brassicaceae","",NA,"LEDE",5,"Annual",FALSE,FALSE,"",1792
+"3277","LEDR","Lepidium draba","whitetop","Brassicaceae","",NA,"CADR",5,"Perennial",FALSE,TRUE,"NM A List",1794
+"3282","LELA2","Lepidium latifolium","broadleaved pepperweed","Brassicaceae","",NA,"LELA2",5,"Perennial",FALSE,TRUE,"NM B List",1799
+"3283","LEMO2","Lepidium montanum","mountain pepperweed","Brassicaceae","",NA,"LEMO2",5,"Perennial",FALSE,FALSE,"",1800
+"3290","LEVI3","Lepidium virginicum","Virginia pepperweed","Brassicaceae","",NA,"LEVI3",5,"Annual",FALSE,FALSE,"",1807
+"3348","LIPU11","Linanthus pungens","granite prickly phlox","Polemoniaceae","",NA,"LIPU11",5,"Perennial",FALSE,FALSE,"",4027
+"3351","LIVU2","Linaria vulgaris","butter and eggs","Plantaginaceae","",NA,"LIVU2",5,"Perennial",FALSE,TRUE,"NM A List",3847
+"3357","LINUM","Linum","flax","Linaceae","",NA,"LINUM",5,"Annual",FALSE,FALSE,"",3365
+"3359","LIAR3","Linum aristatum","bristle flax","Linaceae","",NA,"LIAR3",5,"Annual",FALSE,FALSE,"",3367
+"3360","LIAU4","Linum australe","southern flax","Linaceae","",NA,"LIAU4",5,"Annual",FALSE,FALSE,"",3368
+"3367","LILE3","Linum lewisii","Lewis flax","Linaceae","",NA,"LILE3",5,"Perennial",FALSE,FALSE,"",3376
+"3394","LIIN2","Lithospermum incisum","narrowleaf stoneseed","Boraginaceae","",NA,"LIIN2",5,"Perennial",FALSE,FALSE,"",1614
+"3396","LIMU3","Lithospermum multiflorum","manyflowered stoneseed","Boraginaceae","",NA,"LIMU3",5,"Perennial",FALSE,FALSE,"",1616
+"3453","LOWR","Lotus wrightii","Wright's deervetch","Fabaceae","",NA,"LOWR",5,"Perennial",FALSE,FALSE,"",2881
+"3459","LUPIN","Lupinus","lupine","Fabaceae","",NA,"LUPIN",5,"Annual",FALSE,FALSE,"",2882
+"3461","LUAR3","Lupinus argenteus","silvery lupine","Fabaceae","",NA,"LUAR3",5,"Perennial",FALSE,FALSE,"",2885
+"3471","LUBR2","Lupinus brevicaulis","shortstem lupine","Fabaceae","",NA,"LUBR2",5,"Annual",FALSE,FALSE,"",2895
+"3472","LUCA","Lupinus caudatus","tailcup lupine","Fabaceae","",NA,"LUCA",5,"Perennial",FALSE,FALSE,"",2896
+"3477","LUKI","Lupinus kingii","King's lupine","Fabaceae","",NA,"LUKI",5,"Annual",FALSE,FALSE,"",2901
+"3486","LUPU","Lupinus pusillus","rusty lupine","Fabaceae","",NA,"LUPU",5,"Annual",FALSE,FALSE,"",2909
+"3489","LUSE4","Lupinus sericeus","silky lupine","Fabaceae","",NA,"LUSE4",5,"Perennial",FALSE,FALSE,"",2912
+"3503","LYPA","Lycium pallidum","pale desert-thorn","Solanaceae","",NA,"LYPA",2,"Perennial",FALSE,FALSE,"",4743
+"3512","LYPH","Lycurus phleoides","common wolfstail","Poaceae","",NA,"LYPH",6,"Perennial",FALSE,FALSE,"",5741
+"3513","LYSE3","Lycurus setosus","bristly wolfstail","Poaceae","",NA,"LYSE3",6,"Perennial",FALSE,FALSE,"",5742
+"3518","LYJU","Lygodesmia juncea","rush skeletonplant","Asteraceae","",NA,"LYJU",5,"Perennial",FALSE,FALSE,"",1117
+"3527","MATA","Machaeranthera tagetina","mesa tansyaster","Asteraceae","",NA,"MATA",5,"Annual",FALSE,FALSE,"",1120
+"3528","MATA2","Machaeranthera tanacetifolia","tanseyleaf tansyaster","Asteraceae","",NA,"MATA2",5,"Annual",FALSE,FALSE,"",1121
+"3564","MAHE2","Mammillaria heyderi","little nipple cactus","Cactaceae","",NA,"MAHE2",4,"Perennial",FALSE,FALSE,"",1995
+"3579","MAVU","Marrubium vulgare","horehound","Lamiaceae","",NA,"MAVU",5,"Perennial",FALSE,TRUE,"BLM Noxious",3291
+"3594","MELU","Medicago lupulina","black medick","Fabaceae","",NA,"MELU",5,"Annual",FALSE,FALSE,"",2923
+"3597","MESA","Medicago sativa","alfalfa","Fabaceae","",NA,"MESA",5,"Perennial",FALSE,FALSE,"",2926
+"3611","MEIN2","Melilotus indicus","annual yellow sweetclover","Fabaceae","",NA,"MEIN2",5,"Annual",FALSE,FALSE,"",2929
+"3619","MEAR4","Mentha arvensis","wild mint","Lamiaceae","",NA,"MEAR4",5,"Perennial",FALSE,FALSE,"",3293
+"3622","MENTZ","Mentzelia","blazingstar","Loasaceae","",NA,"MENTZ",5,"Perennial",FALSE,FALSE,"",3388
+"3623","MEAL6","Mentzelia albicaulis","whitestem blazingstar","Loasaceae","",NA,"MEAL6",5,"Annual",FALSE,FALSE,"",3389
+"3632","MELA","Mentzelia laciniata","cutleaf blazingstar","Loasaceae","",NA,"MELA",5,"Perennial",FALSE,FALSE,"",3398
+"3638","MEMU3","Mentzelia multiflora","Adonis blazingstar","Loasaceae","",NA,"MEMU3",5,"Perennial",FALSE,FALSE,"",3404
+"3661","MELA3","Mertensia lanceolata","prairie bluebells","Boraginaceae","",NA,"MELA3",5,"Perennial",FALSE,FALSE,"",1628
+"3714","MILI3","Mirabilis linearis","narrowleaf four o'clock","Nyctaginaceae","",NA,"MILI3",5,"Perennial",FALSE,FALSE,"",3569
+"3720","MIMU","Mirabilis multiflora","Colorado four o'clock","Nyctaginaceae","",NA,"MIMU",5,"Perennial",FALSE,FALSE,"",3575
+"3767","MUHLE","Muhlenbergia","muhly","Poaceae","",NA,"MUHLE",6,"Perennial",FALSE,FALSE,"",5750
+"3770","MUAR2","Muhlenbergia arenicola","sand muhly","Poaceae","",NA,"MUAR2",6,"Perennial",FALSE,FALSE,"",5753
+"3773","MUAS","Muhlenbergia asperifolia","scratchgrass","Poaceae","",NA,"MUAS",6,"Perennial",FALSE,FALSE,"",5756
+"3781","MUFI2","Muhlenbergia filiformis","pullup muhly","Poaceae","",NA,"MUFI2",6,"Annual",FALSE,FALSE,"",5764
+"3789","MUMO","Muhlenbergia montana","mountain muhly","Poaceae","",NA,"MUMO",6,"Perennial",FALSE,FALSE,"",5772
+"3793","MUPO2","Muhlenbergia porteri","bush muhly","Poaceae","",NA,"MUPO2",6,"Perennial",FALSE,FALSE,"",5776
+"3794","MUPU2","Muhlenbergia pungens","sandhill muhly","Poaceae","",NA,"MUPU2",6,"Perennial",FALSE,FALSE,"",5777
+"3795","MURA","Muhlenbergia racemosa","marsh muhly","Poaceae","",NA,"MURA",6,"Perennial",FALSE,FALSE,"",5778
+"3807","MUTH","Muhlenbergia thurberi","Thurber's muhly","Poaceae","",NA,"MUTH",6,"Perennial",FALSE,FALSE,"",5790
+"3808","MUTO2","Muhlenbergia torreyi","ring muhly","Poaceae","",NA,"MUTO2",6,"Perennial",FALSE,FALSE,"",5791
+"3814","MUSQ3","Munroa squarrosa","false buffalograss","Poaceae","",NA,"MUSQ3",6,"Annual",FALSE,FALSE,"",5796
+"3853","NELI2","Neoparrya lithophila","Bill's neoparrya","Apiaceae","",NA,"NELI2",NA,"",FALSE,FALSE,"",370
+"3855","NECA2","Nepeta cataria","catnip","Lamiaceae","",NA,"NECA2",5,"Perennial",FALSE,FALSE,"",3310
+"3863","NIAT","Nicotiana attenuata","coyote tobacco","Solanaceae","",NA,"NIAT",5,"Perennial",FALSE,FALSE,"",4746
+"3890","OENOT","Oenothera","evening primrose","Onagraceae","",NA,"OENOT",5,"Annual",FALSE,FALSE,"",3658
+"3891","OEAL","Oenothera albicaulis","whitest evening primrose","Onagraceae","",NA,"OEAL",5,"Annual",FALSE,FALSE,"",3661
+"3897","OECA10","Oenothera caespitosa","tufted evening primrose","Onagraceae","",NA,"OECA10",5,"Perennial",FALSE,FALSE,"",3660
+"3904","OECO","Oenothera coloradensis","Colorado beeblossom","Onagraceae","",NA,"OECO",NA,"",FALSE,FALSE,"",3673
+"3906","OECO2","Oenothera coronopifolia","crownleaf evening primrose","Onagraceae","",NA,"OECO2",5,"Perennial",FALSE,FALSE,"",3675
+"3911","OEFL","Oenothera flava","yellow evening primrose","Onagraceae","",NA,"OEFL",5,"Perennial",FALSE,FALSE,"",3680
+"3939","OESU3","Oenothera suffrutescens","scarlet beeblossom","Onagraceae","",NA,"OESU3",5,"Perennial",FALSE,FALSE,"",3708
+"3950","ONVI","Onobrychis viciifolia","sainfoin","Fabaceae","",NA,"ONVI",5,"Perennial",FALSE,FALSE,"",2944
+"3955","OPUNT","Opuntia","pricklypear","Cactaceae","",NA,"OPUNT",4,"Perennial",FALSE,FALSE,"",2003
+"3966","OPPO","Opuntia polyacantha","plains pricklypear","Cactaceae","",NA,"OPPO",4,"Perennial",FALSE,FALSE,"",2014
+"3970","OPTO3","Opuntia tortispina","twistspine pricklypear","Cactaceae","",NA,"OPMAM3",4,"Perennial",FALSE,FALSE,"",2018
+"3977","ORFA","Orobanche fasciculata","clustered broomrape","Orobanchaceae","",NA,"ORFA",5,"Annual",FALSE,FALSE,"",3760
+"3978","ORLU","Orobanche ludoviciana","Louisiana broomrape","Orobanchaceae","",NA,"ORLU",5,"Annual",FALSE,FALSE,"",3761
+"3987","ORLU2","Orthocarpus luteus","yellow owl's-clover","Orobanchaceae","",NA,"ORLU2",5,"Annual",FALSE,FALSE,"",3766
+"3988","ORPU2","Orthocarpus purpureo-albus","purplewhite owl's-clover","Orobanchaceae","",NA,"ORPU2",5,"Annual",FALSE,FALSE,"",3767
+"4013","OXYTR","Oxytropis","locoweed","Fabaceae","",NA,"OXYTR",5,"Perennial",FALSE,FALSE,"",2945
+"4017","OXLA3","Oxytropis lambertii","purple locoweed","Fabaceae","",NA,"OXLA3",5,"Perennial",FALSE,FALSE,"",2949
+"4021","OXSE","Oxytropis sericea","white locoweed","Fabaceae","",NA,"OXSE",5,"Perennial",FALSE,FALSE,"",2953
+"4025","PACA15","Packera cana","woolly groundsel","Asteraceae","",NA,"PACA15",5,"Perennial",FALSE,FALSE,"",1148
+"4027","PACR5","Packera crocata","saffron ragwort","Asteraceae","",NA,"PACR5",5,"Perennial",FALSE,FALSE,"",1150
+"4033","PAMU11","Packera multilobata","lobeleaf groundsel","Asteraceae","",NA,"PAMU11",5,"Perennial",FALSE,FALSE,"",1156
+"4034","PANE7","Packera neomexicana","New Mexico groundsel","Asteraceae","",NA,"PANE7",5,"Perennial",FALSE,FALSE,"",1157
+"4046","PAST10","Packera streptanthifolia","Rocky Mountain groundsel","Asteraceae","",NA,"PAST10",5,"Perennial",FALSE,FALSE,"",1169
+"4061","PABU","Panicum bulbosum","bulb panicgrass","Poaceae","",NA,"PABU",6,"Perennial",FALSE,FALSE,"",5809
+"4123","PAMY","Paxistima myrsinites","Oregon boxleaf","Celastraceae","",NA,"PAMY",2,"Perennial",FALSE,FALSE,"",2200
+"4148","PECR","Pedicularis crenulata","meadow lousewort","Orobanchaceae","",NA,"PECR",5,"Perennial",FALSE,FALSE,"",3775
+"4155","PEDIO","Pediocactus","pincushion cactus","Cactaceae","",NA,"PEDIO",4,"Perennial",FALSE,FALSE,"",2019
+"4157","PESI","Pediocactus simpsonii","mountain ball cactus","Cactaceae","",NA,"PESI",4,"Perennial",FALSE,FALSE,"",2021
+"4185","PENST","Penstemon","beardtongue","Plantaginaceae","",NA,"PENST",5,"Perennial",FALSE,FALSE,"",3872
+"4194","PEBA2","Penstemon barbatus","beardlip penstemon","Plantaginaceae","",NA,"PEBA2",5,"Perennial",FALSE,FALSE,"",3881
+"4206","PECR5","Penstemon crandallii","Crandall's beardtongue","Plantaginaceae","",NA,"PECR5",5,"Perennial",FALSE,FALSE,"",3892
+"4226","PELI2","Penstemon linarioides","toadflax penstemon","Plantaginaceae","",NA,"PELI2",5,"Perennial",FALSE,FALSE,"",3912
+"4227","PELIC","Penstemon linarioides subsp. coloradoensis","toadflax penstemon","Plantaginaceae","",NA,"PELIC",5,"Perennial",FALSE,FALSE,"",3913
+"4235","PEPA8","Penstemon palmeri","Palmer's penstemon","Plantaginaceae","",NA,"PEPA8",5,"Perennial",FALSE,FALSE,"",3921
+"4242","PESE11","Penstemon secundiflorus","sidebells penstemon","Plantaginaceae","",NA,"PESE11",5,"Perennial",FALSE,FALSE,"",3929
+"4244","PEST2","Penstemon strictus","Rocky Mountain penstemon","Plantaginaceae","",NA,"PEST2",5,"Perennial",FALSE,FALSE,"",3931
+"4247","PEVI4","Penstemon virgatus","upright blue beardtongue","Plantaginaceae","",NA,"PEVI4",5,"Perennial",FALSE,FALSE,"",3934
+"4286","PEPU7","Petradoria pumila","rock goldenrod","Asteraceae","",NA,"PEPU7",5,"Perennial",FALSE,FALSE,"",1208
+"4293","PHAL9","Phacelia alba","white phacelia","Hydrophyllaceae","",NA,"PHAL9",5,"Annual",FALSE,FALSE,"",3209
+"4301","PHCR","Phacelia crenulata","cleftleaf wildheliotrope","Hydrophyllaceae","",NA,"PHCR",5,"Annual",FALSE,FALSE,"",3217
+"4306","PHIN","Phacelia integrifolia","gypsum phacelia","Hydrophyllaceae","",NA,"PHIN",5,"Annual",FALSE,FALSE,"",3222
+"4310","PHNE3","Phacelia neomexicana","New Mexico phacelia","Hydrophyllaceae","",NA,"PHNE3",5,"Annual",FALSE,FALSE,"",3226
+"4345","PHPA29","Phemeranthus parviflorus","sunbright","Portulacaceae","",NA,"PHPA29",5,"Perennial",FALSE,FALSE,"",4219
+"4358","PHAU3","Phlox austromontana","mountain phlox","Polemoniaceae","",NA,"PHAU3",5,"Perennial",FALSE,FALSE,"",4031
+"4359","PHCA14","Phlox caryophylla","clove phlox","Polemoniaceae","",NA,"PHCA14",3,"Perennial",FALSE,FALSE,"",4032
+"4362","PHHO","Phlox hoodii","spiny phlox","Polemoniaceae","",NA,"PHHO",5,"Perennial",FALSE,FALSE,"",4035
+"4364","PHLO2","Phlox longifolia","longleaf phlox","Polemoniaceae","",NA,"PHLO2",5,"Perennial",FALSE,FALSE,"",4037
+"4396","PHCA17","Physalis caudella","southwestern groundcherry","Solanaceae","",NA,"PHCA17",NA,"",FALSE,FALSE,"",4752
+"4410","PHPU7","Physalis pubescens","husk tomato","Solanaceae","",NA,"PHPU7",5,"Annual",FALSE,FALSE,"",4767
+"4426","PHYINT","Physaria intermedia","mid bladderpod","Brassicaceae","",NA,"LEIN3",NA,"",FALSE,FALSE,"",1838
+"4455","PIOP","Picradeniopsis oppositifolia","oppositeleaf bahia","Asteraceae","",NA,"PIOP",5,"Perennial",FALSE,FALSE,"",1212
+"4468","PIED","Pinus edulis","twoneedle pinyon","Pinaceae","",NA,"PIED",1,"Perennial",FALSE,FALSE,"",169
+"4470","PIFL2","Pinus flexilis","limber pine","Pinaceae","",NA,"PIFL2",1,"Perennial",FALSE,FALSE,"",172
+"4475","PINSCO","Pinus scopulorum","ponderosa pine","Pinaceae","",NA,"PIPOS",NA,"",FALSE,FALSE,"",176
+"4480","PIMI7","Piptatherum micranthum","littleseed ricegrass","Poaceae","",NA,"PIMI",6,"Perennial",FALSE,FALSE,"",5854
+"4483","PIFI","Piptochaetium fimbriatum","pinyon ricegrass","Poaceae","",NA,"PIFI",6,"Perennial",FALSE,FALSE,"",5857
+"4497","PLPA2","Plantago patagonica","woolly plantain","Plantaginaceae","",NA,"PLPA2",5,"Annual",FALSE,FALSE,"",3946
+"4514","PLIN7","Platyschkuhria integrifolia","basindaisy","Asteraceae","",NA,"PLIN7",5,"Perennial",FALSE,FALSE,"",1218
+"4520","PLJA","Pleuraphis jamesii","James' galleta","Poaceae","",NA,"PLJA",6,"Perennial",FALSE,FALSE,"",5860
+"4526","POA","Poa","bluegrass","Poaceae","",NA,"POA",6,"Perennial",FALSE,FALSE,"",5863
+"4537","POFE","Poa fendleriana","muttongrass","Poaceae","",NA,"POFE",6,"Perennial",FALSE,FALSE,"",5874
+"4548","POPR","Poa pratensis","Kentucky bluegrass","Poaceae","",NA,"POPR",6,"Perennial",FALSE,FALSE,"",5885
+"4553","POSE","Poa secunda","Sandberg bluegrass","Poaceae","",NA,"POSE",6,"Perennial",FALSE,FALSE,"",5890
+"4599","PODO4","Polygonum douglasii","Douglas' knotweed","Polygonaceae","",NA,"PODO4",5,"Annual",FALSE,FALSE,"",4162
+"4612","POMO5","Polypogon monspeliensis","annual rabbitsfoot grass","Poaceae","",NA,"POMO5",6,"Annual",FALSE,FALSE,"",5899
+"4619","POAN3","Populus angustifolia","narrowleaf cottonwood","Salicaceae","",NA,"POAN3",1,"Perennial",FALSE,FALSE,"",4585
+"4635","POOL","Portulaca oleracea","little hogweed","Portulacaceae","",NA,"POOL",5,"Annual",FALSE,FALSE,"",4225
+"4657","POTEN","Potentilla","cinquefoil","Rosaceae","",NA,"POTEN",5,"Perennial",FALSE,FALSE,"",4433
+"4659","POAN5","Potentilla anserina","silverweed cinquefoil","Rosaceae","",NA,"ARAN7",NA,"",FALSE,FALSE,"",4435
+"4663","POBI10","Potentilla bipinnatifida","tansy cinquefoil","Rosaceae","",NA,"POBI10",5,"Perennial",FALSE,FALSE,"",4439
+"4664","POCO13","Potentilla concinna","elegant cinquefoil","Rosaceae","",NA,"POCO13",5,"Perennial",FALSE,FALSE,"",4440
+"4665","POCR4","Potentilla crinita","bearded cinquefoil","Rosaceae","",NA,"POCR4",5,"Perennial",FALSE,FALSE,"",4441
+"4669","POGR9","Potentilla gracilis","slender cinquefoil","Rosaceae","",NA,"POGR9",5,"Perennial",FALSE,FALSE,"",4445
+"4673","POHI6","Potentilla hippiana","woolly cinquefoil","Rosaceae","",NA,"POHI6",5,"Perennial",FALSE,FALSE,"",4449
+"4677","POPE8","Potentilla pensylvanica","Pennsylvania cinquefoil","Rosaceae","",NA,"POPE8",5,"Perennial",FALSE,FALSE,"",4453
+"4736","PSJU3","Psathyrostachys juncea","Russian wildrye","Poaceae","",NA,"PSJU3",6,"Perennial",FALSE,FALSE,"",5902
+"4752","PSME","Pseudotsuga menziesii","Douglas-fir","Pinaceae","",NA,"PSME",1,"Perennial",FALSE,FALSE,"",179
+"4761","PSVI","Psilostrophe villosa","woolly paperflower","Asteraceae","",NA,"PSTAC",NA,"",FALSE,FALSE,"",1254
+"4789","PUPA5","Pulsatilla patens","eastern pasqueflower","Ranunculaceae","",NA,"PUPA5",5,"Perennial",FALSE,FALSE,"",4310
+"4811","QUAR","Quercus arizonica","Arizona white oak","Fagaceae","",NA,"QUAR",1,"Perennial",FALSE,FALSE,"",3068
+"4814","QUGA","Quercus gambelii","Gambel oak","Fagaceae","",NA,"QUGA",2,"Perennial",FALSE,FALSE,"",3071
+"4823","QUTO2","Quercus toumeyi","Toumey oak","Fagaceae","",NA,"QUTO2",2,"Perennial",FALSE,FALSE,"",3080
+"4872","RATA","Ratibida tagetes","green prairie coneflower","Asteraceae","",NA,"RATA",5,"Perennial",FALSE,FALSE,"",1266
+"4889","RHUS","Rhus","sumac","Anacardiaceae","",NA,"RHUS",2,"Perennial",FALSE,FALSE,"",264
+"4894","RHTR","Rhus trilobata","skunkbush sumac","Anacardiaceae","",NA,"RHTR",2,"Perennial",FALSE,FALSE,"",269
+"4911","RIAU","Ribes aureum","golden currant","Grossulariaceae","",NA,"RIAU",2,"Perennial",FALSE,FALSE,"",3148
+"4914","RICE","Ribes cereum","wax currant","Grossulariaceae","",NA,"RICE",2,"Perennial",FALSE,FALSE,"",3151
+"4916","RIIN2","Ribes inerme","whitestem gooseberry","Grossulariaceae","",NA,"RIIN2",2,"Perennial",FALSE,FALSE,"",3153
+"4920","RILE","Ribes leptanthum","trumpet gooseberry","Grossulariaceae","",NA,"RILE",2,"Perennial",FALSE,FALSE,"",3157
+"4965","ROWO","Rosa woodsii","Woods' rose","Rosaceae","",NA,"ROWO",3,"Perennial",FALSE,FALSE,"",4503
+"4995","RUCA8","Rumex californicus","toothed willow dock","Polygonaceae","",NA,"RUSAD",NA,"",FALSE,FALSE,"",4174
+"4996","RUCR","Rumex crispus","curly dock","Polygonaceae","",NA,"RUCR",5,"Perennial",FALSE,FALSE,"",4175
+"5077","SATR12","Salsola tragus","prickly Russian thistle","Chenopodiaceae","",NA,"SATR12",5,"Annual",FALSE,TRUE,"BLM Noxious",2304
+"5108","SAMI3","Sanguisorba minor","small burnet","Rosaceae","",NA,"SAMI3",5,"Perennial",FALSE,FALSE,"",4520
+"5119","SAVE4","Sarcobatus vermiculatus","greasewood","Chenopodiaceae","",NA,"SAVE4",2,"Perennial",FALSE,FALSE,"",2306
+"5157","SCSC","Schizachyrium scoparium","little bluestem","Poaceae","",NA,"SCSC",6,"Perennial",FALSE,FALSE,"",5926
+"5192","SCLA6","Scorzonera laciniata","cutleaf vipergrass","Asteraceae","",NA,"SCLA6",5,"Perennial",FALSE,FALSE,"",1287
+"5239","SENEC","Senecio","ragwort","Asteraceae","",NA,"SENEC",5,"Annual",FALSE,FALSE,"",1288
+"5252","SEFL3","Senecio flaccidus","threadleaf ragwort","Asteraceae","",NA,"SEFL3",3,"Perennial",FALSE,FALSE,"",1301
+"5260","SERI2","Senecio riddellii","Riddell's ragwort","Asteraceae","",NA,"SERI2",3,"Perennial",FALSE,FALSE,"",1309
+"5264","SESP3","Senecio spartioides","broom-like ragwort","Asteraceae","",NA,"SESP3",5,"Perennial",FALSE,FALSE,"",1313
+"5283","SEVE2","Sesuvium verrucosum","verrucose seapurslane","Aizoaceae","",NA,"SEVE2",5,"Perennial",FALSE,FALSE,"",212
+"5296","SEVI4","Setaria viridis","green bristlegrass","Poaceae","",NA,"SEVI4",6,"Annual",FALSE,FALSE,"",5946
+"5333","SISC7","Silene scouleri","simple campion","Caryophyllaceae","",NA,"SISC7",5,"Perennial",FALSE,FALSE,"",2164
+"5353","SIAL2","Sisymbrium altissimum","tall tumblemustard","Brassicaceae","",NA,"SIAL2",5,"Annual",FALSE,TRUE,"BLM Noxious",1879
+"5376","SOEL","Solanum elaeagnifolium","silverleaf nightshade","Solanaceae","",NA,"SOEL",5,"Perennial",FALSE,FALSE,"",4780
+"5385","SOTR","Solanum triflorum","cutleaf nightshade","Solanaceae","",NA,"SOTR",5,"Annual",FALSE,FALSE,"",4789
+"5399","SOMU","Solidago multiradiata","Rocky Mountain goldenrod","Asteraceae","",NA,"SOMU",5,"Perennial",FALSE,FALSE,"",1342
+"5400","SONA","Solidago nana","baby goldenrod","Asteraceae","",NA,"SONA",5,"Perennial",FALSE,FALSE,"",1343
+"5410","SOVE6","Solidago velutina","threenerve goldenrod","Asteraceae","",NA,"SOVE6",5,"Perennial",FALSE,FALSE,"",1353
+"5451","SPHAE","Sphaeralcea","globemallow","Malvaceae","",NA,"SPHAE",5,"Perennial",FALSE,FALSE,"",3481
+"5452","SPAN3","Sphaeralcea angustifolia","copper globemallow","Malvaceae","",NA,"SPAN3",5,"Perennial",FALSE,FALSE,"",3482
+"5453","SPCO","Sphaeralcea coccinea","scarlet globemallow","Malvaceae","",NA,"SPCO",5,"Perennial",FALSE,FALSE,"",3483
+"5463","SPIN2","Sphaeralcea incana","gray globemallow","Malvaceae","",NA,"SPIN2",5,"Perennial",FALSE,FALSE,"",3493
+"5472","SPSA3","Sphaerophysa salsula","alkali swainsonpea","Fabaceae","",NA,"SPSA3",5,"Perennial",FALSE,FALSE,"",3020
+"5482","SPAI","Sporobolus airoides","alkali sacaton","Poaceae","",NA,"SPAI",6,"Perennial",FALSE,FALSE,"",5961
+"5484","SPCO4","Sporobolus contractus","spike dropseed","Poaceae","",NA,"SPCO4",6,"Perennial",FALSE,FALSE,"",5963
+"5485","SPCR","Sporobolus cryptandrus","sand dropseed","Poaceae","",NA,"SPCR",6,"Perennial",FALSE,FALSE,"",5964
+"5487","SPGI","Sporobolus giganteus","giant dropseed","Poaceae","",NA,"SPGI",6,"Perennial",FALSE,FALSE,"",5966
+"5491","SPPY2","Sporobolus pyramidatus","Madagascar dropseed","Poaceae","",NA,"SPPY2",6,"Annual",FALSE,FALSE,"",5970
+"5502","STPI","Stanleya pinnata","desert princesplume","Brassicaceae","",NA,"STPI",5,"Perennial",FALSE,FALSE,"",1887
+"5531","STEX","Stephanomeria exigua","small wirelettuce","Asteraceae","",NA,"STEX",5,"Annual",FALSE,FALSE,"",1368
+"5577","SYAL","Symphoricarpos albus","common snowberry","Caprifoliaceae","",NA,"SYAL",2,"Perennial",FALSE,FALSE,"",2076
+"5580","SYRO","Symphoricarpos rotundifolius","roundleaf snowberry","Caprifoliaceae","",NA,"SYRO",2,"Perennial",FALSE,FALSE,"",2079
+"5603","SYOB","Symphyotrichum oblongifolium","aromatic aster","Asteraceae","",NA,"SYOB",NA,"",FALSE,FALSE,"",1402
+"5639","TAOF","Taraxacum officinale","common dandelion","Asteraceae","",NA,"TAOF",5,"Perennial",FALSE,FALSE,"",1417
+"5654","TETRA3","Tetradymia","horsebrush","Asteraceae","",NA,"TETRA3",NA,"",FALSE,FALSE,"",1419
+"5655","TECA2","Tetradymia canescens","spineless horsebrush","Asteraceae","",NA,"TECA2",2,"Perennial",FALSE,FALSE,"",1420
+"5661","TEAC","Tetraneuris acaulis","stemless four-nerve daisy","Asteraceae","",NA,"TEAC",5,"Perennial",FALSE,FALSE,"",1424
+"5665","TEAR4","Tetraneuris argentea","perkysue","Asteraceae","",NA,"TEAR4",5,"Perennial",FALSE,FALSE,"",1428
+"5666","TEIV","Tetraneuris ivesiana","Ives' fournerved daisy","Asteraceae","",NA,"TEIV",5,"Perennial",FALSE,FALSE,"",1429
+"5691","THME","Thelesperma megapotamicum","Hopi tea greenthread","Asteraceae","",NA,"THME",5,"Perennial",FALSE,FALSE,"",1439
+"5706","THRH","Thermopsis rhombifolia","prairie thermopsis","Fabaceae","",NA,"THRH",5,"Perennial",FALSE,FALSE,"",3027
+"5750","TOAN","Townsendia annua","annual Townsend daisy","Asteraceae","",NA,"TOAN",5,"Annual",FALSE,FALSE,"",1458
+"5751","TOEX","Townsendia eximia","tall Townsend daisy","Asteraceae","",NA,"TOEX",5,"Perennial",FALSE,FALSE,"",1459
+"5752","TOEX2","Townsendia exscapa","stemless Townsend daisy","Asteraceae","",NA,"TOEX2",5,"Perennial",FALSE,FALSE,"",1460
+"5753","TOFE","Townsendia fendleri","Fendler's Townsend daisy","Asteraceae","",NA,"TOFE",5,"Annual",FALSE,FALSE,"",1461
+"5755","TOGR","Townsendia grandiflora","largeflower Townsend daisy","Asteraceae","",NA,"TOGR",5,"Perennial",FALSE,FALSE,"",1463
+"5758","TOLE","Townsendia leptotes","common Townsend daisy","Asteraceae","",NA,"TOLE",5,"Perennial",FALSE,FALSE,"",1466
+"5768","TROC","Tradescantia occidentalis","prairie spiderwort","Commelinaceae","",NA,"TROC",5,"Perennial",FALSE,FALSE,"",4977
+"5778","TRDU","Tragopogon dubius","yellow salsify","Asteraceae","",NA,"TRDU",5,"Perennial",FALSE,FALSE,"",1469
+"5788","TRTE","Tribulus terrestris","puncturevine","Zygophyllaceae","",NA,"TRTE",5,"Annual",FALSE,TRUE,"BLM Noxious",4895
+"5838","TRMI6","Tripterocalyx micranthus","smallflower sandverbena","Nyctaginaceae","",NA,"TRMI6",5,"Annual",FALSE,FALSE,"",3584
+"5854","TYLA","Typha latifolia","broadleaf cattail","Typhaceae","",NA,"TYLA",5,"Perennial",FALSE,FALSE,"",6061
+"5886","VAAR3","Valeriana arizonica","Arizona valerian","Caprifoliaceae","",NA,"VAAR3",5,"Perennial",FALSE,FALSE,"",2082
+"5901","VETH","Verbascum thapsus","common mullein","Scrophulariaceae","",NA,"VETH",5,"Annual",FALSE,TRUE,"BLM Noxious",4715
+"5904","VEBR","Verbena bracteata","bigbract verbena","Verbenaceae","",NA,"VEBR",5,"Perennial",FALSE,FALSE,"",4848
+"5912","VEMA","Verbena macdougalii","MacDougal verbena","Verbenaceae","",NA,"VEMA",5,"Perennial",FALSE,FALSE,"",4856
+"5920","VEEN","Verbesina encelioides","golden crownbeard","Asteraceae","",NA,"VEEN",5,"Annual",FALSE,FALSE,"",1479
+"5949","VIVI","Vicia villosa","winter vetch","Fabaceae","",NA,"VIVI",5,"Perennial",FALSE,FALSE,"",3064
+"5981","VUOC","Vulpia octoflora","sixweeks fescue","Poaceae","",NA,"VUOC",6,"Annual",FALSE,FALSE,"",6015
+"6002","XANGRA","Xanthisma gracile","slender goldenweed","Asteraceae","",NA,"MAGR10",5,"Annual",FALSE,FALSE,"",1498
+"6005","XASP","Xanthisma spinulosum","lacy tansyaster","Asteraceae","",NA,"MAPI",5,"Perennial",FALSE,FALSE,"",1501
+"6014","XASP2","Xanthium spinosum","spiny cocklebur","Asteraceae","",NA,"XASP2",5,"Annual",FALSE,TRUE,"NM B List",1510
+"6020","YUCCA","Yucca","yucca","Agavaceae","Angiosperm-Monocot",NA,"YUCCA",4,"Perennial",FALSE,FALSE,"",4907
+"6021","YUAN2","Yucca angustissima","narrowleaf yucca","Agavaceae","Angiosperm-Monocot",NA,"YUAN2",3,"Perennial",FALSE,FALSE,"",4908
+"6023","YUBA","Yucca baccata","banana yucca","Agavaceae","Angiosperm-Monocot",NA,"YUBA",4,"Perennial",FALSE,FALSE,"",4910
+"6035","YUGL","Yucca glauca","soapweed yucca","Agavaceae","Angiosperm-Monocot",NA,"YUGL",4,"Perennial",FALSE,FALSE,"",4922
+"6036","YUHA","Yucca harrimaniae","Spanish bayonet","Agavaceae","Angiosperm-Monocot",NA,"YUHA",4,"Perennial",FALSE,FALSE,"",4923
+"6038","YUNE4","Yucca neomexicana","New Mexico Spanish bayonet","Agavaceae","Angiosperm-Monocot",NA,"YUHAN",NA,"",FALSE,FALSE,"",4925
