@@ -96,15 +96,7 @@ ordiplot(vegPCA, main = "Fuzzy Clusters - Plant Abundance")
 stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.12, 
       col.segments = colors)
 ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
-# Just plot "driving" groups
-names(fg.foliar)
-plantselect <- dplyr::select(fg.foliar, Pinus.edulis, Juniperus.monosperma, Juniperus.scopulorum,  Artemisia.tridentata, 
-                      Rhizomatous.Elymus = Elymus.R, Bunch.Bouteloua = Bouteloua.B, Kraschenninikovia.lanata = Kraschenninikovia., Bare.soil = S, 
-                      Large.gaps = Gap2, Artemisia.frigida, Cercocarpus, Gutierrezia, Bunch.Koeleria = Koeleria.B, 
-                      Bunch.Muhlenbergia = Muhlenbergia.B, Opuntia, Symphoricarpos, Yucca)
-fit <- envfit(vegPCA, plantselect, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
-plot(fit, p.max = 0.05, col = "black", cex = 1.5)
-
+# Vectors
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 plot(fit, p.max = 0.05, col = "blue")
 fit
@@ -162,12 +154,12 @@ topmems <- mutate(topmems, Cluster = ifelse(OldCluster == "V1", 1,
 write.csv(topmems, "topmems.gen.csv")
 
 
-high.mems <- filter(topmems, MemVal > 0.5)
-low.mems <- filter(topmems, MemVal < 0.5)
+high.mems <- filter(topmems, MemVal > 0.6)
+low.mems <- filter(topmems, MemVal < 0.6)
 write.csv(high.mems, "highmems.gen.csv")
 write.csv(low.mems, "lowmems.gen.csv")
-# 161 are high (76%)
-# 52 low (24%)
+# 139 are high (76%)
+# 74 low (24%)
 
 
 # Summaries of species
@@ -214,12 +206,14 @@ highmems.sprich.count <- highmems.sprich.count %>%
   select(-Count) %>%
   group_by(Cluster, Species) %>%
   summarize(Count = n()) %>%
-  mutate(Frequency = ifelse(Cluster == 1 | Cluster == 9 | Cluster == 13 | Cluster == 15 | Cluster == 16, (Count*100)/7,
-                            ifelse(Cluster == 2, (Count*100)/12,
-                                   ifelse(Cluster == 3 | Cluster == 4 | Cluster == 10, (Count*100)/13,
-                                          ifelse(Cluster == 5 | Cluster == 6, (Count*100)/15,
-                                                 ifelse(Cluster == 7, (Count*100)/10,
-                                                        ifelse(Cluster == 8 | Cluster == 11 | Cluster == 14, (Count*100)/9, (Count*100)/8)))))))
+  mutate(Frequency = ifelse(Cluster == 1 | Cluster == 13 | Cluster == 15 | Cluster == 16, (Count*100)/5,
+                            ifelse(Cluster == 2 | Cluster == 3, (Count*100)/11,
+                                   ifelse(Cluster == 4 | Cluster == 8 | Cluster == 14, (Count*100)/9,
+                                          ifelse(Cluster == 5, (Count*100)/15,
+                                                 ifelse(Cluster == 6, (Count*100)/15,
+                                                                       ifelse(Cluster == 7 | Cluster == 10, (Count*100)/10,
+                                                                              ifelse(Cluster == 9, (Count*100)/6,
+                                                                                     ifelse(Cluster == 11, (Count*100)/8, (Count*100)/7)))))))))
                                                               
 highmems.sprich.count <- select(highmems.sprich.count, -Count)
 # Join summary tables
@@ -234,7 +228,7 @@ write.csv(high.mem.sums.sprich, "high.mem.sums.sprich.csv")
 
 
 
-# Alternatively, frequency with species richness data
+# Alternatively, frequency with LPI
 high.mems.count <- high.mems %>%
   select(Cluster, Abies:Yucca) %>%
   gather(Species, Mean, Abies:Yucca) %>%
