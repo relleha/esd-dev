@@ -8,9 +8,9 @@
 
 
 
-setwd("C:\\Users\\aheller\\Desktop\\ESDs\\Analysis\\esd-dev\\Working Tables")
+setwd("C:\\Users\\aheller\\Desktop\\ESDs\\Analysis\\esd-dev\\Tables")
 # 
-setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Working Tables")
+setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
 
 
 library(tidyverse)
@@ -49,7 +49,8 @@ colSums(fg.foliar)
 fg.foliar.dist <- vegdist(fg.foliar, method = "bray", binary = FALSE)
 
 names(analysis.table)
-env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, PH_30cm, BD_5cm, KSat_surf, OC_5cm, Depth)
+env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, PH_30cm, OC_5cm, Depth,
+                     MaxEff, HZUpperMaxEff, Clay_30cm)
                     
 # PCoA on functional groups
 vegPCA <- cmdscale(fg.foliar.dist)
@@ -84,8 +85,9 @@ clusplot(veg.fanny, lines = 0, labels = 3, plotchar = FALSE, col.text = "black",
 
 
 # Or, with ordiplot
-colors <- c("darkseagreen4", "khaki2", "royalblue1", "darkseagreen1", "lightskyblue", "khaki3", "sienna3", "royalblue3", "snow4", "sienna4",
-            "khaki4", "darkseagreen3", "khaki1", "plum3", "royalblue4", "plum4")
+colors <- c("darkseagreen4", "palevioletred1", "steelblue2", "darkseagreen1",  "lightskyblue1",
+            "indianred3", "tan3", "royalblue3", "snow4", "tan4", "indianred4",
+            "darkseagreen3", "pink1", "orchid3", "royalblue4", "orchid4")
 # Plot colors
 plot(1:16, 1:16, col= colors, pch= 19, cex=3, xlab="", ylab="")
 axis(1, seq(0,16,1))
@@ -162,10 +164,103 @@ write.csv(topmems, "topmems.gen.csv")
 
 high.mems <- filter(topmems, MemVal > 0.5)
 low.mems <- filter(topmems, MemVal < 0.5)
+write.csv(high.mems, "highmems.gen.csv")
+write.csv(low.mems, "lowmems.gen.csv")
 # 161 are high (76%)
 # 52 low (24%)
 
 
+# Summaries of species
+# Look at summary statistics for each cluster
+names(high.mems)
+table(high.mems$Cluster)
+high.mem.sums <- high.mems %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
+  gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(mean))
+
+high.mems.min <- high.mems %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
+  gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(min))
+
+high.mems.max <- high.mems %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
+  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(max))
+
+# Calculate frequency with species richness
+names(topmems)
+topmems.sprich <- select(topmems, PrimaryKey, Cluster)
+topmems.sprich <- topmems.sprich %>%
+  left_join(sprich.wide)
+
+highmems.sprich.count <- topmems.sprich %>%
+  subset(topmems.sprich$PrimaryKey %in% high.mems$PrimaryKey)
+  
+table(high.mems$Cluster)
+names(highmems.sprich.count)
+
+highmems.sprich.count <- highmems.sprich.count %>%
+  select(Cluster, Abies:Yucca) %>%
+  gather(Species, Count, Abies:Yucca) %>%
+  filter(Count > 0) %>%
+  select(-Count) %>%
+  group_by(Cluster, Species) %>%
+  summarize(Count = n()) %>%
+  mutate(Frequency = ifelse(Cluster == 1 | Cluster == 9 | Cluster == 13 | Cluster == 15 | Cluster == 16, (Count*100)/7,
+                            ifelse(Cluster == 2, (Count*100)/12,
+                                   ifelse(Cluster == 3 | Cluster == 4 | Cluster == 10, (Count*100)/13,
+                                          ifelse(Cluster == 5 | Cluster == 6, (Count*100)/15,
+                                                 ifelse(Cluster == 7, (Count*100)/10,
+                                                        ifelse(Cluster == 8 | Cluster == 11 | Cluster == 14, (Count*100)/9, (Count*100)/8)))))))
+                                                              
+highmems.sprich.count <- select(highmems.sprich.count, -Count)
+# Join summary tables
+high.mem.sums.sprich <- high.mem.sums %>%
+  inner_join(high.mems.min) %>%
+  inner_join(high.mems.max) %>%
+  inner_join(highmems.sprich.count) 
+write.csv(highmems.sprich.count, "highmems.sprich.count.csv")
+write.csv(high.mem.sums.sprich, "high.mem.sums.sprich.csv")
+
+
+
+
+
+# Alternatively, frequency with species richness data
+high.mems.count <- high.mems %>%
+  select(Cluster, Abies:Yucca) %>%
+  gather(Species, Mean, Abies:Yucca) %>%
+  filter(Mean > 0) %>%
+  select(-Mean) %>%
+  group_by(Cluster, Species) %>%
+  summarise(Count = n()) %>%
+  mutate(Frequency = ifelse(Cluster == "V1" | Cluster == "V15" | Cluster == "V3" | Cluster == "V5", (Count*100)/5,
+                            ifelse(Cluster == "V10", (Count*100)/15,
+                                   ifelse(Cluster == "V11" | Cluster == "V16" | Cluster == "V8", (Count*100)/9,
+                                          ifelse(Cluster == "V12" | Cluster == "V4", (Count*100)/11,
+                                                 ifelse(Cluster == "V13", (Count*100)/8,
+                                                        ifelse(Cluster == "V14", (Count*100)/14,
+                                                               ifelse(Cluster == "V2" | Cluster == "V7", (Count*100)/10,
+                                                                      ifelse(Cluster == "V6", (Count*100)/6, (Count*100)/7)))))))))
+
+table(high.mems$Cluster)
+
+high.mem.sums <- high.mem.sums %>%
+  inner_join(high.mems.min) %>%
+  inner_join(high.mems.max) %>%
+  inner_join(high.mems.count) %>%
+  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
+high.mem.sums <- dplyr::select(high.mem.sums, -Count)
+
+write.csv(high.mem.sums, "high.mem.sums.gen.csv")
 
 
 
@@ -180,20 +275,7 @@ low.mems <- filter(topmems, MemVal < 0.5)
 
 
 
-write.csv(high.mems, "highmems.gen.csv")
-# Look at soil characteristics within clusters
-# Plot
-#colors <- c("brown3", "green3", "royalblue2", "peru", "aquamarine3", "magenta2", "yellow3", "gray48", 
-# "purple4", "olivedrab3",
-# "cyan", "deeppink3", "greenyellow", "palevioletred1", "royalblue4", "black")
-library(ggplot2)
-unique(topmems$Cluster)
-topmems %>%
-  filter(Cluster == "V3" | Cluster == "V10" | Cluster == "V11") %>%
-  ggplot(aes(x = Cluster, y = PH_30cm, fill = Cluster)) +
-  geom_boxplot(fill = c("olivedrab3", "cyan", "royalblue2"), 
-               color = c("olivedrab3", "cyan", "royalblue2")) +
-  geom_jitter(color = "black", size= 1, alpha=0.9) 
+
 
 # Filter treated plots
 treated <- filter(topmems, TreatCat != "N")
@@ -250,14 +332,14 @@ ordispider(vegPCA, topmems$Cluster, col = "gray", label = T)
 
 
 
-# Plot
+# Environmental ordination
 env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, PH_30cm, OC_5cm,
-            Depth, KSat_surf)
+            Depth, MaxEff, Clay_30cm, HZUpperMaxEff, R)
 env.dist <- daisy(env, metric = "gower")
 envPCA <- cmdscale(env.dist)
 ordiplot(envPCA, type = "t")
 ordiplot(envPCA, dis = "si", type = "n", main = "Vegetation Clusters in Abiotic Ordination Space")
-stars(veg.fanny$membership, locatio = envPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.05, col.segments = colors)
+stars(veg.fanny$membership, locatio = envPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.08, col.segments = colors)
 ordispider(envPCA, veg.fanny$clustering, col = "gray", label = T)
 # Vectorize
 fit <- envfit(envPCA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
@@ -285,119 +367,6 @@ indvalsummary <- data.frame(group=gr, indval=iv, pvalue=pv, freq=fr)
 indvalsummary <- indvalsummary[order(indvalsummary$group, -indvalsummary$indval),]
 indvalsummary
 
-
-# Summaries of species
-# Look at summary statistics for each cluster
-names(high.mems)
-table(high.mems$Cluster)
-high.mem.sums <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
-  gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
-  group_by(Cluster, Species) %>%
-  select_if(is.numeric) %>%
-  summarise_all(funs(mean))
-
-high.mems.min <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
-  gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
-  group_by(Cluster, Species) %>%
-  select_if(is.numeric) %>%
-  summarise_all(funs(min))
-
-high.mems.max <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
-  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
-  group_by(Cluster, Species) %>%
-  select_if(is.numeric) %>%
-  summarise_all(funs(max))
-
-# Should recalculate frequency with species richness instead
-table(high.mems$Cluster)
-high.mems.count <- high.mems %>%
-  select(Cluster, Abies:Yucca) %>%
-  gather(Species, Mean, Abies:Yucca) %>%
-  filter(Mean > 0) %>%
-  select(-Mean) %>%
-  group_by(Cluster, Species) %>%
-  summarise(Count = n()) %>%
-  mutate(Frequency = ifelse(Cluster == "V1" | Cluster == "V15" | Cluster == "V3" | Cluster == "V5", (Count*100)/5,
-                            ifelse(Cluster == "V10", (Count*100)/15,
-                                   ifelse(Cluster == "V11" | Cluster == "V16" | Cluster == "V8", (Count*100)/9,
-                                          ifelse(Cluster == "V12" | Cluster == "V4", (Count*100)/11,
-                                                 ifelse(Cluster == "V13", (Count*100)/8,
-                                                        ifelse(Cluster == "V14", (Count*100)/14,
-                                                               ifelse(Cluster == "V2" | Cluster == "V7", (Count*100)/10,
-                                                                      ifelse(Cluster == "V6", (Count*100)/6, (Count*100)/7)))))))))
-
-table(high.mems$Cluster)
-
-high.mem.sums <- high.mem.sums %>%
-  inner_join(high.mems.min) %>%
-  inner_join(high.mems.max) %>%
-  inner_join(high.mems.count) %>%
-  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
-high.mem.sums <- dplyr::select(high.mem.sums, -Count)
-
-write.csv(high.mem.sums, "high.mem.sums.gen.csv")
-
-
-
-# Boxplots of soil variables across clusters
-# Change cluster names
-high.mems <- mutate(high.mems, ClusterNum = ifelse(Cluster == "V1", 1,
-                                                   ifelse(Cluster == "V2", 2,
-                                                          ifelse(Cluster == "V3", 3,
-                                                                 ifelse(Cluster == "V4", 4,
-                                                                        ifelse(Cluster == "V5", 5,
-                                                                               ifelse(Cluster == "V6", 6,
-                                                                                      ifelse(Cluster == "V7", 7,
-                                                                                             ifelse(Cluster == "V8", 8,
-                                                                                                    ifelse(Cluster == "V9", 9,
-                                                                                                           ifelse(Cluster == "V10", 10, 
-                                                                                                                  ifelse(Cluster == "V11", 11,
-                                                                                                                         ifelse(Cluster == "V12", 12,
-                                                                                                                                ifelse(Cluster == "V13", 13,
-                                                                                                                                       ifelse(Cluster == "V14", 14,
-                                                                                                                                              ifelse(Cluster == "V15", 15, 16))))))))))))))))
-                                                                                 
-names(high.mems)  
-
-ggplot(high.mems, aes(x = as.factor(ClusterNum), y = Elevation, color = as.factor(ClusterNum)))+ 
-  geom_boxplot(color = "black",
-               fill = as.factor(colors)) + geom_jitter(color = "black") + labs(title = "Elevation across clusters", 
-                                                                               x = "Cluster Number", y = "Elevation (m)") +
-  theme(plot.title = element_text(hjust = 0.5))
-
-
-
-high.mems %>%
-  filter(TreatCat != "N") %>%
-  ggplot(aes(x = as.factor(ClusterNum), y = TimeSince)) + 
-           geom_boxplot(color = "black") + geom_jitter(color = "black")
-
-
-ggplot(high.mems, aes(x = as.factor(ClusterNum), y = AvgPrecip, color = as.factor(Type)))+ 
-  geom_boxplot(color = c("#69b3a2", "grey"),
-               fill = as.factor(colors)) + labs(title = "Average annual precipitation across clusters", 
-                                                                               x = "Cluster Number", y = "Average annual precipitation (mm)") +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"))
-
-
-high.mems %>%
-  mutate(ph30true = PH_30cm/10) %>%
-  mutate(Type = ifelse(ClusterNum == 9, "Highlighted", "Normal")) %>%
-  ggplot(aes(x = as.factor(ClusterNum), y= BD_5cm, fill = Type, alpha = Type)) + 
-  geom_boxplot() +
-  scale_fill_manual(values=c("purple4", "grey")) +
-  scale_alpha_manual(values=c(1,0.1)) +
-  theme(legend.position = "none") +
-  labs(title = "Soil bulk density at 5 cm across clusters", 
-      x = "Cluster Number", y = "Soil bulk density (kg / cubic-meter) at 5 cm") +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
-        axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"))
-
-# Scatterplot
-plot(high.mems$PH_30cm, high.mems$HZUpperMaxEff)
 
 
 

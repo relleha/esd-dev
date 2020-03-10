@@ -58,6 +58,7 @@ write.csv(sprich.count.gen, "sprich.count.gen.csv")
 # Update at home, for some reason updated codes didn't save
 # Genus level codes
 sprich.count.gen.all <- read.csv("sprich.count.gen.all.csv")
+
 # Join sprich data and codes 
 sprich <- left_join(sprich, sprich.count.gen.all)
 sprich <- dplyr::select(sprich, -Species, -Count)
@@ -65,3 +66,6 @@ sprich <- na.omit(sprich)
 # Remove duplicates
 sprich <- distinct(sprich)
 sprich.wide <- spread(sprich, Group, Presence, fill = 0)
+head(sprich.wide)
+
+write.csv(sprich.wide, "sprich.wide.csv")
