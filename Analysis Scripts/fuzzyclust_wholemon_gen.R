@@ -44,6 +44,8 @@ fg.foliar <- subset(fg.foliar, fg.foliar$Species %in% fg.count$Species)
 fg.foliar <- spread(fg.foliar, key = "Species", value = "Percent")
 fg.foliar <- select(fg.foliar, -ID)
 colSums(fg.foliar)
+# Woody plants over 100: frigida, nova, tridentata, chrysothamnus, ericameria, gutierrezia, mono and scop, winterfat,
+# pied, so chrysothamnus is hte only one that would need justification (for not being species specific)
 # With soil is saved as dataframe
 # write.csv(fg.foliar, "fg.foliar.gen.s.csv")
 fg.foliar.dist <- vegdist(fg.foliar, method = "bray", binary = FALSE)
@@ -158,8 +160,8 @@ high.mems <- filter(topmems, MemVal > 0.6)
 low.mems <- filter(topmems, MemVal < 0.6)
 write.csv(high.mems, "highmems.gen.csv")
 write.csv(low.mems, "lowmems.gen.csv")
-# 139 are high (76%)
-# 74 low (24%)
+# 139 are high (65%)
+# 74 low (35%)
 
 
 # Summaries of species
@@ -217,14 +219,17 @@ highmems.sprich.count <- highmems.sprich.count %>%
                                                               
 highmems.sprich.count <- select(highmems.sprich.count, -Count)
 # Join summary tables
-high.mem.sums.sprich <- high.mem.sums %>%
+high.mem.sums <- high.mem.sums %>%
   inner_join(high.mems.min) %>%
   inner_join(high.mems.max) %>%
+  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
+write.csv(high.mem.sums, "high.mem.sums.csv")
+
+high.mems.sprich.sums <- high.mem.sums %>%
   inner_join(highmems.sprich.count) 
+write.csv(high.mems.sprich.sums, "high.mems.sprich.sums.csv")
 write.csv(highmems.sprich.count, "highmems.sprich.count.csv")
-write.csv(high.mem.sums.sprich, "high.mem.sums.sprich.csv")
-
-
+# Make structure table
 
 
 
