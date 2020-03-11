@@ -231,35 +231,29 @@ write.csv(high.mems.sprich.sums, "high.mems.sprich.sums.csv")
 write.csv(highmems.sprich.count, "highmems.sprich.count.csv")
 # Make structure table
 
+# Summarize by broad functional groups
+fgroup.codes.broad <- read.csv("fgroup.codes.broad.csv")
+fgroup.codes.genera <- read.csv("fgroup.codes.genera.csv")
+fgroup.codes.broad <- rename(fgroup.codes.broad, Species = SpeciesCode)
+fgroup.codes.broad <- left_join(fgroup.codes.genera, fgroup.codes.broad)
+fgroup.codes.broad <- fgroup.codes.broad %>%
+  select(-Species) %>%
+  rename(Species = Group)
+highmem.sums.broad <- high.mem.sums %>%
+  left_join(fgroup.codes.broad) 
+highmem.sums.broad <- highmem.sums.broad %>%
+  distinct() %>%
+  na.omit() %>%
+  select(-Species, -MinCover, -MaxCover) %>%
+  group_by(Cluster, CoarseGroup) %>%
+  summarise(MeanSum = sum(MeanCover))
+write.csv(highmem.sums.broad, "highmem.sums.broad.csv")
+# Updated frequencies for functional groups from SPRICH
+highmem.frequpdate <- select(high.mem.sums, Cluster, Species, MeanCover)
+highmem.frequpdate <- left_join(highmem.frequpdate, highmems.sprich.count)
+write.csv(highmem.frequpdate, "highmem.frequpdate.csv")
 
 
-# Alternatively, frequency with LPI
-high.mems.count <- high.mems %>%
-  select(Cluster, Abies:Yucca) %>%
-  gather(Species, Mean, Abies:Yucca) %>%
-  filter(Mean > 0) %>%
-  select(-Mean) %>%
-  group_by(Cluster, Species) %>%
-  summarise(Count = n()) %>%
-  mutate(Frequency = ifelse(Cluster == "V1" | Cluster == "V15" | Cluster == "V3" | Cluster == "V5", (Count*100)/5,
-                            ifelse(Cluster == "V10", (Count*100)/15,
-                                   ifelse(Cluster == "V11" | Cluster == "V16" | Cluster == "V8", (Count*100)/9,
-                                          ifelse(Cluster == "V12" | Cluster == "V4", (Count*100)/11,
-                                                 ifelse(Cluster == "V13", (Count*100)/8,
-                                                        ifelse(Cluster == "V14", (Count*100)/14,
-                                                               ifelse(Cluster == "V2" | Cluster == "V7", (Count*100)/10,
-                                                                      ifelse(Cluster == "V6", (Count*100)/6, (Count*100)/7)))))))))
-
-table(high.mems$Cluster)
-
-high.mem.sums <- high.mem.sums %>%
-  inner_join(high.mems.min) %>%
-  inner_join(high.mems.max) %>%
-  inner_join(high.mems.count) %>%
-  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
-high.mem.sums <- dplyr::select(high.mem.sums, -Count)
-
-write.csv(high.mem.sums, "high.mem.sums.gen.csv")
 
 
 
