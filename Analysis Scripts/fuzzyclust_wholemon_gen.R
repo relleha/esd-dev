@@ -284,6 +284,41 @@ high.mems.jmp <- mutate(high.mems, ClusterCat = ifelse(Cluster == 1, "V1",
 write.csv(high.mems.jmp, "high.mems.jmp.csv")
 
 
+# Summarize abiotics for highmems
+highmems.abiotics <- high.mems %>%
+  group_by(Cluster) %>%
+  summarise(MinElevation = min(Elevation),
+            MaxElevation = max(Elevation),
+            MinPrecip = min(AvgPrecip),
+            MaxPrecip = max(AvgPrecip),
+            MinSlope = min(Slope),
+            MaxSlope = max(Slope),
+            MinDepth = min(Depth),
+            MaxDepth = max(Depth),
+            MinR = min(R),
+            MaxR = max(R),
+            MinSurfFrag = min(SurfaceFrags),
+            MaxSurfFrag = max(SurfaceFrags),
+            MinOC = min(OC_5cm),
+            MaxOC = max(OC_5cm),
+            MinPH = min(PH30div),
+            MaxPH = max(PH30div),
+            MinClay = min(Clay_30cm),
+            MaxClay = max(Clay_30cm),
+            MinSand = min(Sand_0cm),
+            MaxSand = max(Sand_0cm))
+
+
+soil.data.table <- read.csv("soil.data.table.csv")
+soil.data.table <- select(soil.data.table, -X)
+# Subset by clusters
+high12 <- filter(high.mems, Cluster == 12)
+soils12 <- subset(soil.data.table, soil.data.table$PrimaryKey %in% high12$PrimaryKey)
+
+temp <- filter(high.mems, PlotID == "Gravelly Loam - 54" | PlotID == "Gravelly Loam - 53")
+
+
+
 
 # Filter treated plots
 treated <- filter(topmems, TreatCat != "N")
@@ -342,7 +377,7 @@ ordispider(vegPCA, topmems$Cluster, col = "gray", label = T)
 
 # Environmental ordination
 env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, PH_30cm, OC_5cm,
-            Depth, MaxEff, Clay_30cm, HZUpperMaxEff, R)
+            Depth, MaxEff, R)
 env.dist <- daisy(env, metric = "gower")
 envPCA <- cmdscale(env.dist)
 ordiplot(envPCA, type = "t")
