@@ -17,7 +17,7 @@
 "16",1,"Hymenoxys",20
 "17",1,"Juniperus.monosperma",40
 "18",1,"Juniperus.scopulorum",20
-"19",1,"Kraschenninikovia ",40
+"19",1,"Kraschenninikovia.",40
 "20",1,"Linum",20
 "21",1,"Muhlenbergia.B",100
 "22",1,"Nox",20
@@ -53,7 +53,7 @@
 "52",2,"Juniperus.monosperma",45.4545454545455
 "53",2,"Juniperus.scopulorum",45.4545454545455
 "54",2,"Koeleria.B",9.09090909090909
-"55",2,"Kraschenninikovia ",18.1818181818182
+"55",2,"Kraschenninikovia.",18.1818181818182
 "56",2,"Lupinus",9.09090909090909
 "57",2,"Machaeranthera",9.09090909090909
 "58",2,"Mentzelia",9.09090909090909
@@ -100,7 +100,7 @@
 "99",3,"Gutierrezia",100
 "100",3,"Hesperostipa.B",27.2727272727273
 "101",3,"Juniperus.monosperma",18.1818181818182
-"102",3,"Kraschenninikovia ",45.4545454545455
+"102",3,"Kraschenninikovia.",45.4545454545455
 "103",3,"Lithospermum",9.09090909090909
 "104",3,"Machaeranthera",9.09090909090909
 "105",3,"Muhlenbergia.B",81.8181818181818
@@ -135,7 +135,7 @@
 "134",4,"Eriogonum",22.2222222222222
 "135",4,"Gutierrezia",100
 "136",4,"Hymenoxys",11.1111111111111
-"137",4,"Kraschenninikovia ",100
+"137",4,"Kraschenninikovia.",100
 "138",4,"Machaeranthera",11.1111111111111
 "139",4,"Muhlenbergia.B",100
 "140",4,"Nox",11.1111111111111
@@ -163,7 +163,7 @@
 "162",5,"Grindelia",6.66666666666667
 "163",5,"Gutierrezia",93.3333333333333
 "164",5,"Hymenoxys",33.3333333333333
-"165",5,"Kraschenninikovia ",93.3333333333333
+"165",5,"Kraschenninikovia.",93.3333333333333
 "166",5,"Lepidium",6.66666666666667
 "167",5,"Muhlenbergia.B",86.6666666666667
 "168",5,"Nox",53.3333333333333
@@ -322,7 +322,7 @@
 "321",8,"Hymenoxys",33.3333333333333
 "322",8,"Juniperus.monosperma",22.2222222222222
 "323",8,"Koeleria.B",11.1111111111111
-"324",8,"Kraschenninikovia ",44.4444444444444
+"324",8,"Kraschenninikovia.",44.4444444444444
 "325",8,"Linum",22.2222222222222
 "326",8,"Lithospermum",11.1111111111111
 "327",8,"Lupinus",11.1111111111111
@@ -364,7 +364,7 @@
 "363",9,"Eriogonum",16.6666666666667
 "364",9,"Gutierrezia",83.3333333333333
 "365",9,"Hesperostipa.B",16.6666666666667
-"366",9,"Kraschenninikovia ",33.3333333333333
+"366",9,"Kraschenninikovia.",33.3333333333333
 "367",9,"Linum",16.6666666666667
 "368",9,"Lithospermum",16.6666666666667
 "369",9,"Machaeranthera",33.3333333333333
@@ -398,7 +398,7 @@
 "397",10,"Hesperostipa.B",20
 "398",10,"Heterotheca",10
 "399",10,"Hymenoxys",20
-"400",10,"Kraschenninikovia ",10
+"400",10,"Kraschenninikovia.",10
 "401",10,"Linum",20
 "402",10,"Machaeranthera",20
 "403",10,"Muhlenbergia.B",40
@@ -435,7 +435,7 @@
 "434",11,"Hesperostipa.B",12.5
 "435",11,"Heterotheca",12.5
 "436",11,"Juniperus.monosperma",12.5
-"437",11,"Kraschenninikovia ",12.5
+"437",11,"Kraschenninikovia.",12.5
 "438",11,"Linum",12.5
 "439",11,"Machaeranthera",62.5
 "440",11,"Muhlenbergia.B",12.5
@@ -473,7 +473,7 @@
 "472",12,"Hymenoxys",42.8571428571429
 "473",12,"Juniperus.scopulorum",14.2857142857143
 "474",12,"Koeleria.B",57.1428571428571
-"475",12,"Kraschenninikovia ",14.2857142857143
+"475",12,"Kraschenninikovia.",14.2857142857143
 "476",12,"Linum",42.8571428571429
 "477",12,"Lupinus",14.2857142857143
 "478",12,"Mirabilis",14.2857142857143
@@ -508,7 +508,7 @@
 "507",13,"Eriogonum",20
 "508",13,"Gutierrezia",80
 "509",13,"Hymenoxys",20
-"510",13,"Kraschenninikovia ",40
+"510",13,"Kraschenninikovia.",40
 "511",13,"Muhlenbergia.B",60
 "512",13,"Nox",40
 "513",13,"Opuntia",40
@@ -536,7 +536,7 @@
 "535",14,"Hymenoxys",11.1111111111111
 "536",14,"Juniperus.monosperma",33.3333333333333
 "537",14,"Koeleria.B",11.1111111111111
-"538",14,"Kraschenninikovia ",66.6666666666667
+"538",14,"Kraschenninikovia.",66.6666666666667
 "539",14,"Muhlenbergia.B",66.6666666666667
 "540",14,"Nox",44.4444444444444
 "541",14,"Opuntia",77.7777777777778
@@ -572,7 +572,7 @@
 "571",15,"Gutierrezia",100
 "572",15,"Hymenoxys",20
 "573",15,"Juniperus.scopulorum",20
-"574",15,"Kraschenninikovia ",40
+"574",15,"Kraschenninikovia.",40
 "575",15,"Machaeranthera",20
 "576",15,"Muhlenbergia.B",20
 "577",15,"Nox",100
@@ -601,7 +601,7 @@
 "600",16,"Erigeron",20
 "601",16,"Gutierrezia",100
 "602",16,"Juniperus.monosperma",20
-"603",16,"Kraschenninikovia ",80
+"603",16,"Kraschenninikovia.",80
 "604",16,"Muhlenbergia.B",60
 "605",16,"Nox",60
 "606",16,"Opuntia",20

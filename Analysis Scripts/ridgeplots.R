@@ -283,3 +283,18 @@ ggplot(high.mems, aes(y = reorder(as.factor(ClusterNum), desc(ClusterNum)), x = 
         axis.title.y = element_blank(),
         axis.text.y = element_blank(),
         legend.position = "none")
+
+
+# OC
+ggplot(high.mems, aes(y = as.factor(Cluster), x = OC_5cm, fill = as.factor(Cluster))) +
+  geom_density_ridges(alpha = 0.8, stat = "binline") + 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) + 
+  labs( x = "Organic Carbon at 5 cm (g/kg)", y = "Cluster Number") +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 20), 
+        axis.title.x = element_text(face = "bold", size = 16),
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        legend.position = "none")

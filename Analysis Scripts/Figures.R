@@ -1,6 +1,6 @@
 # Building figures with fuzzyclust_wholemon_gen
 
-setwd("C:\\Users\\aheller\\Desktop\\ESDs\\Analysis\\esd-dev\\Working Tables")
+setwd("C:\\Users\\aheller\\Desktop\\ESDs\\Analysis\\esd-dev\\Tables")
 setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Working Tables")
 
 
@@ -184,25 +184,24 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Depth, fill = as.factor(Cluste
   geom_point(alpha = 0.5) 
 
 
-# PH
-ggplot(high.mems, aes(x = as.factor(Cluster), y = PH30div, fill = as.factor(Cluster))) + 
-  geom_boxplot(color = "black", varwidth = TRUE) +
+# SurfaceFrags(bottomplot)
+ggplot(high.mems, aes(x = as.factor(Cluster), y = R, fill = as.factor(Cluster)))+ 
+  geom_boxplot(color = "black", varwidth = TRUE) + 
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
-  labs(y = "Soil pH at 30 cm") + 
-  theme(axis.title.y = element_text(face = "bold", size = 20), 
-        axis.title.x = element_blank(),
-        axis.text.x=element_blank(),
-        axis.ticks.x=element_blank(),
+  labs(y = "Coarse Fragments on Soil Surface (%)", x = "Cluster Number") + 
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 28),  
+        axis.title.y = element_text(face = "bold", size = 18), 
+        axis.title.x = element_text(face = "bold", size = 18),
+        axis.text.x = element_text(face = "bold", size = 14),
         axis.text.y = element_text(face = "bold", size = 14),
         legend.position = "none") + 
-  geom_point(alpha = 0.5) 
+  geom_point(alpha = 0.4) 
 
 
-
-# OC
+# OC (right)
 ggplot(high.mems, aes(x = as.factor(Cluster), y = OC_5cm, fill = as.factor(Cluster))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
@@ -216,42 +215,67 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = OC_5cm, fill = as.factor(Clust
         axis.ticks.x=element_blank(),
         axis.text.y = element_text(face = "bold", size = 14),
         legend.position = "none") + 
+  scale_y_continuous(position = "right") +
   geom_point(alpha = 0.5) 
 
 
 
-# SurfaceFrags
-ggplot(high.mems, aes(x = as.factor(Cluster), y = R, fill = as.factor(Cluster))) + 
+# PH right
+ggplot(high.mems, aes(x = as.factor(Cluster), y = PH30div, fill = as.factor(Cluster))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
-  labs(y = "Coarse Fragments on Soil Surface (%)") + 
+  labs(y = "Soil pH at 30 cm") + 
   theme(axis.title.y = element_text(face = "bold", size = 20), 
         axis.title.x = element_blank(),
         axis.text.x=element_blank(),
         axis.ticks.x=element_blank(),
         axis.text.y = element_text(face = "bold", size = 14),
         legend.position = "none") + 
+  scale_y_continuous(position = "right") +
   geom_point(alpha = 0.5) 
 
 
-# Litter
-ggplot(high.mems, aes(x = as.factor(Cluster), y = L, fill = as.factor(Cluster))) + 
+# Surface Clay
+ggplot(high.mems, aes(x = as.factor(Cluster), y = Clay_30cm, fill = as.factor(Cluster))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
-  labs(y = "Herbaceous Litter (%)") + 
+  labs(y = "Soil Clay (%) at 30 cm") + 
   theme(axis.title.y = element_text(face = "bold", size = 20), 
         axis.title.x = element_blank(),
         axis.text.x=element_blank(),
         axis.ticks.x=element_blank(),
         axis.text.y = element_text(face = "bold", size = 14),
         legend.position = "none") + 
+  scale_y_continuous(position = "right") +
   geom_point(alpha = 0.5) 
+
+
+
+
+# Sand, bottom plot
+ggplot(high.mems, aes(x = as.factor(Cluster), y = Sand_0cm, fill = as.factor(Cluster))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  labs(y = "Sand (%) at Soil Surface", x = "Cluster Number") + 
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 28),  
+        axis.title.y = element_text(face = "bold", size = 18), 
+        axis.title.x = element_text(face = "bold", size = 18),
+        axis.text.x = element_text(face = "bold", size = 14),
+        axis.text.y = element_text(face = "bold", size = 14),
+        legend.position = "none") + 
+  scale_y_continuous(position = "right") +
+  geom_point(alpha = 0.4) 
+
+
 
 
 
@@ -264,23 +288,6 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y =  herbaceous, fill = as.factor(
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
   labs(y = "Mean Herbaceous Heights (cm)") + 
-  theme(axis.title.y = element_text(face = "bold", size = 20), 
-        axis.title.x = element_blank(),
-        axis.text.x=element_blank(),
-        axis.ticks.x=element_blank(),
-        axis.text.y = element_text(face = "bold", size = 14),
-        legend.position = "none") + 
-  geom_point(alpha = 0.5) 
-
-
-# Soil Stab
-ggplot(high.mems, aes(x = as.factor(Cluster), y =  BC, fill = as.factor(Cluster))) + 
-  geom_boxplot(color = "black", varwidth = TRUE) +
-  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
-                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
-                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
-                               "steelblue2", "lightskyblue1")) +
-  labs(y = "Soil Stability, No Canopy") + 
   theme(axis.title.y = element_text(face = "bold", size = 20), 
         axis.title.x = element_blank(),
         axis.text.x=element_blank(),

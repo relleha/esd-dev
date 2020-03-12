@@ -202,7 +202,7 @@ table(high.mems$Cluster)
 names(highmems.sprich.count)
 
 highmems.sprich.count <- highmems.sprich.count %>%
-  select(Cluster, Abies:Yucca) %>%
+  dplyr::select(Cluster, Abies:Yucca) %>%
   gather(Species, Count, Abies:Yucca) %>%
   filter(Count > 0) %>%
   select(-Count) %>%
@@ -254,6 +254,22 @@ highmem.frequpdate <- left_join(highmem.frequpdate, highmems.sprich.count)
 write.csv(highmem.frequpdate, "highmem.frequpdate.csv")
 
 
+# Save highmem table as categorical for JMP
+high.mems.jmp <- mutate(high.mems, ClusterCat = ifelse(Cluster == 1, "V1",
+                                                       ifelse(Cluster == 2, "V2",
+                                                              ifelse(Cluster == 3, "V3",
+                                                                     ifelse(Cluster == 4, "V4",
+                                                                            ifelse(Cluster == 5, "V5",
+                                                                                   ifelse(Cluster == 6, "V6",
+                                                                                          ifelse(Cluster == 7, 'V7',
+                                                                                                 ifelse(Cluster == 8, "V8",
+                                                                                                        ifelse(Cluster == 9, "V9",
+                                                                                                               ifelse(Cluster == 10, "V10",
+                                                                                                                      ifelse(Cluster == 11, "V11",
+                                                                                                                             ifelse(Cluster == 12, "V12",
+                                                                                                                                    ifelse(Cluster == 13, "V13",
+                                                                                                                                           ifelse(Cluster == 14, "V14",
+                                                                                                                                                  ifelse(Cluster == 15, "V15", "V16"))))))))))))))))
 
 
 
@@ -265,8 +281,7 @@ write.csv(highmem.frequpdate, "highmem.frequpdate.csv")
 
 
 
-
-
+write.csv(high.mems.jmp, "high.mems.jmp.csv")
 
 
 
