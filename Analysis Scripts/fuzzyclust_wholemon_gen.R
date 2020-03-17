@@ -409,10 +409,32 @@ fr <- apply(fg.foliar>0, 2, sum)[indval$pval<=0.05]
 indvalsummary <- data.frame(group=gr, indval=iv, pvalue=pv, freq=fr)
 indvalsummary <- indvalsummary[order(indvalsummary$group, -indvalsummary$indval),]
 indvalsummary
-
-
-
-
+# Try indicator species analysis with presence/absence species richness
+sprich.wide.subset <- subset(sprich.wide, sprich.wide$PrimaryKey %in% high.mems$PrimaryKey)
+spgroups <- high.mems$Cluster
+spgroups
+sprich.pa <- select(sprich.wide.subset, -PrimaryKey)
+# Remote species with no presence
+colSums(sprich.pa)
+sprich.pa <- select(sprich.pa, -Abies, -Almutaster, -Artemisia.bigelovii, -Artemisia.filifolia,
+                    -Brickellia, -Bromus.b, -Chaenactis, -Cholla, -Cryptantha, -Dalea, -Ephedra, -Erysimum,
+                    -Escobaria, -Fallugia, -Helianthella, -Heliomeris, -Iris, -Lactuca, -Lesquerella,
+                    -Lycium, -Mertensia, -Pediocactus, -Platyschkuhria, -Rosa, -Sarcobatus, -Senecio, -Solidago,
+                    -Stephanomeria, -Tradescantia, -Verbena)
+indval <- indval(sprich.pa, high.mems$Cluster)
+summary(indval)
+gr <- indval$maxcls[indval$pval<=0.05]
+iv <- indval$indcls[indval$pval<=0.05]
+pv <- indval$pval[indval$pval<=0.05]
+fr <- apply(fg.foliar>0, 2, sum)[indval$pval<=0.05]
+indvalsummary <- data.frame(group=gr, indval=iv, pvalue=pv, freq=fr)
+indvalsummary <- indvalsummary[order(indvalsummary$group, -indvalsummary$indval),]
+indvalsummary
+# Other package
+spgroups <- high.mems$Cluster
+spgroups
+indval <- multipatt(sprich.pa, spgroups, control = how(nperm=999))
+summary(indval)
 
 # Treatstack
 treated <- filter(high.mems, TreatCat != "N")
