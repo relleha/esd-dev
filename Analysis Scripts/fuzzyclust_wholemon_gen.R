@@ -539,11 +539,46 @@ plot(vars.mfso, dis = fg.foliar.dist)
 
 
 
-# Summarize species by cluster
+# Some analysis by regions
+soils.data <- read.csv("soil.data.table.csv")
+region1 <- filter(high.mems, Longitude < -105.9280862)
+r1soils <- subset(soils.data, soils.data$PrimaryKey %in% region1$PrimaryKey)
+r1soils <- inner_join(r1soils, region1)
+r1.12 <- filter(r1soils, Cluster == 12)
+r1.1 <- filter(r1soils, Cluster == 1)
+r1.treat <- filter(r1soils, TreatCat != "N")
+temp <- filter(r1soils, PercentClay > 22)
 
+# Join for all highmems
+high.mems.soils <- subset(soils.data, soils.data$PrimaryKey %in% high.mems$PrimaryKey)
+high.mems.soils <- select(high.mems.soils, -X)
+high.mems.soils <- select(high.mems.soils, PrimaryKey, Texture, PercentClay, SandEst, TotalFragments, 
+                          HorizonNumber)
+high.mems.soils$HorizonN2 <- high.mems.soils$HorizonNumber
+high.mems.soils$HorizonN3 <- high.mems.soils$HorizonNumber
+high.mems.soils$HorizonN4 <- high.mems.soils$HorizonNumber
+names(high.mems.soils)
+high.mems.soils$Text <- "Text"
+high.mems.soils$Clay <- "Clay"
+high.mems.soils$Sand <- "Sand"
+high.mems.soils$Frags <- "Frags"
+high.mems.soils <- select(high.mems.soils, PrimaryKey:TotalFragments, HorizonNumber, Text,
+                          HorizonN2, Clay, HorizonN3, Sand, HorizonN4, Frags)
+high.mems.soils <- high.mems.soils %>%
+  unite(TextH, HorizonNumber:Text, sep = ".", remove = TRUE) %>%
+  unite(ClayH, HorizonN2:Clay, sep = ".", remove = TRUE) %>%
+  unite(SandH, HorizonN3:Sand, sep = ".", remove = TRUE) %>%
+  unite(FragsH, HorizonN4:Frags, sep = ".", remove = TRUE)
+names(high.mems.soils)
+high.mems.soils <- high.mems.soils %>%
+  group_by(PrimaryKey) %>%
+  spread(TextH, Texture) %>%
+  spread(ClayH, PercentClay) %>%
+  spread(SandH, SandEst) %>%
+  spread(FragsH, TotalFragments) 
 
-
-
-
-
-temp <- filter(analysis.table, PlotID == "Malpais 119")
+high.mems.soils.notext <- high.mems.soils %>%
+  select(1, 8:25)
+high.mems.soils.notext <- high.mems.soils.notext %>%
+  group_by(PrimaryKey) %>%
+  summarise_all(sum)
