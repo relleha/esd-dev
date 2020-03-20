@@ -614,3 +614,12 @@ v11soils <- high.mems %>%
 
 sagebrushsoils <- rbind(sagebrushsoils, v15soils)
 sagebrushsoils <- rbind(sagebrushsoils, v11soils)
+
+
+
+
+
+
+# Scatterplot of soil ph and max eff
+ggplot(topmems, aes(x = HZUpperMaxEff, y= PH_30cm)) + 
+  geom_point()
