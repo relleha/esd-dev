@@ -82,6 +82,11 @@ veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.2, maxit = 1000)
 veg.fanny$coeff
 # Build a dataframe of membership values
 fanny.mems <- as.data.frame(veg.fanny$membership)
+fanny.mems <- fanny.mems %>%
+  mutate_if(is.numeric, round, digits = 3)
+fanny.mems <- rename(fanny.mems, V1 = V1, V2 = V12, V3 = V4, V4 = V16, V5 = V14, V6 = V10, V7 = V7,
+                     V8 = V11, V9 = V6, V10 = V2, V11 = V13, V12 = V9, V13 = V15, V14 = V8,
+                     V15 = V3, V16 = V5)
 # Ordination
 clusplot(veg.fanny, lines = 0, labels = 3, plotchar = FALSE, col.text = "black", cex.text = 0.9)
 
@@ -188,6 +193,15 @@ high.mems.max <- high.mems %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(max))
+
+
+# Lowmems species into long format
+names(low.mems)
+low.mems <- select(low.mems, ID:OldCluster, Cluster, MemVal:SS_T)
+low.long <- select(low.mems, PrimaryKey, PlotID, Cluster, MemVal, AvgPrecip, Slope, Elevation, 
+                   MaxEff, HZUpperMaxEff, Depth, R, S, Gap2, TreatType:TreatCat, Clay_5cm:Yucca)
+low.long <- gather(low.long, Type, Cover, AvgPrecip:Yucca, factor_key = FALSE)
+write.csv(low.long, "low.long.csv")
 
 # Calculate frequency with species richness
 names(topmems)
@@ -582,3 +596,9 @@ high.mems.soils.notext <- high.mems.soils %>%
 high.mems.soils.notext <- high.mems.soils.notext %>%
   group_by(PrimaryKey) %>%
   summarise_all(sum)
+
+
+
+
+
+temp <- filter(high.mems, Cluster == 1)

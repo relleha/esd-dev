@@ -11,8 +11,8 @@ tci <- read.csv("tci.csv")
 tci <- subset(tci, tci$PrimaryKey %in% analysis.table$PrimaryKey)
 analysis.table <- inner_join(analysis.table, tci)
 env <- dplyr::select(analysis.table, AvgPrecip, Slope, Depth, Elevation, MaxEff, HZUpperMaxEff, 
-              SurfacePctClay, R, PH_30cm, OC_5cm,
-              TimeSince, MaxFrags, TCI)
+              R, PH_30cm, OC_5cm, TreatCat, Latitude, Longitude, Clay_30cm,
+              TimeSince)
 
 # BIOENV
 bioenv <- bioenv(fg.foliar.dist, env, method = "spearman",  metric = "gower")
