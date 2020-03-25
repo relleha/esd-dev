@@ -202,7 +202,13 @@ low.long <- select(low.mems, PrimaryKey, PlotID, Cluster, MemVal, AvgPrecip, Slo
                    MaxEff, HZUpperMaxEff, Depth, R, S, Gap2, TreatType:TreatCat, Clay_5cm:Yucca)
 low.long <- gather(low.long, Type, Cover, AvgPrecip:Yucca, factor_key = FALSE)
 write.csv(low.long, "low.long.csv")
-
+# Low sprich
+lows <- select(low.mems, PrimaryKey, PlotID)
+low.sprich <- subset(sprich.wide, sprich.wide$PrimaryKey %in% lows$PrimaryKey)
+low.sprich <- gather(low.sprich, Species, Count, Abies:Yucca)
+low.sprich <- filter(low.sprich, Count > 0)
+low.sprich <- left_join(low.sprich, lows)
+write.csv(low.sprich, "low.sprich.csv")
 # Calculate frequency with species richness
 names(topmems)
 topmems.sprich <- select(topmems, PrimaryKey, Cluster)
@@ -601,4 +607,61 @@ high.mems.soils.notext <- high.mems.soils.notext %>%
 
 
 
-temp <- filter(high.mems, Cluster == 1)
+# Join high and low mem tables; subset plots to clusters and concepts
+lowmems.assign <- read.csv("lowmems.assign.csv")
+names(lowmems.assign)
+lowmems.assign <- filter(lowmems.assign, Final.Cluster != "Multisite")
+lowmems.assign <- select(lowmems.assign, PrimaryKey, Site = Ecological.Site.Concept, Cluster = Final.Cluster)
+lowmems.assign$V <- "V"
+lowmems.assign <- select(lowmems.assign, PrimaryKey, V, Site, Cluster)
+lowmems.assign <- unite(lowmems.assign, Final, V:Cluster, sep = ".")
+
+# Assign highmems
+names(high.mems)
+high.assign <- select(high.mems, PrimaryKey, Cluster, AvgPrecip, Slope, Elevation, Latitude, Longitude, 
+                      Depth, PH_30cm, R, SurfaceFrags, MaxFrags)
+high.assign <- mutate(high.assign, Concept = ifelse(Longitude < -105.9280862 & PH_30cm < 80 & Depth < 51, 1,
+                                                    ifelse(Longitude < -105.9280862 & PH_30cm < 80 & Depth > 50, 2,
+                                                           ifelse(Longitude < -105.9280862 & PH_30cm > 7.9, 3, 
+                                              ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm < 79, 4,
+                                              ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm > 78 & Slope < 2 & Depth < 51, 5,
+                                              ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm > 78 & Slope < 2 & Depth > 50, 6,
+                                              ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm > 78 & Slope > 1 & Depth < 51, 7,
+                                                     ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm > 78 & Slope > 2 & Depth > 50, 8,
+                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm < 73 & Elevation > 2330, 9,
+                                                     ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 72 & PH_30cm < 76 & Depth < 60 & Elevation > 2330, 10,
+                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 72 & PH_30cm < 76 & Depth > 59 & Elevation > 2330, 11,
+                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 73 & Slope < 5 & Depth < 51, 12,
+                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 73 & Slope < 5 & Depth > 50, 13,
+                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 73 & Slope > 4 & Depth < 51, 14,
+                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 73 & Slope > 4 & Depth > 50, 15,
+                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 80 & Elevation > 2330, 18, 50)))))))))))))))))
+unknown <- filter(high.assign, Concept == 50)
+
+high.assign <- mutate(high.assign, Concept = ifelse(PrimaryKey == "17070509064965912017-09-01", 11,
+                                                    ifelse(PrimaryKey == "14061610361458482014-09-01", 9,
+                                                           ifelse(PrimaryKey == "15071309124872102015-09-01", 1,
+                                              ifelse(PrimaryKey == "150817154044172015-09-01", 4,
+                                              ifelse(PrimaryKey == "14091111134145332014-09-01", 8, high.assign$Concept))))))
+
+high.assign$V <- "V"
+high.assign <- select(high.assign, PrimaryKey, V, Concept, Cluster)
+high.assign <- unite(high.assign, Final, V:Cluster, sep = ".")
+
+all.assigned <- rbind(high.assign, lowmems.assign)
+# Add abiotic vars for CART
+names(analysis.table)
+abiotics.all <- select(analysis.table, PrimaryKey, Elevation, AvgPrecip, Slope, Depth, PH_30cm, Sand_5cm, Sand_15cm, 
+                       Clay_15cm, Clay_30cm, SurfaceFrags, TreatType, TimeSince, PDIR, HZUpperMaxEff, SurfacePctClay, 
+                       MaxFrags, Slope_Shape)
+all.assigned <- left_join(all.assigned, abiotics.all)
+write.csv(all.assigned, "all.assigned.csv")
+
+unique(all.assigned$Final)
+table(all.assigned$Final)
+
+all.summary <- all.assigned %>%
+  group_by(Final) %>%
+  summarize(count = n())
+
+# Probably have to partition by region for CART
