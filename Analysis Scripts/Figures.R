@@ -126,7 +126,7 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Elevation, fill = as.factor(Cl
         axis.text.x=element_blank(),
         axis.ticks.x=element_blank(),
         axis.text.y = element_text(face = "bold", size = 14),
-        axis.title.y = element_text(face = "bold", size = 20),
+        axis.title.y = element_text(face = "bold", size = 18),
         legend.position = "none") + 
   geom_point(alpha = 0.5)
 
@@ -140,7 +140,7 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = AvgPrecip, fill = as.factor(Cl
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
   labs(y = "Average Annual Precipitation (mm)") + 
-  theme(axis.title.y = element_text(face = "bold", size = 20), 
+  theme(axis.title.y = element_text(face = "bold", size = 18), 
         axis.title.x = element_blank(),
         axis.text.x=element_blank(),
         axis.ticks.x=element_blank(),
@@ -156,7 +156,7 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Slope, fill = as.factor(Cluste
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
   labs(y = "Slope (%)") + 
-  theme(axis.title.y = element_text(face = "bold", size = 20), 
+  theme(axis.title.y = element_text(face = "bold", size = 18), 
         axis.title.x = element_blank(),
         axis.text.x=element_blank(),
         axis.ticks.x=element_blank(),
@@ -174,13 +174,54 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Depth, fill = as.factor(Cluste
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
   labs(y = "Soil Pit Depth (cm)") + 
-  theme(axis.title.y = element_text(face = "bold", size = 20), 
+  theme(axis.title.y = element_text(face = "bold", size = 18), 
         axis.title.x = element_blank(),
         axis.text.x=element_blank(),
         axis.ticks.x=element_blank(),
         axis.text.y = element_text(face = "bold", size = 14),
         legend.position = "none") + 
   geom_point(alpha = 0.5)  + scale_y_continuous(trans = "reverse")
+
+# deptj (bottomplot)
+ggplot(high.mems, aes(x = as.factor(Cluster), y = Depth, fill = as.factor(Cluster)))+ 
+  geom_boxplot(color = "black", varwidth = TRUE) + 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  labs(y = "Soil Pit Depth (cm)", x = "Cluster Number") + 
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 28),  
+        axis.title.y = element_text(face = "bold", size = 18), 
+        axis.title.x = element_text(face = "bold", size = 18),
+        axis.text.x = element_text(face = "bold", size = 14),
+        axis.text.y = element_text(face = "bold", size = 14),
+        legend.position = "none") + 
+  geom_point(alpha = 0.5) + scale_y_continuous(trans = "reverse")
+
+
+# PH right
+ggplot(high.mems, aes(x = as.factor(Cluster), y = PH30div, fill = as.factor(Cluster))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  labs(y = "Soil pH at 30 cm") + 
+  theme(axis.title.y = element_text(face = "bold", size = 18), 
+        axis.title.x = element_blank(),
+        axis.text.x=element_blank(),
+        axis.ticks.x=element_blank(),
+        axis.text.y = element_text(face = "bold", size = 14),
+        legend.position = "none") + 
+  scale_y_continuous(position = "right") +
+  geom_point(alpha = 0.5) 
+
+
+
+
+
+
+
 
 
 # SurfaceFrags(bottomplot)
@@ -245,7 +286,7 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Clay_30cm, fill = as.factor(Cl
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
   labs(y = "Soil Clay (%) at 30 cm") + 
-  theme(axis.title.y = element_text(face = "bold", size = 20), 
+  theme(axis.title.y = element_text(face = "bold", size = 18), 
         axis.title.x = element_blank(),
         axis.text.x=element_blank(),
         axis.ticks.x=element_blank(),
@@ -253,6 +294,48 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Clay_30cm, fill = as.factor(Cl
         legend.position = "none") + 
   scale_y_continuous(position = "right") +
   geom_point(alpha = 0.5) 
+
+# Sand
+ggplot(high.mems, aes(x = as.factor(Cluster), y = Sand_0cm, fill = as.factor(Cluster))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  labs(y = "Soil Sand (%) at 0 cm") + 
+  theme(axis.title.y = element_text(face = "bold", size = 18), 
+        axis.title.x = element_blank(),
+        axis.text.x=element_blank(),
+        axis.ticks.x=element_blank(),
+        axis.text.y = element_text(face = "bold", size = 14),
+        legend.position = "none") + 
+  scale_y_continuous(position = "right") +
+  geom_point(alpha = 0.5) 
+
+
+# rockd, bottom plot
+ggplot(high.mems, aes(x = as.factor(Cluster), y = R, fill = as.factor(Cluster))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  labs(y = "Rock Fragments on Soil Surface (%)", x = "Cluster Number") + 
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 28),  
+        axis.title.y = element_text(face = "bold", size = 16), 
+        axis.title.x = element_text(face = "bold", size = 18),
+        axis.text.x = element_text(face = "bold", size = 14),
+        axis.text.y = element_text(face = "bold", size = 14),
+        legend.position = "none") + 
+  scale_y_continuous(position = "right") +
+  geom_point(alpha = 0.4) 
+
+
+
+
+
+
+
 # Slope, right
 ggplot(high.mems, aes(x = as.factor(Cluster), y = Slope, fill = as.factor(Cluster))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
