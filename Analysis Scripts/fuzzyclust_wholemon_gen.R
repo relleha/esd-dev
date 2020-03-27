@@ -55,6 +55,8 @@ env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, PH_30cm
                      MaxEff, HZUpperMaxEff, Clay_30cm)
                     
 # PCoA on functional groups
+vegPCA <- cmdscale(fg.foliar.dist, k = 2, eig = TRUE)
+vegPCA$GOF
 vegPCA <- cmdscale(fg.foliar.dist)
 ordiplot(vegPCA, type = "text")
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
@@ -63,7 +65,6 @@ plot(fit, p.max = 0.05, col = "red")
 fit <- envfit(vegPCA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 fit
 plot(fit, p.max = 0.05, col = "blue")
-
 
 
 # Test indicator species
@@ -504,18 +505,6 @@ rpart.rules(envtree)
 
 
 
-# Cluster on environmental vars
-names(env)
-env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, PH_30cm, MaxEff, HZUpperMaxEff,
-                     OC_5cm)
-env.dist <- daisy(env, metric = "gower")
-envPCA <- cmdscale(env.dist)
-ordiplot(envPCA, type = "text")
-ordiplot(envPCA, dis = "si", type = "n", main = "PCoA of Abiotic Variables")
-stars(veg.fanny$membership, locatio = envPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.05, col.segments = colors)
-legend("topright", legend = paste("Cluster", 1:16),
-       col = colors, pt.bg = colors, bty = "n", pch = 21)
-
 
 
 
@@ -616,6 +605,11 @@ lowmems.assign$V <- "V"
 lowmems.assign <- select(lowmems.assign, PrimaryKey, V, Site, Cluster)
 lowmems.assign <- unite(lowmems.assign, Final, V:Cluster, sep = ".")
 
+
+lowmem.sites <- low.mems %>%
+  
+
+
 # Assign highmems
 names(high.mems)
 high.assign <- select(high.mems, PrimaryKey, Cluster, AvgPrecip, Slope, Elevation, Latitude, Longitude, 
@@ -665,3 +659,20 @@ all.summary <- all.assigned %>%
   summarize(count = n())
 
 # Probably have to partition by region for CART
+
+min(topmems$Elevation)
+max(topmems$Elevation)
+
+
+
+ggplot(topmems, aes(x = Elevation, y = PH_30cm)) + geom_point()
+
+ggplot(topmems, aes(x = AvgPrecip, y = PH_30cm)) + geom_point()
+cor(topmems$AvgPrecip, topmems$PH_30cm)
+cor(topmems$Elevation, topmems$PH_30cm)
+cor(topmems$Slope, topmems$PH_30cm)
+cor(topmems$MaxEff, topmems$PH_30cm)
+cor(topmems$HZUpperMaxEff, topmems$meanPH)
+
+topmems <- mutate(topmems, meanPH = (PH_0cm + PH_5cm + PH_15cm + PH_30cm + PH_60cm)/5) 
+cor(topmems$PH_30cm, topmems$Depth)                  

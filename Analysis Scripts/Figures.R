@@ -1,7 +1,6 @@
 # Building figures with fuzzyclust_wholemon_gen
 
-setwd("C:\\Users\\aheller\\Desktop\\ESDs\\Analysis\\esd-dev\\Tables")
-setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Working Tables")
+setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
 
 
 
@@ -181,7 +180,7 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Depth, fill = as.factor(Cluste
         axis.ticks.x=element_blank(),
         axis.text.y = element_text(face = "bold", size = 14),
         legend.position = "none") + 
-  geom_point(alpha = 0.5) 
+  geom_point(alpha = 0.5)  + scale_y_continuous(trans = "reverse")
 
 
 # SurfaceFrags(bottomplot)
@@ -254,8 +253,22 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Clay_30cm, fill = as.factor(Cl
         legend.position = "none") + 
   scale_y_continuous(position = "right") +
   geom_point(alpha = 0.5) 
-
-
+# Slope, right
+ggplot(high.mems, aes(x = as.factor(Cluster), y = Slope, fill = as.factor(Cluster))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  labs(y = "Slope (%)") + 
+  theme(axis.title.y = element_text(face = "bold", size = 20), 
+        axis.title.x = element_blank(),
+        axis.text.x=element_blank(),
+        axis.ticks.x=element_blank(),
+        axis.text.y = element_text(face = "bold", size = 14),
+        legend.position = "none") + 
+  scale_y_continuous(position = "right") +
+  geom_point(alpha = 0.5) 
 
 
 # Sand, bottom plot
