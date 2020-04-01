@@ -643,6 +643,11 @@ high.assign <- select(high.assign, PrimaryKey, V, Concept, Cluster)
 high.assign <- unite(high.assign, Final, V:Cluster, sep = ".")
 
 all.assigned <- rbind(high.assign, lowmems.assign)
+names(high.assign)
+
+plotids <- select(analysis.table, PrimaryKey, PlotID)
+
+
 # Add abiotic vars for CART
 names(analysis.table)
 abiotics.all <- select(analysis.table, PrimaryKey, Elevation, AvgPrecip, Slope, Depth, PH_30cm, Sand_5cm, Sand_15cm, 
@@ -676,3 +681,16 @@ cor(topmems$HZUpperMaxEff, topmems$meanPH)
 
 topmems <- mutate(topmems, meanPH = (PH_0cm + PH_5cm + PH_15cm + PH_30cm + PH_60cm)/5) 
 cor(topmems$PH_30cm, topmems$Depth)                  
+
+
+
+
+# Assign high membership plots
+high.assign <- high.mems %>%
+  select(PrimaryKey, PlotID, Cluster, AvgPrecip, Slope, Elevation, Latitude, Longitude, 
+         Depth, PH_30cm, R, SurfaceFrags, MaxFrags, Clay_30cm, Clay_0cm, Sand_0cm) %>%
+  mutate(Site = ifelse(PH_30cm < 73, 1, 
+                       ifeslse(PH_30cm == 73 & Depth < 60 | PH_30cm == 74 & Depth < 60, 2, 
+                               ifelse(PH_30cm == 73 & Depth > 59 | PH_30cm == 74 & Depth > 59, 2,
+                                      ifelse))))
+  
