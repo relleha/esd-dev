@@ -610,44 +610,6 @@ lowmem.sites <- low.mems %>%
   
 
 
-# Assign highmems
-names(high.mems)
-high.assign <- select(high.mems, PrimaryKey, Cluster, AvgPrecip, Slope, Elevation, Latitude, Longitude, 
-                      Depth, PH_30cm, R, SurfaceFrags, MaxFrags)
-high.assign <- mutate(high.assign, Concept = ifelse(Longitude < -105.9280862 & PH_30cm < 80 & Depth < 51, 1,
-                                                    ifelse(Longitude < -105.9280862 & PH_30cm < 80 & Depth > 50, 2,
-                                                           ifelse(Longitude < -105.9280862 & PH_30cm > 7.9, 3, 
-                                              ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm < 79, 4,
-                                              ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm > 78 & Slope < 2 & Depth < 51, 5,
-                                              ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm > 78 & Slope < 2 & Depth > 50, 6,
-                                              ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm > 78 & Slope > 1 & Depth < 51, 7,
-                                                     ifelse(Longitude > -105.9280861 & Latitude > 36.82722 & PH_30cm > 78 & Slope > 2 & Depth > 50, 8,
-                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm < 73 & Elevation > 2330, 9,
-                                                     ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 72 & PH_30cm < 76 & Depth < 60 & Elevation > 2330, 10,
-                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 72 & PH_30cm < 76 & Depth > 59 & Elevation > 2330, 11,
-                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 73 & Slope < 5 & Depth < 51, 12,
-                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 73 & Slope < 5 & Depth > 50, 13,
-                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 73 & Slope > 4 & Depth < 51, 14,
-                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 73 & Slope > 4 & Depth > 50, 15,
-                                              ifelse(Longitude > -105.9280861 & Latitude < 36.82723 & PH_30cm > 80 & Elevation > 2330, 18, 50)))))))))))))))))
-unknown <- filter(high.assign, Concept == 50)
-
-high.assign <- mutate(high.assign, Concept = ifelse(PrimaryKey == "17070509064965912017-09-01", 11,
-                                                    ifelse(PrimaryKey == "14061610361458482014-09-01", 9,
-                                                           ifelse(PrimaryKey == "15071309124872102015-09-01", 1,
-                                              ifelse(PrimaryKey == "150817154044172015-09-01", 4,
-                                              ifelse(PrimaryKey == "14091111134145332014-09-01", 8, high.assign$Concept))))))
-
-high.assign$V <- "V"
-high.assign <- select(high.assign, PrimaryKey, V, Concept, Cluster)
-high.assign <- unite(high.assign, Final, V:Cluster, sep = ".")
-
-all.assigned <- rbind(high.assign, lowmems.assign)
-names(high.assign)
-
-plotids <- select(analysis.table, PrimaryKey, PlotID)
-
-
 # Add abiotic vars for CART
 names(analysis.table)
 abiotics.all <- select(analysis.table, PrimaryKey, Elevation, AvgPrecip, Slope, Depth, PH_30cm, Sand_5cm, Sand_15cm, 
@@ -684,13 +646,3 @@ cor(topmems$PH_30cm, topmems$Depth)
 
 
 
-
-# Assign high membership plots
-high.assign <- high.mems %>%
-  select(PrimaryKey, PlotID, Cluster, AvgPrecip, Slope, Elevation, Latitude, Longitude, 
-         Depth, PH_30cm, R, SurfaceFrags, MaxFrags, Clay_30cm, Clay_0cm, Sand_0cm) %>%
-  mutate(Site = ifelse(PH_30cm < 73, 1, 
-                       ifeslse(PH_30cm == 73 & Depth < 60 | PH_30cm == 74 & Depth < 60, 2, 
-                               ifelse(PH_30cm == 73 & Depth > 59 | PH_30cm == 74 & Depth > 59, 2,
-                                      ifelse))))
-  

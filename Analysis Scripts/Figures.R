@@ -509,51 +509,41 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Symphoricarpos, fill = as.fact
 
 
 # Highlight some groups in boxplot (for ESD pres)
-high.mems <- mutate(high.mems, Type = ifelse(Cluster == "V1", "Highlight", "None"))
+high.mems <- mutate(high.mems, Type = ifelse(Cluster == 1, "Highlight1",
+                                             ifelse(Cluster == 2, "Highlight2",
+                                                    ifelse(Cluster == 3, "Highlight3", "None"))))
 
 
-high.mems <- mutate(high.mems, ClusterNumeric = ifelse(Cluster == "V1", 1,
-                                                   ifelse(Cluster == "V2", 2,
-                                                          ifelse(Cluster == "V3", 3,
-                                                                 ifelse(Cluster == "V4", 4,
-                                                                        ifelse(Cluster == "V5", 5,
-                                                                               ifelse(Cluster == "V6", 6,
-                                                                                      ifelse(Cluster == "V7", 7,
-                                                                                             ifelse(Cluster == "V8", 8,
-                                                                                                    ifelse(Cluster == "V9", 9,
-                                                                                                           ifelse(Cluster == "V10", 10, 
-                                                                                                                  ifelse(Cluster == "V11", 11,
-                                                                                                                         ifelse(Cluster == "V12", 12,
-                                                                                                                                ifelse(Cluster == "V13", 13,
-                                                                                                                                       ifelse(Cluster == "V14", 14,
-                                                                                                                                              ifelse(Cluster == "V15", 15, 16))))))))))))))))
 # Bottom
-ggplot(high.mems, aes(x = as.factor(ClusterNumeric), y = R, fill = Type))+ 
+ggplot(high.mems, aes(x = as.factor(Cluster), y = AvgPrecip, fill = Type))+ 
   geom_boxplot() + 
-  scale_fill_manual(values = c("darkseagreen4", "gray")) +
-  labs(y = "Rock Fragments at Soil Surface (%)", x = "Cluster Number") +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 20),  axis.title.y = element_text(face = "bold", size = 20), 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "gray")) +
+  labs(y = "Average annual precipitation (mm)", x = "Cluster Number") +
+  theme(plot.title = element_blank(),  axis.title.y = element_text(face = "bold", size = 16), 
         legend.position = "none", axis.text.y = element_text(face = "bold", size = 16), 
-        axis.title.x = element_text(face = "bold", size = 20)) 
+        axis.title.x = element_text(face = "bold", size = 16),
+        axis.text.x = element_text(face = "bold", size = 16)) + 
+  geom_point(alpha = 0.5) 
 
 # Top
-  ggplot(high.mems, aes(x = as.factor(ClusterNumeric), y = R, fill = Type))+ 
+  ggplot(high.mems, aes(x = as.factor(Cluster), y = AvgPrecip, fill = Type))+ 
   geom_boxplot() + 
-  scale_fill_manual(values = c("plum4", "gray")) +
-  labs(y = "Soil pH at 30 cm", title = "Abiotic variables across clusters") +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 20),  axis.title.y = element_text(face = "bold", size = 20), 
-        legend.position = "none", axis.text.y = element_text(face = "bold", size = 16),
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "gray", "gray")) +
+  labs(y = "Average Annual Precipitation (mm)") +
+  theme(plot.title = element_blank(), 
+        legend.position = "none", 
+        axis.text.y = element_text(face = "bold", size = 16),
+        axis.title.y = element_text(face = "bold", size = 16),
         axis.title.x = element_blank(),
         axis.text.x=element_blank(),
-        axis.ticks.x=element_blank()) 
+        axis.ticks.x=element_blank()) + 
+    geom_point(alpha = 0.5) 
+  
 names(high.mems)
 
   
-  
-  
-x = "Cluster Number"
-axis.title.x = element_text(face = "bold")
-title = "Abiotic variables across clusters"
+
+
 
 # Play
 colors <- c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4", "plum3", "sienna4", "sienna3", "khaki4", "khaki3", "khaki2",
@@ -606,116 +596,3 @@ colors <- c("darkseagreen4", "khaki2", "royalblue1", "darkseagreen1", "lightskyb
             "khaki4", "darkseagreen3", "khaki1", "plum3", "royalblue4", "plum4")
 
 
-# R Part on treatments
-names(high.mems)
-temp <- filter(treated, TreatCat == "M" | TreatCat == "MS")
-names(temp)
-unique(temp$TreatType)
-table(temp$ClustBroad)
-envvars <- select(temp, Elevation, Slope, AvgPrecip, MaxEff, Depth, TPI,
-                  Northness:Eastness, KSat_surf, Clay_15cm, Clay_30cm, PH_30cm, ClustBroad)
-envtree <- rpart(ClustBroad ~ ., data = envvars, method = "class", minsplit = 3)
-rpart.plot(envtree, type = 0, extra = 2, under = TRUE, box.palette = "gray")
-rpart.rules(envtree)
-
-
-
-
-v1soils <- high.mems %>%
-  filter(Cluster == "V1") %>%
-  summarize(MinDepth = min(Depth),
-            MaxDepth = max(Depth),
-            MinAvgPrecip = min(AvgPrecip),
-            MaxAvgPrecip = max(AvgPrecip),
-            MinElevation = min(Elevation),
-            MaxElevation = max(Elevation),
-            MinPH = min(PH30div),
-            MaxPH = max(PH30div),
-            MinClay30 = min(Clay_30cm),
-            MaxClay30 = max(Clay_30cm),
-            MinR = min(R),
-            MaxR = max(R)) %>%
-  mutate(Cluster = "1: Big sagebrush/perennial grass")
-
-
-v4soils <- high.mems %>%
-  filter(Cluster == "V4") %>%
-  summarize(MinDepth = min(Depth),
-            MaxDepth = max(Depth),
-            MinAvgPrecip = min(AvgPrecip),
-            MaxAvgPrecip = max(AvgPrecip),
-            MinElevation = min(Elevation),
-            MaxElevation = max(Elevation),
-            MinPH = min(PH30div),
-            MaxPH = max(PH30div),
-            MinClay30 = min(Clay_30cm),
-            MaxClay30 = max(Clay_30cm),
-            MinR = min(R),
-            MaxR = max(R)) %>%
-  mutate(Cluster = "4: Big sagebrush/large gaps")
-
-
-v12soils <- high.mems %>%
-  filter(Cluster == "V12") %>%
-  summarize(MinDepth = min(Depth),
-            MaxDepth = max(Depth),
-            MinAvgPrecip = min(AvgPrecip),
-            MaxAvgPrecip = max(AvgPrecip),
-            MinElevation = min(Elevation),
-            MaxElevation = max(Elevation),
-            MinPH = min(PH30div),
-            MaxPH = max(PH30div),
-            MinClay30 = min(Clay_30cm),
-            MaxClay30 = max(Clay_30cm),
-            MinR = min(R),
-            MaxR = max(R)) %>%
-  mutate(Cluster = "12: Big sagebrush/pinon pine")
-
-sagebrushsoils <- rbind(v1soils, v4soils)
-sagebrushsoils <- rbind(sagebrushsoils, v12soils)
-
-
-v15soils <- high.mems %>%
-  filter(Cluster == "V15" & TreatCat == "C") %>%
-  summarize(MinDepth = min(Depth),
-            MaxDepth = max(Depth),
-            MinAvgPrecip = min(AvgPrecip),
-            MaxAvgPrecip = max(AvgPrecip),
-            MinElevation = min(Elevation),
-            MaxElevation = max(Elevation),
-            MinPH = min(PH30div),
-            MaxPH = max(PH30div),
-            MinClay30 = min(Clay_30cm),
-            MaxClay30 = max(Clay_30cm),
-            MinR = min(R),
-            MaxR = max(R)) %>%
-  mutate(Cluster = "15: Blue grama")
-
-
-v11soils <- high.mems %>%
-  filter(Cluster == "V11" & TreatCat == "C") %>%
-  summarize(MinDepth = min(Depth),
-            MaxDepth = max(Depth),
-            MinAvgPrecip = min(AvgPrecip),
-            MaxAvgPrecip = max(AvgPrecip),
-            MinElevation = min(Elevation),
-            MaxElevation = max(Elevation),
-            MinPH = min(PH30div),
-            MaxPH = max(PH30div),
-            MinClay30 = min(Clay_30cm),
-            MaxClay30 = max(Clay_30cm),
-            MinR = min(R),
-            MaxR = max(R)) %>%
-  mutate(Cluster = "11: Western wheatgrass")
-
-sagebrushsoils <- rbind(sagebrushsoils, v15soils)
-sagebrushsoils <- rbind(sagebrushsoils, v11soils)
-
-
-
-
-
-
-# Scatterplot of soil ph and max eff
-ggplot(topmems, aes(x = HZUpperMaxEff, y= PH_30cm)) + 
-  geom_point()

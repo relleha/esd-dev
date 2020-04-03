@@ -107,7 +107,7 @@ ggplot(high.mems, aes(y = reorder(as.factor(ClusterNum), desc(ClusterNum)), x = 
         legend.position = "none")
 
 # Depth, left
-ggplot(high.mems, aes(y = reorder(as.factor(ClusterNum), desc(ClusterNum)), x = Depth, fill = as.factor(ClusterNum))) +
+ggplot(high.mems, aes(y = reorder(as.factor(Cluster), desc(Cluster)), x = Depth, fill = as.factor(Cluster))) +
   geom_density_ridges(alpha = 0.8) + 
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 

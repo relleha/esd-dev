@@ -108,61 +108,149 @@ min(c3$Elevation)
 
 
 high.mems.assign <- high.mems %>%
-  mutate(Site = ifelse(PH_30cm < 73, "C1",
-                       ifelse(PH_30cm > 72 & PH_30cm < 75 & Depth < 60, "C2",
-                              ifelse(PH_30cm > 72 & PH_30cm < 75 & Depth > 59, "C3",
-                                     ifelse(Elevation < 2267 & PH_30cm > 74, "C4",
-                                            ifelse(Elevation > 2266 & Elevation < 2338 & Slope < 4.5 & PH_30cm > 82, "C5",
-                                                   ifelse(Elevation > 2266 & Elevation < 2338 & Slope < 4.5 & PH_30cm > 74 & PH_30cm < 83, "C6",
-                      ifelse(Elevation > 2266 & Elevation < 2338 & Slope > 4.4 & Depth < 70, "C7",
-                             ifelse(Elevation > 2266 & Elevation < 2338 & Slope > 4.4 & Depth > 69, "C8",
-                                ifelse(Elevation > 2337 & PH_30cm > 80 & Depth < 70, "C9",
-                                    ifelse(Elevation > 2337 & PH_30cm > 80 & Depth > 69, "C10",
-                                           ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope < 2.2, "C11",
-                                                  ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope > 2.2, "C12",
-                                                         ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 80, "C13",
-                                                                ifelse(Elevation > 2519 & PH_30cm > 74 & PH_30cm < 81, "C14", "N")))))))))))))))
+  mutate(Site = ifelse(PH_30cm < 73, 1,
+                       ifelse(PH_30cm > 72 & PH_30cm < 75 & Depth < 60, 2,
+                              ifelse(PH_30cm > 72 & PH_30cm < 75 & Depth > 59, 3,
+                                     ifelse(Elevation < 2267 & PH_30cm > 74, 4,
+                                            ifelse(Elevation > 2266 & Elevation < 2338 & Slope < 4.5 & PH_30cm > 82, 5,
+                                                   ifelse(Elevation > 2266 & Elevation < 2338 & Slope < 4.5 & PH_30cm > 74 & PH_30cm < 83, 6,
+                      ifelse(Elevation > 2266 & Elevation < 2338 & Slope > 4.4 & Depth < 70, 7,
+                             ifelse(Elevation > 2266 & Elevation < 2338 & Slope > 4.4 & Depth > 69, 8,
+                                ifelse(Elevation > 2337 & PH_30cm > 80 & Depth < 70, 9,
+                                    ifelse(Elevation > 2337 & PH_30cm > 80 & Depth > 69, 10,
+                                           ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope < 2.2, 11,
+                                                  ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope > 2.2, 12,
+                                                         ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 80, 13,
+                                                                ifelse(Elevation > 2519 & PH_30cm > 74 & PH_30cm < 81, 14, "N")))))))))))))))
 
 
+names(high.mems.assign)
 
-concept.sum <- high.mems.assign %>%
-  group_by(Site, MLRA) %>%
-  summarize(Count = n())
-sum(concept.sum$Count)
+high.mems.assigned$V <- "V"
+high.mems.assigned <- select(high.mems.assigned, PrimaryKey, V, Site, Cluster)
+high.mems.assigned <- unite(high.mems.assigned, Final, V:Cluster, sep = ".")
 
-filter(concept.sum, Site == "C14")
-
-write.csv(high.mems.assign, "high.mems.assign.csv")
-
-temp <- select(high.mems.assign, PlotID, Site)
-temp <- arrange(temp, Site, PlotID)
-
-
+# Low mems
+lowmems.assign.simple <- read.csv("lowmems.assign.simple.csv")
 low.sites <- low.mems %>%
-  mutate(Site = ifelse(PH_30cm < 73, "C1",
-                       ifelse(PH_30cm > 72 & PH_30cm < 75 & Depth < 60, "C2",
-                              ifelse(PH_30cm > 72 & PH_30cm < 75 & Depth > 59, "C3",
-                                     ifelse(Elevation < 2267 & PH_30cm > 74, "C4",
-                                            ifelse(Elevation > 2266 & Elevation < 2338 & Slope < 4.5 & PH_30cm > 82, "C5",
-                                                   ifelse(Elevation > 2266 & Elevation < 2338 & Slope < 4.5 & PH_30cm > 74 & PH_30cm < 83, "C6",
-                                                          ifelse(Elevation > 2266 & Elevation < 2338 & Slope > 4.4 & Depth < 70, "C7",
-                                                                 ifelse(Elevation > 2266 & Elevation < 2338 & Slope > 4.4 & Depth > 69, "C8",
-                                                                        ifelse(Elevation > 2337 & PH_30cm > 80 & Depth < 70, "C9",
-                                                                               ifelse(Elevation > 2337 & PH_30cm > 80 & Depth > 69, "C10",
-                                                                                      ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope < 2.2, "C11",
-                                                                                             ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope > 2.2, "C12",
-                                                                                                    ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 80, "C13",
-                                                                                                           ifelse(Elevation > 2519 & PH_30cm > 74 & PH_30cm < 81, "C14", "N")))))))))))))))
-temp <- filter(low.sites, Site == "N")
-
-names(lowmems.assign)
-low.mems.assign <- select(lowmems.assign, PrimaryKey, PlotID, Cluster = Final.Cluster)
+  mutate(Site = ifelse(PH_30cm < 73, 1,
+                       ifelse(PH_30cm > 72 & PH_30cm < 75 & Depth < 60, 2,
+                              ifelse(PH_30cm > 72 & PH_30cm < 75 & Depth > 59, 3,
+                                     ifelse(Elevation < 2267 & PH_30cm > 74, 4,
+                                            ifelse(Elevation > 2266 & Elevation < 2338 & Slope < 4.5 & PH_30cm > 82, 5,
+                                                   ifelse(Elevation > 2266 & Elevation < 2338 & Slope < 4.5 & PH_30cm > 74 & PH_30cm < 83, 6,
+                                                          ifelse(Elevation > 2266 & Elevation < 2338 & Slope > 4.4 & Depth < 70, 7,
+                                                                 ifelse(Elevation > 2266 & Elevation < 2338 & Slope > 4.4 & Depth > 69, 8,
+                                                                        ifelse(Elevation > 2337 & PH_30cm > 80 & Depth < 70, 9,
+                                                                               ifelse(Elevation > 2337 & PH_30cm > 80 & Depth > 69, 10,
+                                                                                      ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope < 2.2, 11,
+                                                                                             ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope > 2.2, 12,
+                                                                                                    ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 80, 13,
+                                                                                                           ifelse(Elevation > 2519 & PH_30cm > 74 & PH_30cm < 81, 14, "N")))))))))))))))
+names(lowmems.assign.simple) 
 names(low.sites)
 low.sites <- select(low.sites, PrimaryKey, PlotID, TreatCat, Site)
 
-low.sites <- left_join(low.sites, low.mems.assign)
-low.sites <- na.omit(low.sites)
+low.sites <- left_join(low.sites, lowmems.assign.simple)
+low.sites$V <- "V"
+low.sites <- unite(low.sites, Final, V, Site, Cluster, sep = ".")
+low.sites <- select(low.sites, PrimaryKey, Final)
 
-low.sums <- low.sites %>%
-  group_by(Site, TreatCat, Cluster) %>%
+
+
+all.assigned <- rbind(high.mems.assigned, lowmems.assign)
+
+
+concept.sum <- all.assigned %>%
+  group_by(Final) %>%
   summarize(Count = n())
+
+
+plotIDs <- select(topmems, PrimaryKey, PlotID, TreatCat, TreatType, TimeSince)
+
+all.assigned <- left_join(all.assigned, plotIDs)
+
+
+
+
+write.csv(all.assigned, "all.assigned.csv")
+
+
+
+# Summaries cover by plot concepts
+all.assigned.T <- unite(all.assigned, FinalT, Final, TreatCat, remove = FALSE, sep = ".")
+
+analysis.table.assigned <- left_join(all.assigned.T, analysis.table)
+
+
+assigned.means <- analysis.table.assigned %>%
+  dplyr::select(Abies:Yucca, S, Gap2, FinalT) %>%
+  gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(FinalT, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(mean))
+
+assigned.min <- analysis.table.assigned  %>%
+  dplyr::select(Abies:Yucca, S, Gap2, FinalT) %>%
+  gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(FinalT, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(min))
+
+assigned.max <- analysis.table.assigned %>%
+  dplyr::select(Abies:Yucca, S, Gap2, FinalT) %>%
+  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(FinalT, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(max))
+
+assigned.sums <- assigned.means %>%
+  inner_join(assigned.min) %>%
+  inner_join(assigned.max) %>%
+  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
+write.csv(assigned.sums, "assigned.sums.csv")
+
+
+
+assigned.sprich <- select(topmems.sprich, -Cluster)
+assigned.sprich <- subset(assigned.sprich, assigned.sprich$PrimaryKey %in% all.assigned.T$PrimaryKey)
+assigned.sprich <- left_join(assigned.sprich, all.assigned.T)
+
+assigned.sprich <- assigned.sprich %>%
+  select(FinalT, Abies:Yucca) %>%
+  gather(Species, Count, Abies:Yucca) %>%
+  filter(Count > 0)
+  
+write.csv(assigned.sprich, "assigned.sprich.csv")
+
+
+
+
+# Indcator species analysis 
+# Try indicator species analysis with presence/absence species richness
+library(labdsv)
+sprich.wide.subset <- subset(sprich.wide, sprich.wide$PrimaryKey %in% all.assigned.T$PrimaryKey)
+spgroups <- all.assigned.T$FinalT
+spgroups
+sprich.pa <- select(sprich.wide.subset, -PrimaryKey)
+# Remote species with no presence
+colSums(sprich.pa)
+sprich.pa <- select(sprich.pa, -Almutaster, -Artemisia.bigelovii, 
+                    -Brickellia, -Bromus.b, -Chaenactis, -Cholla, -Cryptantha, -Dalea, -Ephedra, 
+                    -Escobaria, -Fallugia, -Helianthella, -Heliomeris, -Iris, -Lactuca, -Lesquerella,
+                    -Mertensia, -Pediocactus, -Platyschkuhria, -Sarcobatus, 
+                    -Stephanomeria, -Tradescantia)
+indval <- indval(sprich.pa, all.assigned.T$FinalT)
+summary(indval)
+gr <- indval$maxcls[indval$pval<=0.05]
+iv <- indval$indcls[indval$pval<=0.05]
+pv <- indval$pval[indval$pval<=0.05]
+fr <- apply(fg.foliar>0, 2, sum)[indval$pval<=0.05]
+indvalsummary <- data.frame(group=gr, indval=iv, pvalue=pv, freq=fr)
+indvalsummary <- indvalsummary[order(indvalsummary$group, -indvalsummary$indval),]
+indvalsummary
+# Other package
+library(indicspecies)
+spgroups
+indval <- multipatt(sprich.pa, spgroups, control = how(nperm=999))
+summary(indval)
