@@ -66,6 +66,7 @@ ordiplot(vegPCA, cex.axis = 1.5, cex.lab = 1.5,
 stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.15, 
       col.segments = colors)
 
+
 # Colors in order for new numbers
 # ordispider(vegPCA, cluster.edit$NewClust, col = "gray", label = T, cex = 1)
 par(mar=c(5, 4, 4, 2) + 0.1)
