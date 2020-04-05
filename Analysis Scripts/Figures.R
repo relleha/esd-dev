@@ -375,27 +375,49 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Sand_0cm, fill = as.factor(Clu
 
 
 
-
+# Other indicators
 
 # Heights
 heightswh <- left_join(mean.heights.wh.wide, high.mems)
 heightswh <- na.omit(heightswh)
 heightswh <- distinct(heightswh)
 
-ggplot(heightswh, aes(x = as.factor(Cluster), y =  woody, fill = as.factor(Cluster))) + 
+ggplot(heightswh, aes(x = as.factor(Cluster), y =  herbaceous, fill = as.factor(Cluster))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1")) +
-  labs(y = "Mean Herbaceous Heights (cm)") + 
-  theme(axis.title.y = element_text(face = "bold", size = 20), 
-        axis.title.x = element_blank(),
-        axis.text.x=element_blank(),
+  labs(y = "Mean herbaceous plant heights (cm)", x = "Cluster Number") + 
+  theme(axis.title.y = element_text(face = "bold", size = 16), 
+        axis.title.x = element_text(face = "bold", size = 12),
+        axis.text.x = element_text(face = "bold", size = 12),
         axis.ticks.x=element_blank(),
-        axis.text.y = element_text(face = "bold", size = 14),
+        axis.text.y = element_text(face = "bold", size = 12),
         legend.position = "none") + 
   geom_point(alpha = 0.5) 
+
+
+ggplot(high.mems, aes(x = as.factor(Cluster), y = SS_T, fill = as.factor(Cluster))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  labs(y = "Soil stability, canopy cover", x = "Cluster Number") + 
+  theme(axis.title.y = element_text(face = "bold", size = 16), 
+        axis.title.x = element_text(face = "bold", size = 12),
+        axis.text.x = element_text(face = "bold", size = 12),
+        axis.ticks.x=element_blank(),
+        axis.text.y = element_text(face = "bold", size = 12),
+        legend.position = "none") + 
+  geom_point(alpha = 0.5) +
+  scale_y_continuous(breaks=seq(0, 6, 1))
+
+
+
+
+
 
 
 
