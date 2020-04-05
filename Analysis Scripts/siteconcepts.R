@@ -122,13 +122,15 @@ high.mems.assign <- high.mems %>%
                                                   ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 74 & PH_30cm < 81 & Slope > 2.2, 12,
                                                          ifelse(Elevation > 2337 & Elevation < 2521 & PH_30cm > 80, 13,
                                                                 ifelse(Elevation > 2519 & PH_30cm > 74 & PH_30cm < 81, 14, "N")))))))))))))))
-
+temp <- select(topmems, PlotID, MLRA)
 
 names(high.mems.assign)
 
 high.mems.assigned$V <- "V"
 high.mems.assigned <- select(high.mems.assigned, PrimaryKey, V, Site, Cluster)
 high.mems.assigned <- unite(high.mems.assigned, Final, V:Cluster, sep = ".")
+
+high.mems.sep <- select(high.mems.assign, PrimaryKey, PlotID, Site, Cluster, TreatCat)
 
 # Low mems
 lowmems.assign.simple <- read.csv("lowmems.assign.simple.csv")
@@ -152,11 +154,21 @@ names(low.sites)
 low.sites <- select(low.sites, PrimaryKey, PlotID, TreatCat, Site)
 
 low.sites <- left_join(low.sites, lowmems.assign.simple)
-low.sites$V <- "V"
+
 low.sites <- unite(low.sites, Final, V, Site, Cluster, sep = ".")
 low.sites <- select(low.sites, PrimaryKey, Final)
 
+all.assigned.sep <- rbind(high.mems.sep, low.sites)
 
+sep.summary <- all.assigned.sep %>%
+  group_by(Site, Cluster) %>%
+  summarise(Count = n())
+write.csv(sep.summary, "sep.summary.csv")
+
+sep.summary.t <- all.assigned.sep %>%
+  group_by(Site, Cluster, TreatCat) %>%
+  summarise(Count = n())
+write.csv(sep.summary.t, "sep.summary.t.csv")
 
 all.assigned <- rbind(high.mems.assigned, lowmems.assign)
 
@@ -178,29 +190,28 @@ write.csv(all.assigned, "all.assigned.csv")
 
 
 # Summaries cover by plot concepts
-all.assigned.T <- unite(all.assigned, FinalT, Final, TreatCat, remove = FALSE, sep = ".")
 
-analysis.table.assigned <- left_join(all.assigned.T, analysis.table)
+analysis.table.assigned <- left_join(all.assigned.sep, analysis.table)
 
 
 assigned.means <- analysis.table.assigned %>%
-  dplyr::select(Abies:Yucca, S, Gap2, FinalT) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Site, Cluster, TreatCat) %>%
   gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
-  group_by(FinalT, Species) %>%
+  group_by(Site, Cluster, TreatCat, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(mean))
 
 assigned.min <- analysis.table.assigned  %>%
-  dplyr::select(Abies:Yucca, S, Gap2, FinalT) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Site, Cluster, TreatCat) %>%
   gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
-  group_by(FinalT, Species) %>%
+  group_by(Site, Cluster, TreatCat, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(min))
 
 assigned.max <- analysis.table.assigned %>%
-  dplyr::select(Abies:Yucca, S, Gap2, FinalT) %>%
+  dplyr::select(Abies:Yucca, S, Gap2,  Site, Cluster, TreatCat) %>%
   gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
-  group_by(FinalT, Species) %>%
+  group_by(Site, Cluster, TreatCat, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(max))
 
@@ -254,3 +265,41 @@ library(indicspecies)
 spgroups
 indval <- multipatt(sprich.pa, spgroups, control = how(nperm=999))
 summary(indval)
+
+
+
+
+# Individual site summaries
+site4 <- filter(analysis.table.assigned, Site == 4)
+site4sprich <- sprich.wide %>%
+  subset(sprich.wide$PrimaryKey %in% site4$PrimaryKey) %>%
+  gather(Species, Count, Abies:Yucca) %>%
+  filter(Count > 0)
+
+site4 <- select(site4, PrimaryKey, PlotID, Cluster, TreatCat)
+
+site4sprich <- inner_join(site4sprich, site4)
+site4sprichsum <- site4sprich %>%
+  group_by(TreatCat, Cluster, Species) %>%
+  summarise(CountSum = n())
+write.csv(site4sprichsum, "site4sprichsum.csv")
+
+
+
+
+site5 <- filter(analysis.table.assigned, Site == 5)
+site5sprich <- sprich.wide %>%
+  subset(sprich.wide$PrimaryKey %in% site5$PrimaryKey) %>%
+  gather(Species, Count, Abies:Yucca) %>%
+  filter(Count > 0)
+
+site5 <- select(site5, PrimaryKey, PlotID, Cluster, TreatCat)
+site5sprich <- inner_join(site5sprich, site5)
+site5sprichsum <- site5sprich %>%
+  group_by(TreatCat, Cluster, Species) %>%
+  summarise(CountSum = n())
+write.csv(site5sprichsum, "site5sprichsum.csv")
+
+
+site7 <- filter(analysis.table.assigned, Site == 7)
+site7 <- select(site7, PrimaryKey, PlotID, Cluster, TreatCat)

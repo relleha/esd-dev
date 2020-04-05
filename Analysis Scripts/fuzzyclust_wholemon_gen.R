@@ -606,10 +606,14 @@ lowmems.assign <- select(lowmems.assign, PrimaryKey, V, Site, Cluster)
 lowmems.assign <- unite(lowmems.assign, Final, V:Cluster, sep = ".")
 
 
-lowmem.sites <- low.mems %>%
   
 
-
+# Separate columns  
+all.assigned.sep <- all.assigned %>%
+  separate(Final, into = c("Site", "Cluster"), sep  = ".")
+  
+  
+  
 # Add abiotic vars for CART
 names(analysis.table)
 abiotics.all <- select(analysis.table, PrimaryKey, Elevation, AvgPrecip, Slope, Depth, PH_30cm, Sand_5cm, Sand_15cm, 
@@ -624,25 +628,5 @@ table(all.assigned$Final)
 all.summary <- all.assigned %>%
   group_by(Final) %>%
   summarize(count = n())
-
-# Probably have to partition by region for CART
-
-min(topmems$Elevation)
-max(topmems$Elevation)
-
-
-
-ggplot(topmems, aes(x = Elevation, y = PH_30cm)) + geom_point()
-
-ggplot(topmems, aes(x = AvgPrecip, y = PH_30cm)) + geom_point()
-cor(topmems$AvgPrecip, topmems$PH_30cm)
-cor(topmems$Elevation, topmems$PH_30cm)
-cor(topmems$Slope, topmems$PH_30cm)
-cor(topmems$MaxEff, topmems$PH_30cm)
-cor(topmems$HZUpperMaxEff, topmems$meanPH)
-
-topmems <- mutate(topmems, meanPH = (PH_0cm + PH_5cm + PH_15cm + PH_30cm + PH_60cm)/5) 
-cor(topmems$PH_30cm, topmems$Depth)                  
-
 
 

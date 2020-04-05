@@ -185,10 +185,22 @@ mean.heights.wh <- rbind(lmf.height.means.wh, tdat.height.means.wh)
 write.csv(mean.heights.wh, "mean.heights.wh.csv")
 # Spread
 mean.heights.wh.wide <- mean.heights.wh %>%
-  spread(type, Mean)
+  spread(type, Mean, drop = TRUE) 
+
 # Replace NA with 0
 str(mean.heights.wh.wide)
 mean.heights.wh.wide <- mutate_if(mean.heights.wh.wide, is.numeric, ~replace(., is.na(.), 0))
+
+mean.heights.wh.wide <- mean.heights.wh.wide %>%
+  group_by(PrimaryKey) %>%
+  fill(herbaceous, woody) %>%
+  fill(herbaceous, woody, .direction = 'up') %>%
+  distinct 
+
+mean.heights.wh.wide <- select(mean.heights.wh.wide, -X)
+
+
+
 
 # Gather soil stability
 tdat.soilstab <- gather_soil_stability_terradat(source.dsn)

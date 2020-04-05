@@ -378,7 +378,11 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = Sand_0cm, fill = as.factor(Clu
 
 
 # Heights
-ggplot(high.mems, aes(x = as.factor(Cluster), y =  herbaceous, fill = as.factor(Cluster))) + 
+heightswh <- left_join(mean.heights.wh.wide, high.mems)
+heightswh <- na.omit(heightswh)
+heightswh <- distinct(heightswh)
+
+ggplot(heightswh, aes(x = as.factor(Cluster), y =  woody, fill = as.factor(Cluster))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 
@@ -396,7 +400,7 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y =  herbaceous, fill = as.factor(
 
 
 # TCI
-ggplot(high.mems, aes(x = as.factor(Cluster), y =  TCI, fill = as.factor(Cluster))) + 
+ggplot(high.mems, aes(x = as.factor(Cluster), y = TL, fill = as.factor(Cluster))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 
@@ -412,14 +416,20 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y =  TCI, fill = as.factor(Cluster
   geom_point(alpha = 0.5) 
 
 
+# Heights
+mean.heights.wh.wide <- select(mean.heights.wh.wide, -X)
+mean.heights.wh.wide <- left_join(high.mems, mean.heights.wh.wide)
+
+
+
+
+
+
+
 
 # Depth (bottomplot with x axis labels)
-ggplot(high.mems, aes(x = as.factor(myaxis), y = Depth, fill = as.factor(Cluster)))+ 
-  geom_boxplot(color = "black", varwidth = TRUE) + 
-  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
-                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
-                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
-                               "steelblue2", "lightskyblue1")) +
+ggplot(analysis.table.assigned, aes(x = Site, y = Depth, fill = as.factor(Site)))+ 
+  geom_boxplot(color = "black", varwidth = TRUE) +
   labs(y = "Soil Pit Depth (cm)", x = "Cluster Number") + 
   theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 28),  
         axis.title.y = element_text(face = "bold", size = 20), 
@@ -560,40 +570,72 @@ ggplot(high.mems, aes(x = as.factor(ClusterNum), y = Longitude, color = as.facto
 
 # Treatstack
 treated <- filter(high.mems, TreatCat != "N")
+table(treated$Cluster)
 treated <- mutate(treated, TreatName = ifelse(TreatCat == "C", "Chemical",
                                               ifelse(TreatCat == "F", "Fire",
-                                                     ifelse(TreatCat == "M", "Mechanical", "Mechanical/Seeded"))))
-treated <- mutate(treated, ClustName = ifelse(ClusterNum == 4.3, "2: Western wheat/bare soil",
-                                              ifelse(ClusterNum == 6.3, "3: Blue grama/large gaps",
-                                                     ifelse(ClusterNum == 1.3, "4: Big sagebrush/bare soil",
-                                                            ifelse(ClusterNum == 6.4, "5: Snakeweed/bare soil",
-                                                                   ifelse(ClusterNum == 4.2, "6: Western wheat/big sagebrush",
-                                                                          ifelse(ClusterNum == 3.2, "7: Mixed forest",
-                                                                                 ifelse(ClusterNum == 6.2, "8: Blue grama/snakeweed",
-                                                                                        ifelse(ClusterNum == 3.1, "10: Pinon forest",
-                                                                                               ifelse(ClusterNum == 4.1, "11: Western wheat",
-                                                                                                      ifelse(ClusterNum == 4.4, "13: Western wheat/large gaps", "15: Blue grama")))))))))))
+                                                     ifelse(TreatCat == "M" | TreatCat == "MS", "Mechanical", "NA"))))
+treated <- mutate(treated, ClustName = ifelse(Cluster == 3, "3: Big sagebrush/bare soil",
+                                              ifelse(Cluster == 6, "6: Closed forest",
+                                                     ifelse(Cluster == 7, "7: Open forest",
+                                                            ifelse(Cluster == 8, "8: Western wheat/C4 bunchgrass/big sagebrush",
+                                                                   ifelse(Cluster == 9, "9: Western wheat/big sagebrush",
+                                                                          ifelse(Cluster == 10, "10: Western wheat/bare soil",
+                                                                                 ifelse(Cluster == 11, "11: Invaded grassland",
+                                                                                        ifelse(Cluster == 13, "13: Perennial bunchgrass",
+                                                                                               ifelse(Cluster == 14, "14: Perennial bunchgrass/subshrub",
+                                                                                                      ifelse(Cluster == 15, "15: Invaded bunchgrass", "16: Grass/shrub/subshrub/large gaps")))))))))))
 treated <- mutate(treated, ClustBroad = ifelse(ClusterNum == 1.3, "Big Sagebrush",
                                          ifelse(ClusterNum == 3.1 | ClusterNum == 3.2, "Forest",
                                                 ifelse(ClusterNum == 4.1 | ClusterNum == 4.2 | ClusterNum == 4.3 | ClusterNum == 4.4, "Western Wheat", "Blue Grama/Snakeweed"))))
 
 
 
-ggplot(treated, aes(fill = as.factor(ClustName), x = TreatName, y = ClusterNum)) + geom_bar(position = "fill", stat = "identity") +
-  scale_fill_manual(values = c("sienna4", "khaki4", "khaki1", "royalblue4", "khaki2", "royalblue1", "darkseagreen1", 
-                               "lightskyblue", "khaki3","sienna3", "royalblue3")) + 
-  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", fill = "Vegetation Cluster") +
+ggplot(treated, aes(fill = ClustName, x = TreatName, y = Cluster)) + geom_bar(position = "fill", stat = "identity") +
+  scale_fill_manual(values = c("palevioletred1", "pink1", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1", "darkseagreen1", 
+                               "tan4", "tan3", "indianred4", "indianred3"))  +
+  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", 
+       fill = "Vegetation Cluster") +
   theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
         axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
-        legend.title = element_text(size = 10, face = "bold"), legend.text = element_text(size = 10))
-
-table(treated$TreatType)
-
-treattable <- treated %>%
-  group_by(TreatCat, Cluster) %>%
-  tally()
-
-colors <- c("darkseagreen4", "khaki2", "royalblue1", "darkseagreen1", "lightskyblue", "khaki3", "sienna3", "royalblue3", "snow4", "sienna4",
-            "khaki4", "darkseagreen3", "khaki1", "plum3", "royalblue4", "plum4")
+        legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12))
 
 
+
+
+
+
+
+# Treatstack for all 
+treated <- filter(analysis.table.assigned, TreatCat != "N")
+table(treated$Cluster)
+treated <- mutate(treated, TreatName = ifelse(TreatCat == "C", "Chemical",
+                                              ifelse(TreatCat == "F", "Fire",
+                                                     ifelse(TreatCat == "M" | TreatCat == "MS", "Mechanical", "NA"))))
+treated <- mutate(treated, ClustName = ifelse(Cluster == 3, "3: Big sagebrush/bare soil",
+                                              ifelse(Cluster == 6, "6: Closed forest",
+                                                     ifelse(Cluster == 7, "7: Open forest",
+                                                            ifelse(Cluster == 8, "8: Western wheat/C4 bunchgrass/big sagebrush",
+                                                                   ifelse(Cluster == 9, "9: Western wheat/big sagebrush",
+                                                                          ifelse(Cluster == 10, "10: Western wheat/bare soil",
+                                                                                 ifelse(Cluster == 11, "11: Invaded grassland",
+                                                                                        ifelse(Cluster == 13, "13: Perennial bunchgrass",
+                                                                                               ifelse(Cluster == 14, "14: Perennial bunchgrass/subshrub",
+                                                                                                      ifelse(Cluster == 15, "15: Invaded bunchgrass", 
+                                                                                                             ifelse(Cluster == 16, "16: Grass/shrub/subshrub/large gaps", "21: Perennial grass/shrub/post-fire"))))))))))))
+treated <- mutate(treated, ClustBroad = ifelse(ClusterNum == 1.3, "Big Sagebrush",
+                                               ifelse(ClusterNum == 3.1 | ClusterNum == 3.2, "Forest",
+                                                      ifelse(ClusterNum == 4.1 | ClusterNum == 4.2 | ClusterNum == 4.3 | ClusterNum == 4.4, "Western Wheat", "Blue Grama/Snakeweed"))))
+
+
+
+
+ggplot(treated, aes(fill = as.factor(ClustName), x = TreatName, y = as.factor(Cluster))) + geom_bar(position = "fill", stat = "identity") +
+  scale_fill_manual(values = c("palevioletred1", "pink1", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1", "darkseagreen1", 
+                               "tan4", "tan3", "indianred4", "indianred3", "darkgoldenrod1"))  +
+  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", 
+       fill = "Vegetation Cluster") +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
+        axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
+        legend.title = element_text(size = 10, face = "bold"), legend.text = element_text(size = 10)) 
