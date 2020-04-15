@@ -170,6 +170,17 @@ sep.summary.t <- all.assigned.sep %>%
   summarise(Count = n())
 write.csv(sep.summary.t, "sep.summary.t.csv")
 
+mlras <- select(analysis.table, PrimaryKey, MLRA)
+
+sep.sum.mlra <- all.assigned.sep %>%
+  left_join(mlras) %>%
+  mutate(TreatCatB = ifelse(TreatCat == "M" | TreatCat == "MS", "M",
+                            ifelse(TreatCat == "F", "F",
+                                   ifelse(TreatCat == "C", "C", "N")))) %>%
+  group_by(Site, MLRA, Cluster, TreatCatB) %>%
+  summarise(Count = n())
+write.csv(sep.sum.mlra, "sep.sum.mlra.csv")
+
 all.assigned <- rbind(high.mems.assigned, lowmems.assign)
 
 
@@ -303,3 +314,11 @@ write.csv(site5sprichsum, "site5sprichsum.csv")
 
 site7 <- filter(analysis.table.assigned, Site == 7)
 site7 <- select(site7, PrimaryKey, PlotID, Cluster, TreatCat)
+
+
+
+
+site1 <- filter(analysis.table.assigned, Site == 1)
+
+
+write.csv(analysis.table.assigned, "analysis.table.assigned.csv")
