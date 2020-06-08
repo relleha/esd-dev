@@ -150,7 +150,8 @@ ggplot(high.mems, aes(x = as.factor(Cluster), y = AvgPrecip, fill = as.factor(Cl
         geom_point(alpha = 0.5) 
 
 # Slope
-ggplot(high.mems, aes(x = as.factor(Cluster), y = Slope, fill = as.factor(Cluster))) + 
+high.mems.slope <- filter(high.mems, Slope < 70)
+ggplot(high.mems.slope, aes(x = as.factor(Cluster), y = Slope, fill = as.factor(Cluster))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 
