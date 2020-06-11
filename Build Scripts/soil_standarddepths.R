@@ -46,49 +46,60 @@ soil.data <- soil.data %>%
         Clay60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, PercentClay, NA_integer_))
 
 # Texture
+soil.data$Texture <- as.character(soil.data$Texture)
 soil.data <- soil.data %>%
-  mutate(Texture0 = if_else(HorizonDepthUpper == 0, Texture, as.factor(NA)),
-         Texture15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, Texture, as.factor(NA)),
-         Texture30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, Texture, as.factor(NA)),
-         Texture60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, Texture, as.factor(NA)))
+  mutate(Texture0 = if_else(HorizonDepthUpper == 0, Texture, "NA"),
+         Texture15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, Texture, "NA"),
+         Texture30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, Texture, "NA"),
+         Texture60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, Texture, "NA"))
 
 # Eff
 soil.data$OrdinalEffervescence <- as.integer(soil.data$OrdinalEffervescence)
 soil.data <- soil.data %>%
   mutate(Eff0 = if_else(HorizonDepthUpper == 0, OrdinalEffervescence, NA_integer_),
-         Eff15 = if_else(HorizonDepthUpper < 15 & 15 < HorizonDepthLower, OrdinalEffervescence, NA_integer_),
-         Eff30 = if_else(HorizonDepthUpper < 30 & 30 < HorizonDepthLower, OrdinalEffervescence, NA_integer_),
-         Eff60 = if_else(HorizonDepthUpper < 60 & 60 < HorizonDepthLower, OrdinalEffervescence, NA_integer_))
+         Eff15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, OrdinalEffervescence, NA_integer_),
+         Eff30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, OrdinalEffervescence, NA_integer_),
+         Eff60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, OrdinalEffervescence, NA_integer_))
 
 # Fragments
 soil.data$TotalFragments <- as.integer(soil.data$TotalFragments)
 soil.data <- soil.data %>%
   mutate(Frags0 = if_else(HorizonDepthUpper == 0, TotalFragments, NA_integer_),
-         Frags15 = if_else(HorizonDepthUpper < 15 & 15 < HorizonDepthLower, TotalFragments, NA_integer_),
-         Frags30 = if_else(HorizonDepthUpper < 30 & 30 < HorizonDepthLower, TotalFragments, NA_integer_),
-         Frags60 = if_else(HorizonDepthUpper < 60 & 60 < HorizonDepthLower, TotalFragments, NA_integer_))
+         Frags15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, TotalFragments, NA_integer_),
+         Frags30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, TotalFragments, NA_integer_),
+         Frags60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, TotalFragments, NA_integer_))
+
+# Sand estimate
+soil.data <- soil.data %>%
+  mutate(SandEst0 = if_else(HorizonDepthUpper == 0, SandEst, NA_integer_),
+         SandEst15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, SandEst, NA_integer_),
+         SandEst30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, SandEst, NA_integer_),
+         SandEst60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, SandEst, NA_integer_))
 
 
 # Reorganize variables
 names(soil.data)
-soil.data <- select(soil.data, PrimaryKey, HorizonDepthUpper, HorizonDepthLower, Clay0, Clay15, Clay30, Clay60,
+soil.data <- select(soil.data, PrimaryKey, HorizonDepthUpper, HorizonDepthLower, Clay0:SandEst60, 
                     Texture:OrdinalEffervescence)
 
 # Collapse rows
 # Subset to new variables
 names(soil.data)
-soil.data.newvars <- select(soil.data, PrimaryKey, Clay0:Clay60, Texture0:Frags60)
+soil.data.newvars <- select(soil.data, PrimaryKey, Clay0:SandEst60)
 
 soil.data.newvars <- soil.data.newvars %>%
   group_by(PrimaryKey) %>%
-  summarise_each(funs(first(.[!is.na(.)])))
+  summarise_each(funs(first(na.omit(.))))
 
+# Not sure why so few textures are returned at depths > 15
 
-df %>%
-  group_by(name) %>%
-  summarise_each(funs(first(.[!is.na(.)])))
+# Code for rock at lower depths when pits are shallow
+depths <- select(analysis.table, PrimaryKey, Depth)
 
+soil.data.newvars <- inner_join(soil.data.newvars, depths, by = "PrimaryKey")
 
-
-
-temp <- filter(soil.data, PrimaryKey == "14061310120928432014-09-01")
+names(soil.data.newvars)
+soil.data.newvars <- soil.data.newvars %>%
+  mutate(Clay15 = ifelse(Depth < 15, "R", Clay15)) %>%
+  mutate(Clay30 = ifelse(Depth < 30, "R", Clay30)) %>%
+  mutate(Clay60 = ifelse(Depth < 60, "R", Clay60))
