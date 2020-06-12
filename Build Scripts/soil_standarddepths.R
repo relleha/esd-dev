@@ -20,23 +20,21 @@ analysis.table <- select(analysis.table, -X)
 names(soil.data)
 names(analysis.table)
 
-# Taken from analysis table script, ordinal eff
+# Taken from analysis table script, transform effervescence classes
 soil.data <- mutate(soil.data, OrdinalEffervescence = ifelse(Effer == "NE", 1,
                                                                ifelse(Effer == "VS", 2,
                                                                       ifelse(Effer == "SL", 3,
                                                                              ifelse(Effer == "ST", 4, 
                                                                                     ifelse(Effer == "VE", 5, NA))))))
-# Rank effervescence classes within each soil pit
 
 
 # Sarah's suggestion
 # data %>% dplyr::mutate(clay15 = dplyr::case_when( 15 %in% c(upper_depth:lowerdepth) ~ clay_value, TRUE ~)
 
-# Creating an integer vector for use in else
+# Creating an integer vector for use in ifelse
 soil.data$HorizonDepthLower <- as.integer(soil.data$HorizonDepthLower)
 soil.data$HorizonDepthUpper <- as.integer(soil.data$HorizonDepthUpper)
 
-soil.data <- as.data.frame(soil.data)
 
 # Clay
 soil.data <- soil.data %>%
@@ -86,6 +84,21 @@ soil.data <- select(soil.data, PrimaryKey, HorizonDepthUpper, HorizonDepthLower,
 # Subset to new variables
 names(soil.data)
 soil.data.newvars <- select(soil.data, PrimaryKey, Clay0:SandEst60)
+
+# Join with depths
+depths <- select(analysis.table, PrimaryKey, Depth)
+
+soil.data.newvars <- inner_join(soil.data.newvars, depths, by = "PrimaryKey")
+
+# Code for shallow soils
+
+
+
+
+
+
+
+
 
 soil.data.newvars <- soil.data.newvars %>%
   group_by(PrimaryKey) %>%
