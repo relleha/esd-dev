@@ -27,9 +27,12 @@ soil.data <- mutate(soil.data, OrdinalEffervescence = ifelse(Effer == "NE", 1,
                                                                              ifelse(Effer == "ST", 4, 
                                                                                     ifelse(Effer == "VE", 5, NA))))))
 
+# Numeric texture classes
+Texture <- unique(soil.data$Texture)
+n <- c(1:17, "NA")
+texturekey <- data.frame(Texture, n)
+soil.data <- left_join(soil.data, texturekey)
 
-# Sarah's suggestion
-# data %>% dplyr::mutate(clay15 = dplyr::case_when( 15 %in% c(upper_depth:lowerdepth) ~ clay_value, TRUE ~)
 
 # Creating an integer vector for use in ifelse
 soil.data$HorizonDepthLower <- as.integer(soil.data$HorizonDepthLower)
@@ -38,23 +41,26 @@ soil.data$HorizonDepthUpper <- as.integer(soil.data$HorizonDepthUpper)
 
 # Clay
 soil.data <- soil.data %>%
-  mutate(Clay0 = if_else(HorizonDepthUpper == 0, PercentClay, NA_integer_),
-        Clay15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, PercentClay, NA_integer_),
-        Clay30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, PercentClay, NA_integer_),
-        Clay60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, PercentClay, NA_integer_))
+  mutate(Clay0 = if_else(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, PercentClay, NA_integer_),
+        Clay15 = if_else(HorizonDepthUpper < 15 & 14 < HorizonDepthLower, PercentClay, NA_integer_),
+        Clay30 = if_else(HorizonDepthUpper < 30 & 29 < HorizonDepthLower, PercentClay, NA_integer_),
+        Clay60 = if_else(HorizonDepthUpper < 60 & 59 < HorizonDepthLower, PercentClay, NA_integer_))
 
 # Texture
-soil.data$Texture <- as.character(soil.data$Texture)
+names(soil.data)
+soil.data <- select(soil.data, PrimaryKey:HorizonDepthUpper, TextureCode = n, Texture:OrdinalEffervescence,
+                    Clay0:Clay60)
+soil.data$TextureCode <- as.integer(soil.data$TextureCode)
 soil.data <- soil.data %>%
-  mutate(Texture0 = if_else(HorizonDepthUpper == 0, Texture, "NA"),
-         Texture15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, Texture, "NA"),
-         Texture30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, Texture, "NA"),
-         Texture60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, Texture, "NA"))
+  mutate(Texture0 = if_else(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, TextureCode, NA_integer_),
+         Texture15 = if_else(HorizonDepthUpper < 15 & 14 < HorizonDepthLower, TextureCode, NA_integer_),
+         Texture30 = if_else(HorizonDepthUpper < 30 & 29 < HorizonDepthLower, TextureCode, NA_integer_),
+         Texture60 = if_else(HorizonDepthUpper < 60 & 59 < HorizonDepthLower, TextureCode, NA_integer_))
 
 # Eff
 soil.data$OrdinalEffervescence <- as.integer(soil.data$OrdinalEffervescence)
 soil.data <- soil.data %>%
-  mutate(Eff0 = if_else(HorizonDepthUpper == 0, OrdinalEffervescence, NA_integer_),
+  mutate(Eff0 = if_else(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, OrdinalEffervescence, NA_integer_),
          Eff15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, OrdinalEffervescence, NA_integer_),
          Eff30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, OrdinalEffervescence, NA_integer_),
          Eff60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, OrdinalEffervescence, NA_integer_))
@@ -62,17 +68,17 @@ soil.data <- soil.data %>%
 # Fragments
 soil.data$TotalFragments <- as.integer(soil.data$TotalFragments)
 soil.data <- soil.data %>%
-  mutate(Frags0 = if_else(HorizonDepthUpper == 0, TotalFragments, NA_integer_),
-         Frags15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, TotalFragments, NA_integer_),
-         Frags30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, TotalFragments, NA_integer_),
-         Frags60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, TotalFragments, NA_integer_))
+  mutate(Frags0 = if_else(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, TotalFragments, NA_integer_),
+         Frags15 = if_else(HorizonDepthUpper < 15 & 14 < HorizonDepthLower, TotalFragments, NA_integer_),
+         Frags30 = if_else(HorizonDepthUpper < 30 & 29 < HorizonDepthLower, TotalFragments, NA_integer_),
+         Frags60 = if_else(HorizonDepthUpper < 60 & 59 < HorizonDepthLower, TotalFragments, NA_integer_))
 
 # Sand estimate
 soil.data <- soil.data %>%
-  mutate(SandEst0 = if_else(HorizonDepthUpper == 0, SandEst, NA_integer_),
-         SandEst15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, SandEst, NA_integer_),
-         SandEst30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, SandEst, NA_integer_),
-         SandEst60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, SandEst, NA_integer_))
+  mutate(SandEst0 = if_else(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, SandEst, NA_integer_),
+         SandEst15 = if_else(HorizonDepthUpper < 15 & 14 < HorizonDepthLower, SandEst, NA_integer_),
+         SandEst30 = if_else(HorizonDepthUpper < 30 & 29 < HorizonDepthLower, SandEst, NA_integer_),
+         SandEst60 = if_else(HorizonDepthUpper < 60 & 59 < HorizonDepthLower, SandEst, NA_integer_))
 
 
 # Reorganize variables
@@ -90,29 +96,35 @@ depths <- select(analysis.table, PrimaryKey, Depth)
 
 soil.data.newvars <- inner_join(soil.data.newvars, depths, by = "PrimaryKey")
 
-# Code for shallow soils
-
-
-
-
-
-
-
-
-
-soil.data.newvars <- soil.data.newvars %>%
+# Code for shallow soils, within variable types
+# Not sure why there is an issue with texture...most plots missing values for > 15 depths after aggregation
+# This happens when textures are character types and when they are factors
+# Might have to generate numeric code key for soil textures and use these instead? 
+clays <- select(soil.data.newvars, PrimaryKey, Clay0:Clay60, Depth)
+clays <- clays %>%
   group_by(PrimaryKey) %>%
   summarise_each(funs(first(na.omit(.))))
 
-# Not sure why so few textures are returned at depths > 15
+sands <- select(soil.data.newvars, PrimaryKey, SandEst0:SandEst60, Depth)
+sands <- sands %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
 
-# Code for rock at lower depths when pits are shallow
-depths <- select(analysis.table, PrimaryKey, Depth)
+effs <- select(soil.data.newvars, PrimaryKey, Eff0:Eff60, Depth)
+effs <- effs %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
 
-soil.data.newvars <- inner_join(soil.data.newvars, depths, by = "PrimaryKey")
+frags <- select(soil.data.newvars, PrimaryKey, Frags0:Frags60, Depth)
+frags <- frags %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
 
-names(soil.data.newvars)
-soil.data.newvars <- soil.data.newvars %>%
-  mutate(Clay15 = ifelse(Depth < 15, "R", Clay15)) %>%
-  mutate(Clay30 = ifelse(Depth < 30, "R", Clay30)) %>%
-  mutate(Clay60 = ifelse(Depth < 60, "R", Clay60))
+texts <- select(soil.data.newvars, PrimaryKey, Texture0:Texture60, Depth)
+texts <- texts %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
+# QC
+temp <- filter(soil.data, PrimaryKey == "18062812362039122018-09-01")
+# Are there nas in 0 and 15 horizons?
+unique(sands$SandEst15)
