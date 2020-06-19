@@ -105,26 +105,64 @@ clays <- clays %>%
   group_by(PrimaryKey) %>%
   summarise_each(funs(first(na.omit(.))))
 
+clays <- clays %>%
+  mutate(Clay30 = ifelse(Depth < 30, 9999, Clay30),
+         Clay60 = ifelse(Depth < 60, 999, Clay60))
+
+
+# Sand
 sands <- select(soil.data.newvars, PrimaryKey, SandEst0:SandEst60, Depth)
 sands <- sands %>%
   group_by(PrimaryKey) %>%
   summarise_each(funs(first(na.omit(.))))
 
+sands <- sands %>%
+  mutate(SandEst30 = ifelse(Depth < 30, 9999, SandEst30),
+         SandEst60 = ifelse(Depth < 60, 999, SandEst60))
+
+
+#  Effervescence
 effs <- select(soil.data.newvars, PrimaryKey, Eff0:Eff60, Depth)
 effs <- effs %>%
   group_by(PrimaryKey) %>%
   summarise_each(funs(first(na.omit(.))))
 
+effs <- effs %>%
+  mutate(Eff30 = ifelse(Depth < 30, 9999, Eff30),
+         Eff60 = ifelse(Depth < 60, 999, Eff60))
+
+# Frags
 frags <- select(soil.data.newvars, PrimaryKey, Frags0:Frags60, Depth)
 frags <- frags %>%
   group_by(PrimaryKey) %>%
   summarise_each(funs(first(na.omit(.))))
 
+frags <- frags %>%
+  mutate(Frags30 = ifelse(Depth < 30, 9999, Frags30),
+         Frags60 = ifelse(Depth < 60, 999, Frags60))
+
+# Textures
 texts <- select(soil.data.newvars, PrimaryKey, Texture0:Texture60, Depth)
 texts <- texts %>%
   group_by(PrimaryKey) %>%
   summarise_each(funs(first(na.omit(.))))
-# QC
-temp <- filter(soil.data, PrimaryKey == "18062812362039122018-09-01")
-# Are there nas in 0 and 15 horizons?
-unique(sands$SandEst15)
+
+texts <- texts %>%
+  mutate(Texture30 = ifelse(Depth < 30, 9999, Texture30),
+         Texture60 = ifelse(Depth < 60, 999, Texture60))
+
+
+
+# Rejoin collapsed variables
+# When full eff table is used, and nas omitted, 213 reduced to 156
+# When eff is excluded, or only eff0 included, reduces to 212
+soil.data.newvars <- clays %>%
+  left_join(sands) %>%
+  left_join(effs) %>%
+  left_join(frags) %>%
+  left_join(texts) %>%
+  select(-Eff15, -Eff30, -Eff60)
+
+soil.data.newvars <- na.omit(soil.data.newvars)
+
+write.csv(soil.data.newvars, "soil.data.newvars.csv")
