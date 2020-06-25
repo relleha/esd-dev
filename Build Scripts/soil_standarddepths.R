@@ -164,5 +164,13 @@ soil.data.newvars <- clays %>%
   select(-Eff15, -Eff30, -Eff60)
 
 soil.data.newvars <- na.omit(soil.data.newvars)
+str(soil.data.newvars)
+soil.data.newvars$Clay30 <- as.numeric(soil.data.newvars$Clay30)
+soil.data.newvars$Clay60 <- as.numeric(soil.data.newvars$Clay60)
+soil.data.newvars$SandEst30 <- as.numeric(soil.data.newvars$SandEst30)
+soil.data.newvars$SandEst60 <- as.numeric(soil.data.newvars$SandEst60)
 
 write.csv(soil.data.newvars, "soil.data.newvars.csv")
+
+# Join to analysis table
+analysis.table <- left_join(soil.data.newvars, analysis.table)
