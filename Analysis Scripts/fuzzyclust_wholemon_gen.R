@@ -7,9 +7,9 @@
 # Why would fuzzy clustering produce higher membership values (less fuzziness) with same paramters but lower bioenv corr when soils are included?
 
 
+# Work desktop
+# setwd("C:\\Users\\aheller\\Desktop\\ESDs\\Analysis\\esd-dev\\Tables")
 
-setwd("C:\\Users\\aheller\\Desktop\\ESDs\\Analysis\\esd-dev\\Tables")
-# 
 setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
 
 
@@ -51,8 +51,8 @@ colSums(fg.foliar)
 fg.foliar.dist <- vegdist(fg.foliar, method = "bray", binary = FALSE)
 
 names(analysis.table)
-env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, PH_30cm, OC_5cm, Depth,
-                     MaxEff, HZUpperMaxEff, Clay_30cm)
+env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, Clay15, Clay30, Frags0,
+                     Texture0, Texture15, PH_30cm)
                     
 # PCoA on functional groups
 vegPCA <- cmdscale(fg.foliar.dist, k = 2, eig = TRUE)
@@ -85,9 +85,10 @@ veg.fanny$coeff
 fanny.mems <- as.data.frame(veg.fanny$membership)
 fanny.mems <- fanny.mems %>%
   mutate_if(is.numeric, round, digits = 3)
-fanny.mems <- rename(fanny.mems, V1 = V1, V2 = V12, V3 = V4, V4 = V16, V5 = V14, V6 = V10, V7 = V7,
-                     V8 = V11, V9 = V6, V10 = V2, V11 = V13, V12 = V9, V13 = V15, V14 = V8,
-                     V15 = V3, V16 = V5)
+# May be better to rename clusters later...matching analysis table and topmems works when clusters are not renamed
+# fanny.mems <- rename(fanny.mems, V1 = V1, V2 = V12, V3 = V4, V4 = V16, V5 = V14, V6 = V10, V7 = V7,
+                     #V8 = V11, V9 = V6, V10 = V2, V11 = V13, V12 = V9, V13 = V15, V14 = V8,
+                     #V15 = V3, V16 = V5)
 # Ordination
 clusplot(veg.fanny, lines = 0, labels = 3, plotchar = FALSE, col.text = "black", cex.text = 0.9)
 
@@ -133,7 +134,11 @@ str(analysis.table)
 topmems$ID <- as.numeric(topmems$ID)
 analysis.table$ID <- as.numeric(analysis.table$ID)
 topmems<- inner_join(topmems, analysis.table)
-topmems$MLRA <- as.factor(topmems$MLRA)
+# QC, make sure id's linked properly between topmems and analysis.table
+temp <- topmems %>%
+  filter(Cluster == "V10") %>%
+  select(ID:PrimaryKey, Pinus.edulis) 
+temp <- filter(topmems, Pinus.edulis > 10)
 # Revise cluster number
 names(topmems)
 names(topmems)[names(topmems)=="Cluster"] <- "OldCluster"
