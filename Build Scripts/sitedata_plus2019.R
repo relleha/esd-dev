@@ -146,22 +146,12 @@ tdat.plotinfotbl.study$MLRA <- ifelse(tdat.plotinfotbl.study$MLRA %in% c(NA), 51
 # Join lmf and tdat tables vertically 
 site.data.table <- rbind(tdat.plotinfotbl.study, lmf.plotinfotbl.study)
 
-# Load in PDIR (calculated in ArcMap)
-pdir.study <- read.csv("PDIR_73119.csv")
-site.data.table <- left_join(site.data.table, pdir.study)
 
 # Load in min temps (calculated in arcmap)
 mintemps <- read.csv("mintemps.csv")
 
 site.data.table <- left_join(site.data.table, mintemps)
 
-# Manually edit values as needed
-site.data.table[351, "Aspect"] <- 169
-site.data.table[356, "Aspect"] <- 118
-site.data.table[124, "AvgPrecip"] <- 282
-site.data.table[167, "AvgPrecip"] <- 235
-site.data.table[406, "Aspect"] <- 194
-site.data.table[406, "Slope_Shape"] <- "LL"
 
 # Write to table
 write.csv (site.data.table, "site.data.table.csv")
