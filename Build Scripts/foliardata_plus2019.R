@@ -36,19 +36,17 @@ fgroups.foliar.genera <- na.omit(fgroups.foliar.genera)
 
 
 # Comnbine with species richness
-sprich.foliar.comb <- rbind(fgroups.foliar.genera, sprich)
-temp <- filter(sprich.foliar.comb, PrimaryKey == "1809211349192882018-09-01")
-sprich.foliar.comb <- sprich.foliar.comb %>%
+str(sprich.fakefoliar)
+sprich.foliar.comb2019 <- rbind(fgroups.foliar.genera, sprich.fakefoliar)
+sprich.foliar.comb2019 <- sprich.foliar.comb2019 %>%
   group_by(PrimaryKey, Group) %>%
   summarize(Percent = sum(Presence))
-temp2 <- filter(sprich.foliar.comb, PrimaryKey == "1809211349192882018-09-01")
-sprich.foliar.comb <- na.omit(sprich.foliar.comb)
+sprich.foliar.comb2019 <- na.omit(sprich.foliar.comb2019)
 # Spread
-sprich.foliar.comb <- sprich.foliar.comb %>%
-  spread(Group, Percent)
+sprich.foliar.comb2019 <- sprich.foliar.comb2019 %>%
+  spread(Group, Percent, fill = 0)
 str(sprich.foliar.comb)
-# Replace NA with 0
-sprich.foliar.comb <- mutate_if(sprich.foliar.comb, is.numeric, ~replace(., is.na(.), 0))
+
 
 
 
