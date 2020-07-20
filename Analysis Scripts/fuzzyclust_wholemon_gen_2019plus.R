@@ -43,7 +43,7 @@ plot(fit, p.max = 0.001, col = "red")
 
 
 # Fuzzy clustering
-veg.fanny <- fanny(fg.foliar.dist, k = 20, memb.exp = 1.2, maxit = 1000)
+veg.fanny <- fanny(fg.foliar.dist, k = 26, memb.exp = 1.2, maxit = 1000)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values

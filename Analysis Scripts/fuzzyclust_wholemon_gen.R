@@ -67,7 +67,7 @@ fit
 plot(fit, p.max = 0.05, col = "blue")
 
 
-# Test indicator species
+# Test cluster number metrics
 library(labdsv)
 fg.KM.cascade <- cascadeKM(fg.foliar.dist, inf.gr = 3, sup.gr = 20, iter = 100, criterion = "ssi")
 plot(fg.KM.cascade, sortg = TRUE)
