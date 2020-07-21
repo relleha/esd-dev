@@ -251,6 +251,11 @@ high.mem.sums <- high.mem.sums %>%
   filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
 write.csv(high.mem.sums, "high.mem.sums.csv")
 
+# Test soil range
+temp2 <- high.mem.sums %>%
+  filter(Species == "S") %>%
+  mutate(Range = MaxCover - MinCover)
+
 high.mems.sprich.sums <- high.mem.sums %>%
   inner_join(highmems.sprich.count) 
 write.csv(high.mems.sprich.sums, "high.mems.sprich.sums.csv")

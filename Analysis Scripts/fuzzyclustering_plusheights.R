@@ -17,19 +17,32 @@ library(tidyverse)
 library(vegan)
 library(cluster)
 
-# Note from 1/31/20: abiotics more predictive it seems (in partition) when S not included...
-# Note from 2/3/2020: use high.mem.gen tables to keep building STMs in working storyboard
-
 
 # Read in full species analysis table, subset to monument, with treats, indicators, etc. attached
 analysis.table <- read.csv("analysis.table.gen.csv")
 analysis.table <- select(analysis.table, -X)
 
+# Read in vegetation heights
+func.inds <- read.csv("func.inds.csv")
+mean.heights <- read.csv("mean.heights.csv")
+mean.wh.heights <- read.csv("mean.heights.wh.csv")
+mean.wh.heights <- select(mean.wh.heights, -X)
+# First try with herbaceous and woody heights
+# Make table wide
+mean.wh.heights.wide <- spread(mean.wh.heights, type, Mean, fill = 0)
+# Attach to analysis.table
+analysis.table <- left_join(analysis.table, mean.wh.heights.wide)
+
+# Join new soil variables
+analysis.table <- left_join(analysis.table, soil.data.newvars)
+
+
+
 # Build veg matrix
 # Convert to presence absence to keep only species present in > 1 plot
 names(analysis.table)
-fg.count <- select(analysis.table, ID, Abies:Yucca, S, Gap2)
-fg.count <- gather(fg.count, key = "Species", value = "percent", Abies:Gap2)
+fg.count <- select(analysis.table, ID, Abies:Yucca, S, Gap2, herbaceous, woody)
+fg.count <- gather(fg.count, key = "Species", value = "percent", Abies:woody)
 fg.count <- mutate(fg.count, percent = ifelse(percent == 0, 0, 1))
 fg.count <- fg.count %>%
   filter(percent == 1) %>%
@@ -38,12 +51,18 @@ fg.count <- fg.count %>%
 fg.count <- filter(fg.count, n > 1)
 
 fg.foliar <- analysis.table %>%
-  select(ID, Abies:Yucca, S, Gap2) %>%
-  gather(key = "Species", value = "Percent", Abies:Gap2)
+  select(ID, Abies:Yucca, S, Gap2, herbaceous, woody) %>%
+  gather(key = "Species", value = "Percent", Abies:woody)
 fg.foliar <- subset(fg.foliar, fg.foliar$Species %in% fg.count$Species)
 fg.foliar <- spread(fg.foliar, key = "Species", value = "Percent")
 fg.foliar <- select(fg.foliar, -ID)
 colSums(fg.foliar)
+# Try rescaling heights to lessen their influence
+library(scales)
+fg.foliar$herbaceous <- rescale(fg.foliar$herbaceous, to = c(0, 100))
+fg.foliar$woody <- rescale(fg.foliar$woody, to = c(0, 100))
+
+
 # Woody plants over 100: frigida, nova, tridentata, chrysothamnus, ericameria, gutierrezia, mono and scop, winterfat,
 # pied, so chrysothamnus is hte only one that would need justification (for not being species specific)
 # With soil is saved as dataframe
@@ -78,7 +97,7 @@ par(mfrow=c(1,1))
 
 # Fuzzy clustering
 # Going with 5 as indicated by diagnostics, because we don't know soil series
-veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.2, maxit = 1000)
+veg.fanny <- fanny(fg.foliar.dist, k = 20, memb.exp = 1.15, maxit = 1000)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values
@@ -96,24 +115,26 @@ clusplot(veg.fanny, lines = 0, labels = 3, plotchar = FALSE, col.text = "black",
 # Or, with ordiplot
 colors <- c("darkseagreen4", "palevioletred1", "steelblue2", "darkseagreen1",  "lightskyblue1",
             "indianred3", "tan3", "royalblue3", "snow4", "tan4", "indianred4",
-            "darkseagreen3", "pink1", "orchid3", "royalblue4", "orchid4")
+            "darkseagreen3", "pink1", "orchid3", "royalblue4", "orchid4", "yellow", "black", "orange", "pink")
 # Plot colors
 plot(1:16, 1:16, col= colors, pch= 19, cex=3, xlab="", ylab="")
 axis(1, seq(0,16,1))
 # Ordinate
+par(mfrow=c(1,1))
 ordiplot(vegPCA, main = "Fuzzy Clusters - Plant Abundance")
 stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.12, 
       col.segments = colors)
 ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
 # Vectors
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
-plot(fit, p.max = 0.05, col = "blue")
+plot(fit, p.max = 0.01, col = "blue")
 fit
 env <- dplyr::select(analysis.table, Elevation, AvgPrecip, TempMin, PH_30cm, BD_5cm,
-                     Depth)
+                     Depth, Clay15, Clay30, Frags0,
+                     Texture0, Texture15, PH_30cm)
 inds <- dplyr::select(analysis.table, L, TL, WL, SS_NC, SS_C, SS_T, Gap1, Gap2, S)
 fit <- envfit(vegPCA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
-plot(fit, p.max = 0.05, col = "blue", cex = 1.2)
+plot(fit, p.max = 0.05, col = "black", cex = 1.2)
 fit
 legend("topright", legend = paste("Cluster", 1:6),
        col = colors, pt.bg = colors, bty = "n", pch = 21)
@@ -124,7 +145,7 @@ legend("topright", legend = paste("Cluster", 1:6),
 # Assign plots by top membership value
 topmems <- fanny.mems %>%
   mutate(ID = rownames(fanny.mems)) %>%
-  gather(Cluster, MemVal, V1:V16) %>%
+  gather(Cluster, MemVal, V1:V20) %>%
   group_by(ID) %>%
   arrange(MemVal) %>%
   slice(which.max(MemVal)) %>%
@@ -136,10 +157,14 @@ analysis.table$ID <- as.numeric(analysis.table$ID)
 topmems<- inner_join(topmems, analysis.table)
 # QC, make sure id's linked properly between topmems and analysis.table
 temp <- topmems %>%
-  filter(Cluster == "V10") %>%
+  filter(Cluster == "V4") %>%
   select(ID:PrimaryKey, Pinus.edulis) 
 temp <- filter(topmems, Pinus.edulis > 10)
+
+
+
 # Revise cluster number
+# Pause on this for now...until final number of clusters is established
 names(topmems)
 names(topmems)[names(topmems)=="Cluster"] <- "OldCluster"
 topmems <- mutate(topmems, Cluster = ifelse(OldCluster == "V1", 1,
@@ -171,8 +196,9 @@ high.mems <- filter(topmems, MemVal > 0.6)
 low.mems <- filter(topmems, MemVal < 0.6)
 write.csv(high.mems, "highmems.gen.csv")
 write.csv(low.mems, "lowmems.gen.csv")
-# 139 are high (65%)
-# 74 low (35%)
+# 143 are high (67%)
+# 70 low (33%)
+# Slightly more high and fewer low with the above (14 clusters, height included with BC)
 
 
 # Summaries of species
@@ -180,22 +206,22 @@ write.csv(low.mems, "lowmems.gen.csv")
 names(high.mems)
 table(high.mems$Cluster)
 high.mem.sums <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
-  gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, herbaceous, woody, Cluster) %>%
+  gather(Species, MeanCover, Abies:woody, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(mean))
 
 high.mems.min <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
-  gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, herbaceous, woody, Cluster) %>%
+  gather(Species, MinCover, Abies:woody, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(min))
 
 high.mems.max <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
-  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, herbaceous, woody, Cluster) %>%
+  gather(Species, MaxCover, Abies:woody, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(max))
@@ -234,14 +260,14 @@ highmems.sprich.count <- highmems.sprich.count %>%
   select(-Count) %>%
   group_by(Cluster, Species) %>%
   summarize(Count = n()) %>%
-  mutate(Frequency = ifelse(Cluster == 1 | Cluster == 13 | Cluster == 15 | Cluster == 16, (Count*100)/5,
-                            ifelse(Cluster == 2 | Cluster == 3, (Count*100)/11,
-                                   ifelse(Cluster == 4 | Cluster == 8 | Cluster == 14, (Count*100)/9,
-                                          ifelse(Cluster == 5, (Count*100)/15,
-                                                 ifelse(Cluster == 6, (Count*100)/15,
-                                                        ifelse(Cluster == 7 | Cluster == 10, (Count*100)/10,
-                                                               ifelse(Cluster == 9, (Count*100)/6,
-                                                                      ifelse(Cluster == 11, (Count*100)/8, (Count*100)/7)))))))))
+  mutate(Frequency = ifelse(Cluster == "V1" | Cluster == "V10", (Count*100)/7,
+                            ifelse(Cluster == "V11" | Cluster == "V13" | Cluster == "V5" | Cluster == "V9", (Count*100)/10,
+                                   ifelse(Cluster == "V12", (Count*100)/13,
+                                          ifelse(Cluster == "V14" | Cluster == "V2", (Count*100)/11,
+                                                 ifelse(Cluster == "V3", (Count*100)/8,
+                                                        ifelse(Cluster == "V4" | Cluster == "V6", (Count*100)/14,
+                                                               ifelse(Cluster == "V7" | Cluster == "V8", (Count*100)/9, NA))))))))
+                                                                      
 
 highmems.sprich.count <- select(highmems.sprich.count, -Count)
 # Join summary tables
@@ -249,13 +275,22 @@ high.mem.sums <- high.mem.sums %>%
   inner_join(high.mems.min) %>%
   inner_join(high.mems.max) %>%
   filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
-write.csv(high.mem.sums, "high.mem.sums.csv")
+write.csv(high.mem.sums, "high.mem.sums.heightplus.csv")
 
 high.mems.sprich.sums <- high.mem.sums %>%
   inner_join(highmems.sprich.count) 
-write.csv(high.mems.sprich.sums, "high.mems.sprich.sums.csv")
-write.csv(highmems.sprich.count, "highmems.sprich.count.csv")
+write.csv(high.mems.sprich.sums, "high.mems.sprich.sums.heightplus.csv")
+write.csv(highmems.sprich.count, "highmems.sprich.countheightplus.csv")
 # Make structure table
+
+
+
+# Test soil ranges
+temp <- high.mem.sums %>%
+  filter(Species == "S") %>%
+  mutate(Range = MaxCover - MinCover)
+
+
 
 # Summarize by broad functional groups
 fgroup.codes.broad <- read.csv("fgroup.codes.broad.csv")
