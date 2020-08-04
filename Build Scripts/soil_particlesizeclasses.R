@@ -35,8 +35,37 @@ Mode <- function(x) {
 
 particle.size$M <- with(particle.size, ave(PSC, PrimaryKey, FUN = Mode))
 
-temp <- select(particle.size, PrimaryKey, HorizonNumber, PSC, M)
+PSC <- select(particle.size, PrimaryKey, HorizonNumber, PSC, M)
 
+# Need to determine large changes in clay
+particle.size <- particle.size  %>%
+  group_by(PrimaryKey) %>%
+  mutate(CC = PercentClay - lag(PercentClay))
+
+# Select modal (M) PSC unless change in clay > 15, in which case assign PSC from that horizon
+particle.size <- particle.size %>%
+  mutate(FinalPSC = ifelse(CC > 14, PSC, M))
+
+temp <- select(particle.size, PrimaryKey, HorizonNumber, FinalPSC)
+temp <- na.omit(temp)
+
+claychange <- temp %>%
+  filter(CC > 14) %>%
+  slice(which.min(HorizonNumber))
+
+
+
+# Want to collapse to single PSC for each PrimaryKey, than join with soil.data table and determine whether any need modifications based on depth or drastic clay change
+PSC <- PSC %>%
+  select(PrimaryKey, FinalPSC) %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
+
+PSCsums <- as.data.frame(table(PSC$M))
+
+analysis.table <- left_join(analysis.table, PSC)
+
+PSCsums <- as.data.frame(table(analysis.table$M))
 # The above works but hasn't yet accounted for whether there are substantial increases in clay, which might change final assignment
 
 
