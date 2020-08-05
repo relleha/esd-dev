@@ -8,7 +8,13 @@ library(tidyverse)
 unique(soil.data$Texture)
 
 particle.size <- soil.data %>%
-  mutate(PSC = ifelse(TotalFragments > 35 & Texture == "COS" | TotalFragments > 35 & Texture == "S" | TotalFragments > 35 & Texture == "LCOS" | TotalFragments > 35 & Texture == "LS" | TotalFragments > 35 & Texture == "LFS", "sandy-skeletal",
+  subset(PrimaryKey %in% analysis.table$PrimaryKey) %>%
+  inner_join(soil.depths)
+
+particle.size <- particle.size %>%
+  mutate(PSC = ifelse(Depth < 36 & TotalFragments < 36 & PercentClay < 36, "loamy",
+                      ifelse(Depth < 36 & PercentClay > 35, "clayey",
+                             ifelse(TotalFragments > 35 & Texture == "COS" | TotalFragments > 35 & Texture == "S" | TotalFragments > 35 & Texture == "LCOS" | TotalFragments > 35 & Texture == "LS" | TotalFragments > 35 & Texture == "LFS", "sandy-skeletal",
                       ifelse(TotalFragments > 35 & PercentClay < 35, "loamy-skeletal",
                              ifelse(TotalFragments > 35 & PercentClay > 34, "clayey-skeletal",
                                     ifelse(TotalFragments < 36 & Texture == "COS" | TotalFragments < 36 & Texture == "S" | TotalFragments < 36 & Texture == "LCOS" | TotalFragments < 36 & Texture == "LS" | TotalFragments < 36 & Texture == "LFS", "sandy",
@@ -17,68 +23,52 @@ particle.size <- soil.data %>%
                                                          ifelse(GR_Vol < 15 & PercentClay < 18, "coarse-silty",
                                                                 ifelse(GR_Vol < 15 & PercentClay > 17 & PercentClay < 36, "fine-silty",
                                                                        ifelse(PercentClay > 35 & PercentClay < 61, "fine",
-                                                                              ifelse(PercentClay > 60, "very-fine", "NA")))))))))))
+                                                                              ifelse(PercentClay > 60, "very-fine", "NA")))))))))))))
 
 
 
 
-
+# See resulting PSCs
 unique(particle.size$PSC)
-
+# How many NAs are there?
 temp <- filter(particle.size, PSC == "NA")
-
-# Find most common by pit
-Mode <- function(x) {
-  ux <- unique(x)
-  ux[which.max(tabulate(match(x, ux)))]
-}
-
-particle.size$M <- with(particle.size, ave(PSC, PrimaryKey, FUN = Mode))
-
-PSC <- select(particle.size, PrimaryKey, HorizonNumber, PSC, M)
+# Make sure shallows assigned properly
+temp <- particle.size %>%
+  filter(Depth < 36) %>%
+  select(PrimaryKey, HorizonNumber, PercentClay, TotalFragments, Depth, PSC)
+# See clip
+head(particle.size)
 
 # Need to determine large changes in clay
 particle.size <- particle.size  %>%
   group_by(PrimaryKey) %>%
   mutate(CC = PercentClay - lag(PercentClay))
 
+# Find most common by pit
+Mode <- function(x) {
+  ux <- unique(x)
+  ux[which.max(tabulate(match(x, ux)))]
+}
+# Assigns "modal" PSC to new variable
+particle.size$M <- with(particle.size, ave(PSC, PrimaryKey, FUN = Mode))
+
+
 # Select modal (M) PSC unless change in clay > 15, in which case assign PSC from that horizon
+# First replace NA for horizon 1 with 0 to simplify column
+particle.size$CC[is.na(particle.size$CC)] <- 0
+
 particle.size <- particle.size %>%
   mutate(FinalPSC = ifelse(CC > 14, PSC, M))
 
-temp <- select(particle.size, PrimaryKey, HorizonNumber, FinalPSC)
+temp <- select(particle.size, PrimaryKey, HorizonNumber, PSC, M, CC, FinalPSC)
 temp <- na.omit(temp)
 
-claychange <- temp %>%
-  filter(CC > 14) %>%
-  slice(which.min(HorizonNumber))
+particle.size <- particle.size %>%
+  filter(HorizonNumber == 1 & CC < 15 | CC > 15)
 
-
-
-# Want to collapse to single PSC for each PrimaryKey, than join with soil.data table and determine whether any need modifications based on depth or drastic clay change
-PSC <- PSC %>%
-  select(PrimaryKey, FinalPSC) %>%
+# Now dataframe has plots with one PSC unless there wwere increases in clay, in which it has 2 or more
+# Use which.max to select lower depth if plot has more than one PSC
+particle.size.final <- particle.size %>%
   group_by(PrimaryKey) %>%
-  summarise_each(funs(first(na.omit(.))))
+  slice(which.max(HorizonNumber))
 
-PSCsums <- as.data.frame(table(PSC$M))
-
-analysis.table <- left_join(analysis.table, PSC)
-
-PSCsums <- as.data.frame(table(analysis.table$M))
-# The above works but hasn't yet accounted for whether there are substantial increases in clay, which might change final assignment
-
-
-
-
-
-
-
-# First assigning control sections
-# 1: 0 - 36
-# 2: argillic upper + 50
-# 3: 25 - 70
-# 4: argillic upper - 70
-soils <- soils %>%
-  mutate(ControlSection == ifelse(Depth < 36, 1,
-                                  ifelse(Depth > 35 & )))
