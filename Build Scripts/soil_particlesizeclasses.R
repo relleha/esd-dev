@@ -68,7 +68,22 @@ particle.size <- particle.size %>%
 
 # Now dataframe has plots with one PSC unless there wwere increases in clay, in which it has 2 or more
 # Use which.max to select lower depth if plot has more than one PSC
+# There needs to be a step added wherein, if there are more than 2 PSCs, lowest horizons are filtered out so that 
+# the first high increase in clay horizon is selected
 particle.size.final <- particle.size %>%
   group_by(PrimaryKey) %>%
   slice(which.max(HorizonNumber))
 
+# Look at PSCs vs texture
+temp <- select(particle.size.final, PrimaryKey, Texture, PercentClay, SandEst, Depth, TotalFragments, FinalPSC)
+
+unique(temp$FinalPSC)
+table(temp$FinalPSC)
+
+# Add manual for one LMF plot, couldn't be categorized because missing fragments by classes
+particle.size.final[213, 24] = "fine-loamy"
+
+# Join to analysis.table
+pscs <- select(particle.size.final, PrimaryKey, FinalPSC)
+
+analysis.table <- left_join(analysis.table, pscs)
