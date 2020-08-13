@@ -131,6 +131,10 @@ effs <- effs %>%
   mutate(Eff30 = ifelse(Depth < 30, 9999, Eff30),
          Eff60 = ifelse(Depth < 60, 999, Eff60))
 
+effs[is.na(effs)] = 0
+
+
+
 # Frags
 frags <- select(soil.data.newvars, PrimaryKey, Frags0:Frags60, Depth)
 frags <- frags %>%
@@ -154,14 +158,11 @@ texts <- texts %>%
 
 
 # Rejoin collapsed variables
-# When full eff table is used, and nas omitted, 213 reduced to 156
-# When eff is excluded, or only eff0 included, reduces to 212
 soil.data.newvars <- clays %>%
   left_join(sands) %>%
   left_join(effs) %>%
   left_join(frags) %>%
-  left_join(texts) %>%
-  select(-Eff15, -Eff30, -Eff60)
+  left_join(texts) 
 
 soil.data.newvars <- na.omit(soil.data.newvars)
 str(soil.data.newvars)

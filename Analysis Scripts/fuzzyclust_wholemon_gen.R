@@ -140,6 +140,7 @@ temp <- topmems %>%
   select(ID:PrimaryKey, Pinus.edulis) 
 temp <- filter(topmems, Pinus.edulis > 10)
 # Revise cluster number
+# Turn back into factors with V
 names(topmems)
 names(topmems)[names(topmems)=="Cluster"] <- "OldCluster"
 topmems <- mutate(topmems, Cluster = ifelse(OldCluster == "V1", 1,
