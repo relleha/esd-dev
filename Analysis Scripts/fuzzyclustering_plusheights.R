@@ -35,33 +35,44 @@ analysis.table <- left_join(analysis.table, mean.wh.heights.wide)
 
 # Join new soil variables
 analysis.table <- left_join(analysis.table, soil.data.newvars)
+analysis.table <- left_join(analysis.table, pscs)
 
+# Add litter
+litters <- func.inds %>%
+  subset(func.inds$PrimaryKey %in% analysis.table$PrimaryKey) %>%
+  select(PrimaryKey, L, WL)
 
+analysis.table <- left_join(analysis.table, litters)
+str(analysis.table)
+analysis.table$FinalPSC <- as.factor(analysis.table$FinalPSC)
 
 # Build veg matrix
 # Convert to presence absence to keep only species present in > 1 plot
 names(analysis.table)
-fg.count <- select(analysis.table, ID, Abies:Yucca, S, Gap2, herbaceous, woody)
-fg.count <- gather(fg.count, key = "Species", value = "percent", Abies:woody)
+fg.count <- select(analysis.table, ID, Abies:Yucca, S, Gap2, L, WL)
+fg.count <- gather(fg.count, key = "Species", value = "percent", Abies:WL)
 fg.count <- mutate(fg.count, percent = ifelse(percent == 0, 0, 1))
 fg.count <- fg.count %>%
   filter(percent == 1) %>%
   group_by(Species) %>%
   tally()
-fg.count <- filter(fg.count, n > 1)
+fg.count <- filter(fg.count, n > 2)
 
 fg.foliar <- analysis.table %>%
-  select(ID, Abies:Yucca, S, Gap2, herbaceous, woody) %>%
-  gather(key = "Species", value = "Percent", Abies:woody)
+  select(ID, Abies:Yucca, S, Gap2, L, WL) %>%
+  gather(key = "Species", value = "Percent", Abies:WL)
 fg.foliar <- subset(fg.foliar, fg.foliar$Species %in% fg.count$Species)
 fg.foliar <- spread(fg.foliar, key = "Species", value = "Percent")
 fg.foliar <- select(fg.foliar, -ID)
 colSums(fg.foliar)
+
 # Try rescaling heights to lessen their influence
 library(scales)
 fg.foliar$herbaceous <- rescale(fg.foliar$herbaceous, to = c(0, 100))
 fg.foliar$woody <- rescale(fg.foliar$woody, to = c(0, 100))
 
+# Try gower matrix with heights and litters
+fg.foliar.dist <- daisy(fg.foliar, metric = "gower", stand = TRUE)
 
 # Woody plants over 100: frigida, nova, tridentata, chrysothamnus, ericameria, gutierrezia, mono and scop, winterfat,
 # pied, so chrysothamnus is hte only one that would need justification (for not being species specific)
@@ -69,9 +80,10 @@ fg.foliar$woody <- rescale(fg.foliar$woody, to = c(0, 100))
 # write.csv(fg.foliar, "fg.foliar.gen.s.csv")
 fg.foliar.dist <- vegdist(fg.foliar, method = "bray", binary = FALSE)
 
+
 names(analysis.table)
-env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, Clay15, Clay30, Frags0,
-                     Texture0, Texture15, PH_30cm)
+env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, Clay15, Clay30, Frags0, Frags15, Frags30,
+                     Eff0, Eff15, Eff30, HZUpperMaxEff)
 
 # PCoA on functional groups
 vegPCA <- cmdscale(fg.foliar.dist, k = 2, eig = TRUE)
@@ -80,7 +92,7 @@ vegPCA <- cmdscale(fg.foliar.dist)
 ordiplot(vegPCA, type = "text")
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 fit
-plot(fit, p.max = 0.05, col = "red")
+plot(fit, p.max = 0.01, col = "red")
 fit <- envfit(vegPCA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 fit
 plot(fit, p.max = 0.05, col = "blue")
@@ -97,7 +109,7 @@ par(mfrow=c(1,1))
 
 # Fuzzy clustering
 # Going with 5 as indicated by diagnostics, because we don't know soil series
-veg.fanny <- fanny(fg.foliar.dist, k = 20, memb.exp = 1.15, maxit = 1000)
+veg.fanny <- fanny(fg.foliar.dist, k = 15, memb.exp = 1.15, maxit = 1000)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values
@@ -115,7 +127,7 @@ clusplot(veg.fanny, lines = 0, labels = 3, plotchar = FALSE, col.text = "black",
 # Or, with ordiplot
 colors <- c("darkseagreen4", "palevioletred1", "steelblue2", "darkseagreen1",  "lightskyblue1",
             "indianred3", "tan3", "royalblue3", "snow4", "tan4", "indianred4",
-            "darkseagreen3", "pink1", "orchid3", "royalblue4", "orchid4", "yellow", "black", "orange", "pink")
+            "darkseagreen3", "pink1", "orchid3", "royalblue4", "orchid4", "black", "yellow", "orange")
 # Plot colors
 plot(1:16, 1:16, col= colors, pch= 19, cex=3, xlab="", ylab="")
 axis(1, seq(0,16,1))
@@ -125,27 +137,25 @@ ordiplot(vegPCA, main = "Fuzzy Clusters - Plant Abundance")
 stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.12, 
       col.segments = colors)
 ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
+
 # Vectors
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 plot(fit, p.max = 0.01, col = "blue")
 fit
-env <- dplyr::select(analysis.table, Elevation, AvgPrecip, TempMin, PH_30cm, BD_5cm,
-                     Depth, Clay15, Clay30, Frags0,
-                     Texture0, Texture15, PH_30cm)
-inds <- dplyr::select(analysis.table, L, TL, WL, SS_NC, SS_C, SS_T, Gap1, Gap2, S)
 fit <- envfit(vegPCA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 plot(fit, p.max = 0.05, col = "black", cex = 1.2)
 fit
 legend("topright", legend = paste("Cluster", 1:6),
        col = colors, pt.bg = colors, bty = "n", pch = 21)
 
+# 
 
 
 
 # Assign plots by top membership value
 topmems <- fanny.mems %>%
   mutate(ID = rownames(fanny.mems)) %>%
-  gather(Cluster, MemVal, V1:V20) %>%
+  gather(Cluster, MemVal, V1:V15) %>%
   group_by(ID) %>%
   arrange(MemVal) %>%
   slice(which.max(MemVal)) %>%
@@ -157,7 +167,7 @@ analysis.table$ID <- as.numeric(analysis.table$ID)
 topmems<- inner_join(topmems, analysis.table)
 # QC, make sure id's linked properly between topmems and analysis.table
 temp <- topmems %>%
-  filter(Cluster == "V4") %>%
+  filter(Cluster == "V6") %>%
   select(ID:PrimaryKey, Pinus.edulis) 
 temp <- filter(topmems, Pinus.edulis > 10)
 
@@ -193,12 +203,22 @@ write.csv(topmems, "topmems.gen.csv")
 
 
 high.mems <- filter(topmems, MemVal > 0.6)
-low.mems <- filter(topmems, MemVal < 0.6)
-write.csv(high.mems, "highmems.gen.csv")
+low.mems <- filter(topmems, MemVal < 0.61)
+write.csv(high.mems, "highmems.litters.csv")
 write.csv(low.mems, "lowmems.gen.csv")
 # 143 are high (67%)
 # 70 low (33%)
 # Slightly more high and fewer low with the above (14 clusters, height included with BC)
+
+# Plot ordination on env with high mems
+env <- select(high.mems, Clay15, Eff0, Elevation, AvgPrecip, Slope, Depth)
+env$FinalPSC <- as.factor(env$FinalPSC)
+env.dist <- daisy(env, metric = "gower", stand = TRUE)
+envPCOA <- cmdscale(env.dist)
+plot(envPCOA, type = "n")
+points(envPCOA, pch = 16, cex = 2, col = colors[as.factor(high.mems$Cluster)])
+fit <- envfit(envPCOA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
+plot(fit, p.max = 0.05, col = "black", cex = 0.9)
 
 
 # Summaries of species

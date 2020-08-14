@@ -87,3 +87,8 @@ particle.size.final[213, 24] = "fine-loamy"
 pscs <- select(particle.size.final, PrimaryKey, FinalPSC)
 
 analysis.table <- left_join(analysis.table, pscs)
+
+# What textures are in each 
+PSCsums <- particle.size.final %>%
+  group_by(FinalPSC, Texture) %>%
+  summarize(n = n())

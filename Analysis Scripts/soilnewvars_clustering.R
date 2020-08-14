@@ -3,10 +3,10 @@
 
 names(analysis.table)
 
-env.clust <- select(analysis.table, Clay15, Clay30, Eff0:Eff30, Elevation, AvgPrecip, Slope, Depth, FinalPSC)
+env.clust <- select(analysis.table, Clay15, Clay30, Eff0, Elevation, AvgPrecip, Slope, Depth, FinalPSC)
 str(env.clust)
 env.clust$FinalPSC <- as.factor(env.clust$FinalPSC)
-env.clust.dist <- daisy(env.clust, metric = "gower")
+env.clust.dist <- daisy(env.clust, metric = "gower", stand = TRUE)
 
 envPCOA <- cmdscale(env.clust.dist)
 ordiplot(envPCOA, type = "text")
@@ -70,7 +70,7 @@ envtopmems<- inner_join(envtopmems, analysis.table)
 
 # Indicator species
 library(indicspecies)
-spgroups <- envtopmems$Cluster
+spgroups <- envtopmems$FinalPSC
 spgroups
 
 indval <- multipatt(fg.foliar, spgroups, control = how(nperm=999))
