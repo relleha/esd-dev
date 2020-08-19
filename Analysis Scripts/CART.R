@@ -31,11 +31,23 @@ high.mems <- high.mems %>%
 
 unique(high.mems$PSCnumeric)
 high.mems$PSCnumeric <- as.factor(high.mems$PSCnumeric)
+
+# With plants on high.mems
+names(high.mems)
+table(high.mems$Cluster)
+vegtree <- rpart(Cluster ~ Achnatherum.B + Agropyron.B + Artemisia.frigida + Artemisia.nova + Artemisia.tridentata +
+                   Atriplex + Bouteloua.B + Chrysothamnus + Elymus.B + Elymus.R + Gap2 + Gutierrezia + 
+                   Juniperus.monosperma + Juniperus.scopulorum + Kraschenninikovia. + L + Muhlenbergia.B + 
+                   Nox + Pinus.edulis + S + WL, minbucket = 6, method = "class", data = high.mems)
+
+
+
+rpart.plot(vegtree, box.palette = 0, type = 5, cex = 0.7, extra = 8)
 # rpart(formula, data=, method=,control=) where
 # formula = outcome ~ predictor1+predictor2+predictor3+ect.
 par(mfrow = c(1,1), xpd = NA)
-tree <- rpart(Cluster ~ Elevation + Slope + AvgPrecip + Clay15 + Eff0 + 
-                PSCnumeric + PH_30cm,
+tree <- rpart(Cluster ~ Elevation + Slope + AvgPrecip + Eff0 + Eff15 +
+                PSCnumeric + TempMin + Latitude + Longitude,
               method = "class", data = high.mems)
 printcp(tree)
 
@@ -43,12 +55,8 @@ plot(tree, uniform = TRUE)
 text(tree, use.n = FALSE, all = TRUE, cex = 0.7)
 
 
-rpart.plot(tree, box.palette = 0, type = 5, cex = 0.7, extra = 8)
-
-library(tree)
-summary(tree(Cluster ~ Elevation + Slope + AvgPrecip + Clay15 + Eff0 + PH_30cm +
-               PSCnumeric + PDIR + TPI, data = high.mems))
-
+rpart.plot(tree, cex = 0.7, extra = 5)
+rpart.rules(tree, clip.facs  = TRUE)
 
 # try with all asigned
 analysis.table.assigned <- read.csv("analysis.table.assigned.csv")

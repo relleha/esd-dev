@@ -109,7 +109,7 @@ par(mfrow=c(1,1))
 
 # Fuzzy clustering
 # Going with 5 as indicated by diagnostics, because we don't know soil series
-veg.fanny <- fanny(fg.foliar.dist, k = 15, memb.exp = 1.15, maxit = 1000)
+veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.15, maxit = 1000)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values
@@ -155,7 +155,7 @@ legend("topright", legend = paste("Cluster", 1:6),
 # Assign plots by top membership value
 topmems <- fanny.mems %>%
   mutate(ID = rownames(fanny.mems)) %>%
-  gather(Cluster, MemVal, V1:V15) %>%
+  gather(Cluster, MemVal, V1:V16) %>%
   group_by(ID) %>%
   arrange(MemVal) %>%
   slice(which.max(MemVal)) %>%
@@ -199,7 +199,7 @@ topmems <- mutate(topmems, Cluster = ifelse(OldCluster == "V1", 1,
 
 
 
-write.csv(topmems, "topmems.gen.csv")
+write.csv(topmems, "topmems.gen.litter.csv")
 
 
 high.mems <- filter(topmems, MemVal > 0.6)
@@ -226,22 +226,22 @@ plot(fit, p.max = 0.05, col = "black", cex = 0.9)
 names(high.mems)
 table(high.mems$Cluster)
 high.mem.sums <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, herbaceous, woody, Cluster) %>%
-  gather(Species, MeanCover, Abies:woody, factor_key = FALSE) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, L, WL, Cluster) %>%
+  gather(Species, MeanCover, Abies:WL, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(mean))
 
 high.mems.min <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, herbaceous, woody, Cluster) %>%
-  gather(Species, MinCover, Abies:woody, factor_key = FALSE) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, L, WL, Cluster) %>%
+  gather(Species, MinCover, Abies:WL, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(min))
 
 high.mems.max <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, herbaceous, woody, Cluster) %>%
-  gather(Species, MaxCover, Abies:woody, factor_key = FALSE) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, L, WL, Cluster) %>%
+  gather(Species, MaxCover, Abies:WL, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(max))
@@ -295,7 +295,7 @@ high.mem.sums <- high.mem.sums %>%
   inner_join(high.mems.min) %>%
   inner_join(high.mems.max) %>%
   filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
-write.csv(high.mem.sums, "high.mem.sums.heightplus.csv")
+write.csv(high.mem.sums, "high.mem.sums.litters.csv")
 
 high.mems.sprich.sums <- high.mem.sums %>%
   inner_join(highmems.sprich.count) 
