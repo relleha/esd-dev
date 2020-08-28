@@ -322,3 +322,23 @@ site1 <- filter(analysis.table.assigned, Site == 1)
 
 
 write.csv(analysis.table.assigned, "analysis.table.assigned.csv")
+
+
+
+
+
+# Soil summaries across sites
+# join new soil vars with analysis.table.assigned
+analysis.table.assigned <- left_join(analysis.table.assigned, soil.data.newvars)
+
+# Boxplots of AIM standard depths across sites
+ggplot(analysis.table.assigned, aes(x = as.factor(Site), y = AvgPrecip, fill = as.factor(Site))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) 
+
+ggplot(analysis.table.assigned, aes(x = as.factor(Site), y = Clay15, fill = as.factor(Site))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) 
+
+temp <- filter(analysis.table.assigned, Site == 1 | Site == 2)
+
+ggplot(temp, aes(x = as.factor(Site), y = Clay30, fill = as.factor(Site))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) 
