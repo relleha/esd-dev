@@ -7,9 +7,7 @@ names(analysis.table)
 
 
 
-env <- dplyr::select(analysis.table, AvgPrecip, Slope, Depth, Elevation, Clay30, Eff30, MaxEff, HZUpperMaxEff, Frags30,
-                     FinalPSC, TreatCat)
-
+env <- dplyr::select(analysis.table, AvgPrecip, Slope, Depth, Elevation, Clay30, Clay15, Eff0, Eff15, PH_30cm)
 str(env)
 env$FinalPSC <- as.factor(env$FinalPSC)
 

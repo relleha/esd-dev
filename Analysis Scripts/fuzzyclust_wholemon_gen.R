@@ -25,6 +25,9 @@ library(cluster)
 analysis.table <- read.csv("analysis.table.gen.csv")
 analysis.table <- select(analysis.table, -X)
 
+analysis.table <- left_join(analysis.table, soil.data.newvars)
+
+analysis.table <- na.omit(analysis.table)
 # Build veg matrix
 # Convert to presence absence to keep only species present in > 1 plot
 names(analysis.table)
@@ -51,6 +54,8 @@ colSums(fg.foliar)
 fg.foliar.dist <- vegdist(fg.foliar, method = "bray", binary = FALSE)
 
 names(analysis.table)
+
+
 env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, Clay15, Clay30, Frags0,
                      Texture0, Texture15, PH_30cm)
                     

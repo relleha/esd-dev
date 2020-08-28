@@ -72,3 +72,21 @@ printcp(tree)
 
 plot(tree, uniform = TRUE)
 text(tree, use.n = FALSE, all = TRUE, cex = 0.5)
+
+
+# CART on treatments, all assigned
+names(analysis.table.assigned)
+unique(analysis.table.assigned$TreatCat)
+
+firetreat <- filter(analysis.table.assigned, TreatCat == "F")
+firetreat$Cluster <- as.factor(firetreat$Cluster)
+firetreat$Site <- as.factor(firetreat$Site)
+
+tree <- rpart(Cluster ~ Site + TimeSince, method = "class", data = firetreat)
+plot(tree, uniform = TRUE)
+text(tree, use.n = FALSE, all = TRUE, cex = 1)
+
+rpart.plot(tree, cex = 0.7, extra = 5)
+rpart.rules(tree, clip.facs  = TRUE)
+
+

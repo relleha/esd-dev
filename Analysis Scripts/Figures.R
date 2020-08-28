@@ -90,7 +90,7 @@ legend(0.48, 0.5, legend = c("1",
               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3", "steelblue2", "lightskyblue1"), 
       pt.bg = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4", "plum3", "tan4", "tan3", "indianred4", "indianred3", 
                 "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3", "steelblue2", "lightskyblue1"), 
-      bty = "n", pch = 21, cex = 1.4)
+      bty = "n", pch = 21, cex = 1)
 plantselect <- dplyr::select(fg.foliar, Pinus.edulis, Juniperus.monosperma, Juniperus.scopulorum,  Artemisia.tridentata, 
                              Rhizomatous.Elymus = Elymus.R, Bunch.Bouteloua = Bouteloua.B, Kraschenninikovia.lanata = Kraschenninikovia., Bare.soil = S, 
                              Large.gaps = Gap2, Artemisia.frigida, Cercocarpus, Gutierrezia, Bunch.Koeleria = Koeleria.B, 
