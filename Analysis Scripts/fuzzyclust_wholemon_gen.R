@@ -28,6 +28,13 @@ analysis.table <- select(analysis.table, -X)
 analysis.table <- left_join(analysis.table, soil.data.newvars)
 
 analysis.table <- na.omit(analysis.table)
+
+
+# Remove plots with highly indicative speices: black sagebrush, ponderosa, doug fir
+obv.species.subset <- filter(analysis.table, Artemisia.nova > 0 | Pseudotsuga > 0 | Pinus.ponderosa > 0 | Abies > 0)
+
+analysis.table <- subset!(analysis.table, analysis.table$PrimaryKey %in% obv.species.subset$PrimaryKey)
+
 # Build veg matrix
 # Convert to presence absence to keep only species present in > 1 plot
 names(analysis.table)
@@ -137,8 +144,10 @@ topmems <- fanny.mems %>%
   arrange(Cluster, MemVal)
 str(analysis.table)
 topmems$ID <- as.numeric(topmems$ID)
+analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
 analysis.table$ID <- as.numeric(analysis.table$ID)
 topmems<- inner_join(topmems, analysis.table)
+
 # QC, make sure id's linked properly between topmems and analysis.table
 temp <- topmems %>%
   filter(Cluster == "V10") %>%

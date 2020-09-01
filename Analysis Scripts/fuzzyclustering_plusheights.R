@@ -33,9 +33,6 @@ mean.wh.heights.wide <- spread(mean.wh.heights, type, Mean, fill = 0)
 # Attach to analysis.table
 analysis.table <- left_join(analysis.table, mean.wh.heights.wide)
 
-# Join new soil variables
-analysis.table <- left_join(analysis.table, soil.data.newvars)
-analysis.table <- left_join(analysis.table, pscs)
 
 # Add litter
 litters <- func.inds %>%
@@ -44,7 +41,11 @@ litters <- func.inds %>%
 
 analysis.table <- left_join(analysis.table, litters)
 str(analysis.table)
-analysis.table$FinalPSC <- as.factor(analysis.table$FinalPSC)
+analysis.table$PSC <- as.factor(analysis.table$PSC)
+
+# Add total foliar?
+analysis.table <- mutate(analysis.table, TotalFoliar = sum(Abies:Yucca))
+
 
 # Build veg matrix
 # Convert to presence absence to keep only species present in > 1 plot
@@ -109,7 +110,7 @@ par(mfrow=c(1,1))
 
 # Fuzzy clustering
 # Going with 5 as indicated by diagnostics, because we don't know soil series
-veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.15, maxit = 1000)
+veg.fanny <- fanny(fg.foliar.dist, k = 15, memb.exp = 1.15, maxit = 1000)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values
@@ -154,8 +155,8 @@ legend("topright", legend = paste("Cluster", 1:6),
 
 # Assign plots by top membership value
 topmems <- fanny.mems %>%
-  mutate(ID = rownames(fanny.mems)) %>%
-  gather(Cluster, MemVal, V1:V16) %>%
+  mutate(ID = rownames(fanny.mems))%>%
+  gather(Cluster, MemVal, V1:V15) %>%
   group_by(ID) %>%
   arrange(MemVal) %>%
   slice(which.max(MemVal)) %>%
@@ -163,11 +164,12 @@ topmems <- fanny.mems %>%
   arrange(Cluster, MemVal)
 str(analysis.table)
 topmems$ID <- as.numeric(topmems$ID)
+analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
 analysis.table$ID <- as.numeric(analysis.table$ID)
 topmems<- inner_join(topmems, analysis.table)
 # QC, make sure id's linked properly between topmems and analysis.table
 temp <- topmems %>%
-  filter(Cluster == "V6") %>%
+  filter(Cluster == "V7") %>%
   select(ID:PrimaryKey, Pinus.edulis) 
 temp <- filter(topmems, Pinus.edulis > 10)
 
@@ -303,6 +305,9 @@ write.csv(high.mems.sprich.sums, "high.mems.sprich.sums.heightplus.csv")
 write.csv(highmems.sprich.count, "highmems.sprich.countheightplus.csv")
 # Make structure table
 
+# How many have ARNO4?
+temp <- filter(analysis.table, Artemisia.nova > 0)
+table(temp$Cluster)
 
 
 # Test soil ranges
