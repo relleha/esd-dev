@@ -90,7 +90,7 @@ par(mfrow=c(1,1))
 
 # Fuzzy clustering
 # Going with 5 as indicated by diagnostics, because we don't know soil series
-veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.2, maxit = 1000)
+veg.fanny <- fanny(fg.foliar.dist, k = 13, memb.exp = 1.2, maxit = 1000)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values
@@ -136,7 +136,7 @@ legend("topright", legend = paste("Cluster", 1:6),
 # Assign plots by top membership value
 topmems <- fanny.mems %>%
   mutate(ID = rownames(fanny.mems)) %>%
-  gather(Cluster, MemVal, V1:V16) %>%
+  gather(Cluster, MemVal, V1:V13) %>%
   group_by(ID) %>%
   arrange(MemVal) %>%
   slice(which.max(MemVal)) %>%
@@ -184,7 +184,7 @@ write.csv(topmems, "topmems.gen.csv")
 
 high.mems <- filter(topmems, MemVal > 0.6)
 low.mems <- filter(topmems, MemVal < 0.6)
-write.csv(high.mems, "highmems.gen.csv")
+write.csv(high.mems, "highmems.gen.noobvs.csv")
 write.csv(low.mems, "lowmems.gen.csv")
 # 139 are high (65%)
 # 74 low (35%)
@@ -264,7 +264,7 @@ high.mem.sums <- high.mem.sums %>%
   inner_join(high.mems.min) %>%
   inner_join(high.mems.max) %>%
   filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
-write.csv(high.mem.sums, "high.mem.sums.csv")
+write.csv(high.mem.sums, "high.mem.noobvs.sums.csv")
 
 # Test soil range
 temp2 <- high.mem.sums %>%
