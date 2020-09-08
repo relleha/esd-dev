@@ -50,7 +50,7 @@ analysis.table <- mutate(analysis.table, TotalFoliar = sum(Abies:Yucca))
 # Build veg matrix
 # Convert to presence absence to keep only species present in > 1 plot
 names(analysis.table)
-fg.count <- select(analysis.table, ID, Abies:Yucca, S, Gap2, L, WL)
+fg.count <- select(analysis.table, ID, Abies:Yucca, S, Gap2, herbaceous, woody, L, WL)
 fg.count <- gather(fg.count, key = "Species", value = "percent", Abies:WL)
 fg.count <- mutate(fg.count, percent = ifelse(percent == 0, 0, 1))
 fg.count <- fg.count %>%
@@ -60,7 +60,7 @@ fg.count <- fg.count %>%
 fg.count <- filter(fg.count, n > 2)
 
 fg.foliar <- analysis.table %>%
-  select(ID, Abies:Yucca, S, Gap2, L, WL) %>%
+  select(ID, Abies:Yucca, S, Gap2, herbaceous, woody, L, WL) %>%
   gather(key = "Species", value = "Percent", Abies:WL)
 fg.foliar <- subset(fg.foliar, fg.foliar$Species %in% fg.count$Species)
 fg.foliar <- spread(fg.foliar, key = "Species", value = "Percent")
@@ -110,7 +110,7 @@ par(mfrow=c(1,1))
 
 # Fuzzy clustering
 # Going with 5 as indicated by diagnostics, because we don't know soil series
-veg.fanny <- fanny(fg.foliar.dist, k = 15, memb.exp = 1.15, maxit = 1000)
+veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.15, maxit = 1000)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values
@@ -135,9 +135,9 @@ axis(1, seq(0,16,1))
 # Ordinate
 par(mfrow=c(1,1))
 ordiplot(vegPCA, main = "Fuzzy Clusters - Plant Abundance")
-stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.12, 
+stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.04, 
       col.segments = colors)
-ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
+ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T, cex = 0.8)
 
 # Vectors
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
@@ -156,7 +156,7 @@ legend("topright", legend = paste("Cluster", 1:6),
 # Assign plots by top membership value
 topmems <- fanny.mems %>%
   mutate(ID = rownames(fanny.mems))%>%
-  gather(Cluster, MemVal, V1:V15) %>%
+  gather(Cluster, MemVal, V1:V16) %>%
   group_by(ID) %>%
   arrange(MemVal) %>%
   slice(which.max(MemVal)) %>%
@@ -206,7 +206,7 @@ write.csv(topmems, "topmems.gen.litter.csv")
 
 high.mems <- filter(topmems, MemVal > 0.6)
 low.mems <- filter(topmems, MemVal < 0.61)
-write.csv(high.mems, "highmems.litters.csv")
+write.csv(high.mems, "highmems.litters.heights.nooobvs.csv")
 write.csv(low.mems, "lowmems.gen.csv")
 # 143 are high (67%)
 # 70 low (33%)
@@ -228,21 +228,21 @@ plot(fit, p.max = 0.05, col = "black", cex = 0.9)
 names(high.mems)
 table(high.mems$Cluster)
 high.mem.sums <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, L, WL, Cluster) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, woody, herbaceous, L, WL, Cluster) %>%
   gather(Species, MeanCover, Abies:WL, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(mean))
 
 high.mems.min <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, L, WL, Cluster) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, woody, herbaceous, L, WL, Cluster) %>%
   gather(Species, MinCover, Abies:WL, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(min))
 
 high.mems.max <- high.mems %>%
-  dplyr::select(Abies:Yucca, S, Gap2, L, WL, Cluster) %>%
+  dplyr::select(Abies:Yucca, S, Gap2, woody, herbaceous, L, WL, Cluster) %>%
   gather(Species, MaxCover, Abies:WL, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
@@ -297,7 +297,7 @@ high.mem.sums <- high.mem.sums %>%
   inner_join(high.mems.min) %>%
   inner_join(high.mems.max) %>%
   filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
-write.csv(high.mem.sums, "high.mem.sums.litters.csv")
+write.csv(high.mem.sums, "high.mem.sums.16.litters.noobvs.csv")
 
 high.mems.sprich.sums <- high.mem.sums %>%
   inner_join(highmems.sprich.count) 
