@@ -655,3 +655,5 @@ all.summary <- all.assigned %>%
   summarize(count = n())
 
 
+analysis.table.assigned <- left_join(analysis.table.assigned, pscs)
+write.csv(analysis.table.assigned, "analysis.table.assigned.992020.csv")
