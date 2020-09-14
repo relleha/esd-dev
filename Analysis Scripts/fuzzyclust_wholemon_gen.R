@@ -22,7 +22,7 @@ library(cluster)
 
 
 # Read in full species analysis table, subset to monument, with treats, indicators, etc. attached
-analysis.table <- read.csv("analysis.table.gen.csv")
+analysis.table.gen <- read.csv("analysis.table.gen.csv")
 analysis.table <- select(analysis.table, -X)
 
 analysis.table <- left_join(analysis.table, soil.data.newvars)
@@ -31,7 +31,7 @@ analysis.table <- na.omit(analysis.table)
 
 
 # Remove plots with highly indicative speices: black sagebrush, ponderosa, doug fir
-obv.species.subset <- filter(analysis.table, Artemisia.nova > 0 | Pseudotsuga > 0 | Pinus.ponderosa > 0 | Abies > 0)
+obv.species.subset <- filter(analysis.table.gen, Artemisia.nova > 0 | Pseudotsuga > 0 | Pinus.ponderosa > 0 | Abies > 0)
 
 analysis.table <- subset!(analysis.table, analysis.table$PrimaryKey %in% obv.species.subset$PrimaryKey)
 
@@ -657,3 +657,7 @@ all.summary <- all.assigned %>%
 
 analysis.table.assigned <- left_join(analysis.table.assigned, pscs)
 write.csv(analysis.table.assigned, "analysis.table.assigned.992020.csv")
+
+
+assigned.noobvs <- subset(analysis.table.assigned, !(analysis.table.assigned$PrimaryKey %in% obv.species.subset$PrimaryKey))
+write.csv(assigned.noobvs, "assigned.noobvs.csv")
