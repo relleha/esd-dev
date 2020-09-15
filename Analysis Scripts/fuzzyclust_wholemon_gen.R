@@ -22,7 +22,7 @@ library(cluster)
 
 
 # Read in full species analysis table, subset to monument, with treats, indicators, etc. attached
-analysis.table.gen <- read.csv("analysis.table.gen.csv")
+analysis.table <- read.csv("analysis.table.gen.csv")
 analysis.table <- select(analysis.table, -X)
 
 analysis.table <- left_join(analysis.table, soil.data.newvars)
@@ -31,9 +31,9 @@ analysis.table <- na.omit(analysis.table)
 
 
 # Remove plots with highly indicative speices: black sagebrush, ponderosa, doug fir
-obv.species.subset <- filter(analysis.table.gen, Artemisia.nova > 0 | Pseudotsuga > 0 | Pinus.ponderosa > 0 | Abies > 0)
+obv.species.subset <- filter(analysis.table, Pseudotsuga > 0 | Pinus.ponderosa > 0 | Abies > 0)
 
-analysis.table <- subset!(analysis.table, analysis.table$PrimaryKey %in% obv.species.subset$PrimaryKey)
+analysis.table <- subset(analysis.table, !(analysis.table$PrimaryKey %in% obv.species.subset$PrimaryKey))
 
 # Build veg matrix
 # Convert to presence absence to keep only species present in > 1 plot
@@ -64,7 +64,7 @@ names(analysis.table)
 
 
 env <- dplyr::select(analysis.table, Elevation, Slope, AvgPrecip, Depth, Clay15, Clay30, Frags0,
-                     Texture0, Texture15, PH_30cm)
+                     Eff15, PH_30cm)
                     
 # PCoA on functional groups
 vegPCA <- cmdscale(fg.foliar.dist, k = 2, eig = TRUE)
@@ -90,7 +90,7 @@ par(mfrow=c(1,1))
 
 # Fuzzy clustering
 # Going with 5 as indicated by diagnostics, because we don't know soil series
-veg.fanny <- fanny(fg.foliar.dist, k = 13, memb.exp = 1.2, maxit = 1000)
+veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.2, maxit = 1000)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values
@@ -136,7 +136,7 @@ legend("topright", legend = paste("Cluster", 1:6),
 # Assign plots by top membership value
 topmems <- fanny.mems %>%
   mutate(ID = rownames(fanny.mems)) %>%
-  gather(Cluster, MemVal, V1:V13) %>%
+  gather(Cluster, MemVal, V1:V16) %>%
   group_by(ID) %>%
   arrange(MemVal) %>%
   slice(which.max(MemVal)) %>%
@@ -150,7 +150,7 @@ topmems<- inner_join(topmems, analysis.table)
 
 # QC, make sure id's linked properly between topmems and analysis.table
 temp <- topmems %>%
-  filter(Cluster == "V10") %>%
+  filter(Cluster == "V7") %>%
   select(ID:PrimaryKey, Pinus.edulis) 
 temp <- filter(topmems, Pinus.edulis > 10)
 # Revise cluster number
@@ -182,8 +182,8 @@ topmems <- mutate(topmems, Cluster = ifelse(OldCluster == "V1", 1,
 write.csv(topmems, "topmems.gen.csv")
 
 
-high.mems <- filter(topmems, MemVal > 0.6)
-low.mems <- filter(topmems, MemVal < 0.6)
+high.mems <- filter(topmems, MemVal > 0.5)
+low.mems <- filter(topmems, MemVal < 0.5)
 write.csv(high.mems, "highmems.gen.noobvs.csv")
 write.csv(low.mems, "lowmems.gen.csv")
 # 139 are high (65%)
@@ -264,7 +264,7 @@ high.mem.sums <- high.mem.sums %>%
   inner_join(high.mems.min) %>%
   inner_join(high.mems.max) %>%
   filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
-write.csv(high.mem.sums, "high.mem.noobvs.sums.csv")
+write.csv(high.mem.sums, "high.mem.nomixedcon.sums.csv")
 
 # Test soil range
 temp2 <- high.mem.sums %>%
