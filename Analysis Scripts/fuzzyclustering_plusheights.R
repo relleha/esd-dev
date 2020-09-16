@@ -60,7 +60,7 @@ fg.count <- fg.count %>%
 fg.count <- filter(fg.count, n > 2)
 
 fg.foliar <- analysis.table %>%
-  select(ID, Abies:Yucca, S, Gap2, herbaceous, woody, L, WL) %>%
+  select(ID, Abies:Yucca, S, Gap2, L, WL) %>%
   gather(key = "Species", value = "Percent", Abies:WL)
 fg.foliar <- subset(fg.foliar, fg.foliar$Species %in% fg.count$Species)
 fg.foliar <- spread(fg.foliar, key = "Species", value = "Percent")
