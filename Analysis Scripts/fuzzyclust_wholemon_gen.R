@@ -659,5 +659,24 @@ analysis.table.assigned <- left_join(analysis.table.assigned, pscs)
 write.csv(analysis.table.assigned, "analysis.table.assigned.992020.csv")
 
 
-assigned.noobvs <- subset(analysis.table.assigned, !(analysis.table.assigned$PrimaryKey %in% obv.species.subset$PrimaryKey))
-write.csv(assigned.noobvs, "assigned.noobvs.csv")
+# Prepare original assigned analysis table for CART in JMP
+# Going to remove mixed conifer
+# Read in
+analysis.table.assigned <- read.csv("analysis.table.assigned.csv")
+analysis.table.assigned <- select(analysis.table.assigned, -X)
+# Round some variables: precip, elevation, slope
+analysis.table.assigned$Elevation <- round(analysis.table.assigned$Elevation, digits = 0)
+analysis.table.assigned$AvgPrecip <- round(analysis.table.assigned$AvgPrecip, digits = 0)
+analysis.table.assigned$Slope <- round(analysis.table.assigned$Slope, digits = 0)
+analysis.table.assigned$Depth <- round(analysis.table.assigned$Depth, digits = 0)
+# Join with new soil vars
+soildata.newvars <- read.csv("soil.data.newvars.csv")
+soildata.newvars <- select(soildata.newvars, -X)
+analysis.table.assigned <- left_join(analysis.table.assigned, soildata.newvars)
+# Filter out rock outcrop sites, and quercus/graminoid
+analysis.table.assigned <- filter(analysis.table.assigned, Cluster != "19" & Cluster != "18" & Cluster != "17" & Cluster != "Multisite")
+
+write.csv(analysis.table.assigned, "assigned.92420.csv")
+
+
+
