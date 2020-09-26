@@ -5,11 +5,11 @@ library(vegan)
 
 names(analysis.table)
 
+analysis.table <- left_join(analysis.table, pscs)
 
-
-env <- dplyr::select(analysis.table, AvgPrecip, Slope, Depth, Elevation, Clay30, Clay15, Eff0, Eff15,
-                     Frags15, Frags30, PSC, TreatType, TreatCat, TimeSince)
+env <- dplyr::select(analysis.table, TreatCat, PSC, AvgPrecip, Slope, Depth, Elevation, Clay30, Eff0, Eff15)
 str(env)
+
 env$PSC <- as.factor(env$PSC)
 
 # BIOENV

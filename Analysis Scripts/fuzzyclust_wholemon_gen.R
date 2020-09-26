@@ -25,7 +25,7 @@ library(cluster)
 analysis.table <- read.csv("analysis.table.gen.csv")
 analysis.table <- select(analysis.table, -X)
 
-analysis.table <- left_join(analysis.table, soil.data.newvars)
+analysis.table <- left_join(analysis.table, soildata.newvars)
 
 analysis.table <- na.omit(analysis.table)
 
@@ -678,5 +678,34 @@ analysis.table.assigned <- filter(analysis.table.assigned, Cluster != "19" & Clu
 
 write.csv(analysis.table.assigned, "assigned.92420.csv")
 
+# Add PSCs
+assigned.92420 <- read.csv("assigned.92420.csv")
+assigned.92420 <- left_join(assigned.92420, pscs)
+write.csv(assigned.92420, "assigned.92420.csv")
 
+# Add OG PSCs
+assigned.92420 <- left_join(assigned.92420, pscsOG)
 
+# Round ph
+assigned.92420$PH_30cm <- assigned.92420$PH_30cm/10
+assigned.92420$PH_30cm <- round(assigned.92420$PH_30cm/0.5)*0.5
+
+# Simplified clusters?
+# Combine invaded states (11/15)
+# Combine 10 and 14
+# Combine grass states (13 and 8)
+
+assigned.92420 <- mutate(assigned.92420, ClusterComb = ifelse(Cluster == 1, "Sagebrush/C4",
+                                                              ifelse(Cluster == 2, "Sagebrush/Trees",
+                                                                     ifelse(Cluster == 3, "Sagebrush/Soil",
+                                                                            ifelse(Cluster == 4, "Winterfat/C4",
+                                                                                   ifelse(Cluster == 5, "Winterfat/Soil",
+                                                                                          ifelse(Cluster == 6 | Cluster == 7, "Forest",
+                                                                                                 ifelse(Cluster == 8 | Cluster == 13, "Perennial Grassland",
+                                                                                                        ifelse(Cluster == 9, "WW/Sagebrush",
+                                                                                                               ifelse(Cluster == 10 | Cluster == 14 | Cluster == 16, "Perennial Grass/Snakeweed",
+                                                                                                                      ifelse(Cluster == 12, "Black Sage/Grass",
+                                                                                                                             ifelse(Cluster == 15 | Cluster == 11, "Invaded",
+                                                                                                                                    ifelse(Cluster == 20, "Black Sage/Soil",
+                                                                                                                                           ifelse(Cluster == 21, "Post-fire", "NA"))))))))))))))
+table(assigned.92420$ClusterComb)

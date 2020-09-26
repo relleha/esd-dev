@@ -30,3 +30,26 @@ sites.assigned.924[190, 3] = 8
 
 
 write.csv(sites.assigned.924, "sites.assigned.924.csv")
+sites.assigned.924 <- read.csv("sites.assigned.924.csv")
+sites.assigned.924 <- select(sites.assigned.924, -X)
+
+
+
+# Look at some MLRA splits
+cl4 <- filter(sites.assigned.924, Site == 4)
+table(cl4$Cluster)
+
+cl451 <- filter(cl4, MLRA == 51)
+table(cl451$Cluster)
+
+cl436 <- filter(cl4, MLRA == 36)
+table(cl436$Cluster)
+
+cl8 <- filter(sites.assigned.924, Site == 8)
+table(cl8$Cluster)
+
+
+# Plots
+library(ggridges)
+ggplot(sites.assigned.924, aes(y = reorder(as.factor(Site), desc(Site)), x = Frags0, fill = as.factor(Site))) +
+  geom_density_ridges(alpha = 0.8, scale = 1.5, bins = 10) 

@@ -50,7 +50,7 @@ analysis.table <- mutate(analysis.table, TotalFoliar = sum(Abies:Yucca))
 # Build veg matrix
 # Convert to presence absence to keep only species present in > 1 plot
 names(analysis.table)
-fg.count <- select(analysis.table, ID, Abies:Yucca, S, Gap2, L, WL)
+fg.count <- select(analysis.table, ID, Abies:Yucca, S, Gap2, woody, herbaceous, L, WL)
 fg.count <- gather(fg.count, key = "Species", value = "percent", Abies:WL)
 fg.count <- mutate(fg.count, percent = ifelse(percent == 0, 0, 1))
 fg.count <- fg.count %>%
@@ -60,7 +60,7 @@ fg.count <- fg.count %>%
 fg.count <- filter(fg.count, n > 2)
 
 fg.foliar <- analysis.table %>%
-  select(ID, Abies:Yucca, S, Gap2, L, WL) %>%
+  select(ID, Abies:Yucca, S, Gap2, woody, herbaceous, L, WL) %>%
   gather(key = "Species", value = "Percent", Abies:WL)
 fg.foliar <- subset(fg.foliar, fg.foliar$Species %in% fg.count$Species)
 fg.foliar <- spread(fg.foliar, key = "Species", value = "Percent")

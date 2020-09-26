@@ -28,7 +28,8 @@ analysis.table <- select(analysis.table, PrimaryKey, ID, PlotID, State, County, 
                          Latitude, Year, MLRA, PDIR, TempMin, HZUpperMaxEff, MaxEff, Depth, L, S, WL, Gap2, TreatType:TreatCat,
                          PH_30cm)
 
-analysis.table <- left_join(analysis.table, soil.data.newvars)
+analysis.table <- left_join(analysis.table, soildata.newvars)
+sprich.foliar.comb <- read.csv("sprich.foliar.comb2019.csv")
 sprich.foliar.comb <- subset(sprich.foliar.comb2019, sprich.foliar.comb2019$PrimaryKey %in% analysis.table$PrimaryKey)
 analysis.table <- left_join(analysis.table, sprich.foliar.comb)
 analysis.table <- na.omit(analysis.table)

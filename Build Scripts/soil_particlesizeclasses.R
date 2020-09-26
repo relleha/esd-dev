@@ -11,6 +11,8 @@ library(tidyverse)
   #subset(PrimaryKey %in% analysis.table$PrimaryKey) %>%
   #inner_join(soil.depths)
 
+particle.size <- read.csv("particle.size.csv")
+
 particle.size <- particle.size %>%
   mutate(PSC = ifelse(Depth < 36 & TotalFragments < 36 & PercentClay < 36, "loamy",
                       ifelse(Depth < 36 & PercentClay > 35, "clayey",
@@ -81,8 +83,10 @@ particle.size.final <- particle.size %>%
 # Add PSC manually for one LMF plot, couldn't be categorized because missing fragments by classes
 particle.size.final[213, 24] = "fine-loamy"
 
+table(particle.size.final$FinalPSC)
+
 # Join to analysis.table
-pscs <- select(particle.size.final, PrimaryKey, FinalPSC)
+pscsOG <- select(particle.size.final, PrimaryKey, FinalPSC)
 
 analysis.table <- left_join(analysis.table, pscs)
 
