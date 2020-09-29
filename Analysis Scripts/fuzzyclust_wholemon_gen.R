@@ -674,7 +674,7 @@ soildata.newvars <- read.csv("soil.data.newvars.csv")
 soildata.newvars <- select(soildata.newvars, -X)
 analysis.table.assigned <- left_join(analysis.table.assigned, soildata.newvars)
 # Filter out rock outcrop sites, and quercus/graminoid
-analysis.table.assigned <- filter(analysis.table.assigned, Cluster != "19" & Cluster != "18" & Cluster != "17" & Cluster != "Multisite")
+analysis.table.assigned <- filter(analysis.table.assigned, Cluster != "18" & Cluster != "17" & Cluster != "Multisite")
 
 write.csv(analysis.table.assigned, "assigned.92420.csv")
 
@@ -683,12 +683,19 @@ assigned.92420 <- read.csv("assigned.92420.csv")
 assigned.92420 <- left_join(assigned.92420, pscs)
 write.csv(assigned.92420, "assigned.92420.csv")
 
-# Add OG PSCs
-assigned.92420 <- left_join(assigned.92420, pscsOG)
+pscs <- select(particle.size.calc, PrimaryKey, PSC)
+analysis.table.assigned <- left_join(analysis.table.assigned, pscs)
 
 # Round ph
 assigned.92420$PH_30cm <- assigned.92420$PH_30cm/10
 assigned.92420$PH_30cm <- round(assigned.92420$PH_30cm/0.5)*0.5
+
+analysis.table.assigned <- mutate(analysis.table.assigned, PH_30R = PH_30cm/10)
+analysis.table.assigned$PH_30R <- round(analysis.table.assigned$PH_30R/0.5)*0.5
+
+
+write.csv(analysis.table.assigned, "analysis.table.assigned.csv")
+
 
 # Simplified clusters?
 # Combine invaded states (11/15)

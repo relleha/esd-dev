@@ -82,3 +82,6 @@ pscs <- select(particle.size.calc, PrimaryKey, PSC)
 analysis.table <- left_join(analysis.table, pscs)
 # Remove row for LMF table missing values
 analysis.table <- na.omit(analysis.table)
+
+# Write to table
+write.csv(particle.size.calc, "pscs.csv")

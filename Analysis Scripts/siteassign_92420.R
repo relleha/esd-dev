@@ -7,6 +7,9 @@ library(tidyverse)
 # rock outcrop and rock outcrop invaded, and multisite plots
 # Then used average precip, slope, elevation, depth, ph_30, clay30, and eff15 (last two not selected though)
 
+analysis.table.assigned <- read.csv("analysis.table.assigned.csv")
+analysis.table.assigned <- select(analysis.table.assigned, -X)
+
 sites.assigned.924 <- analysis.table.assigned %>%
   mutate(Site = ifelse(PH_30cm < 76 & Depth < 50, 1,
                        ifelse(PH_30cm < 76 & Depth > 49 & AvgPrecip < 371, 2,
@@ -53,3 +56,22 @@ table(cl8$Cluster)
 library(ggridges)
 ggplot(sites.assigned.924, aes(y = reorder(as.factor(Site), desc(Site)), x = Frags0, fill = as.factor(Site))) +
   geom_density_ridges(alpha = 0.8, scale = 1.5, bins = 10) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+assigned <- read.csv("assigned.92420.csv")
+
+
+

@@ -1,25 +1,27 @@
 # Cluster on new soil vars
 # 8/13/2020
 
+library(cluster)
+library(vegan)
+
 names(analysis.table)
 
-env.clust <- select(analysis.table, Clay15, Clay30, Eff0, Elevation, AvgPrecip, Slope, Depth, FinalPSC)
+env.clust <- select(assigned, Clay30, PH_30cm, Elevation, AvgPrecip, Slope, Depth, PSC)
 str(env.clust)
-env.clust$FinalPSC <- as.factor(env.clust$FinalPSC)
 env.clust.dist <- daisy(env.clust, metric = "gower", stand = TRUE)
 
 envPCOA <- cmdscale(env.clust.dist)
 ordiplot(envPCOA, type = "text")
-stars(veg.fanny$membership, locatio = envPCOA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.12, 
-      col.segments = colors)
 fit <- envfit(envPCOA, env.clust, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 plot(fit, p.max = 0.05, col = "black", cex = 0.9)
 
 # Plot with all assigned
-analysis.table.assigned <- subset(analysis.table.assigned, analysis.table.assigned$PrimaryKey %in% analysis.table$PrimaryKey)
+colors <- c("darkseagreen4", "palevioletred1", "steelblue2", "darkseagreen1",  "lightskyblue1",
+            "indianred3", "tan3", "royalblue3", "snow4", "tan4", "indianred4",
+            "darkseagreen3", "pink1", "orchid3", "royalblue4", "orchid4")
 envPCOA <- cmdscale(env.clust.dist)
 plot(envPCOA, type = "n")
-points(envPCOA, pch = 16, cex = 2, col = colors[as.factor(analysis.table.assigned$Cluster)])
+points(envPCOA, pch = 16, cex = 2, col = colors[as.factor(assigned$Cluster)])
 fit <- envfit(envPCOA, env.clust, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 plot(fit, p.max = 0.05, col = "black", cex = 0.9)
 
@@ -64,21 +66,34 @@ envtopmems <- env.fanny.mems %>%
   ungroup() %>%
   arrange(Cluster, MemVal)
 envtopmems$ID <- as.numeric(envtopmems$ID)
-analysis.table$ID <- as.numeric(analysis.table$ID)
-envtopmems<- inner_join(envtopmems, analysis.table)
+envtopmems<- inner_join(envtopmems, assigned, by = "ID")
 
 
 # Indicator species
 library(indicspecies)
 spgroups <- envtopmems$FinalPSC
 spgroups
+fg.count <- select(assigned, ID, Abies:Yucca, S, Gap2)
+fg.count <- gather(fg.count, key = "Species", value = "percent", Abies:Gap2)
+fg.count <- mutate(fg.count, percent = ifelse(percent == 0, 0, 1))
+fg.count <- fg.count %>%
+  filter(percent == 1) %>%
+  group_by(Species) %>%
+  tally()
+fg.count <- filter(fg.count, n > 1)
 
+fg.foliar <- assigned %>%
+  select(ID, Abies:Yucca, S, Gap2) %>%
+  gather(key = "Species", value = "Percent", Abies:Gap2)
+fg.foliar <- subset(fg.foliar, fg.foliar$Species %in% fg.count$Species)
+fg.foliar <- spread(fg.foliar, key = "Species", value = "Percent")
+fg.foliar <- select(fg.foliar, -ID)
 indval <- multipatt(fg.foliar, spgroups, control = how(nperm=999))
 summary(indval)
 
 # Try with labdsv
 library(labdsv)
-indval <- indval(fg.foliar, envtopmems$Cluster)
+indval <- indval(fg.foliar, envtopmems$Cluster.X)
 summary(indval)
 
 # WRite to csv for partition
