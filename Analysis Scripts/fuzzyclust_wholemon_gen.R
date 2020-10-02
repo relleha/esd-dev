@@ -111,6 +111,7 @@ colors <- c("darkseagreen4", "palevioletred1", "steelblue2", "darkseagreen1",  "
             "darkseagreen3", "pink1", "orchid3", "royalblue4", "orchid4")
 # Plot colors
 plot(1:16, 1:16, col= colors, pch= 19, cex=3, xlab="", ylab="")
+
 axis(1, seq(0,16,1))
 # Ordinate
 ordiplot(vegPCA, main = "Fuzzy Clusters - Plant Abundance")
