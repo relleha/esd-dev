@@ -29,19 +29,33 @@ sites.assigned.929 <- analysis.table.assigned %>%
     
 table(sites.assigned.929$Site)
 
-temp <- sites.assigned.929 %>%
-  filter(is.na(Site)) %>%
-  select(PrimaryKey, PlotID, Site, Cluster, Elevation, AvgPrecip, Depth, PH_30R, HZUpperMaxEff, MaxEff)
+# Plots across sites
+# Recode to compare like sites
+sites.assigned.929 <- sites.assigned.929 %>%
+  mutate(SiteName = ifelse(Site == 1, 2, 
+                           ifelse(Site == 2, 8, 
+                                  ifelse(Site == 3, 3,
+                                         ifelse(Site == 4, 1,
+                                                ifelse(Site == 5, 11,
+                                                       ifelse(Site == 6, 6,
+                                                              ifelse(Site == 7, 9,
+                                                                     ifelse(Site == 8, 10,
+                                                                            ifelse(Site == 9, 5,
+                                                                                   ifelse(Site == 10, 7,
+                                                                                          ifelse(Site == 11, 4, NA))))))))))))
 
 
 
 write.csv(sites.assigned.929, "sites.assigned.929.csv")
 
-sites.assigned.929 <- read.csv("sites.assigned.929.csv")
 
+
+# Analysis/visualizations
+sites.assigned.929 <- read.csv("sites.assigned.929.csv")
 sites.assigned.929 <- select(sites.assigned.929, -X)
 table(sites.assigned.929$Site)
 
+# Looking at discrete sites
 site1 <- filter(sites.assigned.929, Site == 1)
 table(site1$Cluster)
 site1.sums.mlra <- site1 %>%
@@ -64,7 +78,6 @@ table(site4$Cluster)
 
 Site5 <- filter(sites.assigned.929, Site == 5)
 table(Site5$Cluster)
-
 
 site6 <- filter(sites.assigned.929, Site == 6)
 table(site6$Cluster)
@@ -93,22 +106,9 @@ site11.sums.mlra <- site11 %>%
 
 
 
-# Plots across sites
-# Recode to compare like sites
-sites.assigned.929 <- sites.assigned.929 %>%
-  mutate(SiteName = ifelse(Site == 1, 2, 
-                           ifelse(Site == 2, 8, 
-                                  ifelse(Site == 3, 3,
-                                         ifelse(Site == 4, 1,
-                                                ifelse(Site == 5, 11,
-                                                       ifelse(Site == 6, 6,
-                                                              ifelse(Site == 7, 9,
-                                                                     ifelse(Site == 8, 10,
-                                                                            ifelse(Site == 9, 5,
-                                                                                   ifelse(Site == 10, 7,
-                                                                                          ifelse(Site == 11, 4, NA))))))))))))
 
-ggplot(sites.assigned.929, aes(x = as.factor(SiteName), y = TempMin, fill = as.factor(SiteName))) + 
+# Plots
+ggplot(sites.assigned.929, aes(x = as.factor(SiteName), y = MaxFrags, fill = as.factor(SiteName))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("orangered3", "paleturquoise1", "paleturquoise4", "deepskyblue", "deepskyblue3",
                                "orchid4", "rosybrown", "palegreen1", "palegreen3", 
@@ -135,8 +135,7 @@ sites.pscs <- sites.assigned.929 %>%
   summarise(Count = n())
 
 ggplot(sites.pscs, aes(fill = PSC, y = Count, x = SiteName)) +
-  geom_bar(position = "fill", stat = 'identity')
-
+  geom_bar(position = "stack", stat = 'identity')
 
 # Clusters by site
 sites.clusts <- sites.assigned.929 %>%
@@ -152,18 +151,115 @@ ggplot(sites.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteName)) +
 
 
 
+names(sites.assigned.929)
 # Kruskal-wallis testing for significant differences
-kruskal.test(TempMin ~ SiteName, data = sites.assigned.929)
+kruskal.test(MaxFrags ~ Site, data = sites.assigned.929)
 # Elevation is significant across many
 # AvgPrecip is significant - there are distinct,intuitive groups
 # Depth is significant - 9 from all except 7 - this test doesn't seem very good though?
 # 9 and 11 form a group, significant with everyone else but not each other, otherwise few
 
 # Pairwise comparison
-pairwise.wilcox.test(sites.assigned.929$TempMin, sites.assigned.929$SiteName)
+pairwise.wilcox.test(sites.assigned.929$MaxFrags, sites.assigned.929$Site)
+# Make compact letters
+library(ggpubr)
+
+# Clusters
+ggplot(sites.assigned.929, aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1", "chocolate1", "gray83", "firebrick1")) +
+  geom_hline(yintercept = mean(sites.assigned.929$S), linetype = 2) +
+  stat_compare_means(method = "kruskal.test", ref.group = ".all.") 
+
+
+# Add dominant species groups
+sites.assigned.929 <- sites.assigned.929 %>%
+  mutate(ClusterGroup = ifelse(Cluster == 1 | Cluster == 2 | Cluster == 3, "Sagebrush",
+                               ifelse(Cluster == 4 | Cluster == 5, "Winterfat",
+                                      ifelse(Cluster == 6 | Cluster == 7 | Cluster == 19 | Cluster == 21, "Forest",
+                                             ifelse(Cluster == 8 | Cluster == 9 | Cluster == 10 | Cluster == 11, "Western Wheat",
+                                                    ifelse(Cluster == 12 | Cluster == 20, "Black Sage",
+                                                           ifelse(Cluster == 13 | Cluster == 14 | Cluster == 15 | Cluster == 16, "Bunchgrass", "NA")))))))
+
+# Within functional group groups
+# Sagebrush
+sites.assigned.929 %>%
+  filter(ClusterGroup == "Sagebrush") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(2, 3)))
+
+# Winterfat
+sites.assigned.929 %>%
+  filter(ClusterGroup == "Winterfat") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("plum4",
+                               "plum3")) +
+  stat_compare_means(comparisons = list(c(1, 2)))
+
+# Forest
+sites.assigned.929 %>%
+  filter(ClusterGroup == "Forest") %>%
+  ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("tan4", "tan3", "chocolate1", "firebrick1")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+
+# WW
+sites.assigned.929 %>%
+  filter(ClusterGroup == "Western Wheat") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("indianred4", "indianred3", 
+                               "palevioletred1", "pink1")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+
+# Black sage
+sites.assigned.929 %>%
+  filter(ClusterGroup == "Black Sage") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("snow4", "gray83")) +
+  stat_compare_means(comparisons = list(c(1, 2)))
+# Reassign high S plots
+sites.assigned.929 <- sites.assigned.929 %>%
+  mutate(Cluster = ifelse(Cluster == 12 & S > 30, 20, Cluster))
 
 
 
-temp <- filter(sites.assigned.929, Artemisia.nova > 0)
-min(temp$AvgPrecip)
-min(sites.assigned.929$AvgPrecip)
+# Bunchgrass
+sites.assigned.929 %>%
+  filter(ClusterGroup == "Bunchgrass") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+
+
+temp <- filter(sites.assigned.929, Cluster == 20)
+
+
+# Thresholds: min and max S and Gap2 across clusters
+structure.inds <- sites.assigned.929 %>%
+  group_by(Cluster) %>%
+  summarise(MinSoil = min(S),
+            MaxSoil = max(S),
+            MinGap = min(Gap2),
+            MaxGap = max(Gap2))
+
+litter.inds <- sites.assigned.929 %>%
+  group_by(Cluster) %>%
+  summarise(MinL = min(L),
+            MaxL = max(L),
+            MinWL = min(WL),
+            MaxWL = max(WL),
+            MinTL = min(TL),
+            MaxTL = max(TL))
+
+temp <- filter(sites.assigned.929, Cluster != 19 & Cluster != 20 & Cluster != 21)
