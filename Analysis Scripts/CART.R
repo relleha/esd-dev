@@ -100,3 +100,46 @@ forest <- select(forest, Cluster, Depth, AvgPrecip, Elevation, TempMin, SurfaceF
 tree <- rpart(Cluster ~ ., method = "class", data = forest)
 rpart.plot(tree, cex = 0.7, extra = 5)
 rpart.rules(tree, clip.facs  = TRUE)
+
+
+# Regression tree on sagebrush
+names(sites.assigned.929)
+sagebrush <- filter(sites.assigned.929, Artemisia.tridentata > 0)
+sagebrush <- select(sagebrush, Artemisia.tridentata, Depth, AvgPrecip, Elevation, TempMin, SurfaceFrags:MaxFrags, L, WL, PH_30R,
+                    Clay0:PSC)
+tree <- rpart(Artemisia.tridentata ~ ., data = sagebrush)
+rpart.plot(tree, cex = 0.7)
+rpart.rules(tree, clip.facs  = TRUE)
+# With ARTR2 as presence/absence
+sagebrush <- mutate(sites.assigned.929, ARTR2 = ifelse(Artemisia.tridentata > 0, "Yes", "No"))
+sagebrush <- select(sagebrush, ARTR2, Depth, AvgPrecip, Elevation, TempMin, SurfaceFrags:MaxFrags, PH_30R,
+                    Clay0, Clay15, SandEst0, SandEst15, Eff0, Eff15, Frags0, Frags15, PSC)
+tree <- rpart(ARTR2 ~ ., data = sagebrush)
+rpart.plot(tree, cex = 0.7)
+rpart.rules(tree, clip.facs  = TRUE)
+
+
+
+
+# Tree on site concepts
+sites <- select(sites.assigned.929, SiteGroup, Depth, AvgPrecip, Elevation, TempMin, SurfaceFrags:MaxFrags, PH_30R,
+                Clay0:PSC)
+sites$Site <- as.factor(sites$Site)
+tree <- rpart(SiteGroup ~ ., data = sites, method = "class")
+rpart.plot(tree, cex = 0.7, extra = 7)
+rpart.rules(tree, clip.facs  = TRUE)
+
+# For limy concepts
+limy <- filter(sites, Site == 2 | Site == 4)
+tree <- rpart(Site ~ ., data = limy, method = "class")
+rpart.plot(tree, cex = 0.7, extra = 5)
+rpart.rules(tree, clip.facs  = TRUE)
+
+
+# Clusters
+sites <- select(sites.assigned.929, Cluster, Depth, AvgPrecip, Elevation, TempMin, SurfaceFrags:MaxFrags, PH_30R,
+                Clay0:PSC)
+sites$Cluster <- as.factor(sites$Cluster)
+tree <- rpart(Cluster ~ ., data = sites, method = "class")
+rpart.plot(tree, cex = 0.7, extra = 7)
+rpart.rules(tree, clip.facs  = TRUE)

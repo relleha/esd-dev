@@ -108,7 +108,7 @@ site11.sums.mlra <- site11 %>%
 
 
 # Plots
-ggplot(sites.assigned.929, aes(x = as.factor(SiteName), y = MaxFrags, fill = as.factor(SiteName))) + 
+ggplot(sites.assigned.929, aes(x = as.factor(SiteName), y = SandEst15, fill = as.factor(SiteName))) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("orangered3", "paleturquoise1", "paleturquoise4", "deepskyblue", "deepskyblue3",
                                "orchid4", "rosybrown", "palegreen1", "palegreen3", 
@@ -137,17 +137,20 @@ sites.pscs <- sites.assigned.929 %>%
 ggplot(sites.pscs, aes(fill = PSC, y = Count, x = SiteName)) +
   geom_bar(position = "stack", stat = 'identity')
 
+
+temp <- filter(sites.assigned.929, Site == 8 & PSC == "sandy")
 # Clusters by site
 sites.clusts <- sites.assigned.929 %>%
-  group_by(SiteName, Cluster) %>%
+  group_by(Site, Cluster) %>%
   summarise(Count = n())
 
-ggplot(sites.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteName)) +
+ggplot(sites.clusts, aes(fill = as.factor(Cluster), y = Count, x = Site)) +
   geom_bar(position = "stack", stat = "identity") + 
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                     "plum3", "tan4", "tan3", "indianred4", "indianred3", 
                     "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
-                    "steelblue2", "lightskyblue1", "goldenrod3", "gray", "darkorange1"))
+                    "steelblue2", "lightskyblue1", "goldenrod3", "gray", "darkorange1")) +
+  theme(axis.text.x = element_text(angle = 90))
 
 
 
@@ -263,3 +266,44 @@ litter.inds <- sites.assigned.929 %>%
             MaxTL = max(TL))
 
 temp <- filter(sites.assigned.929, Cluster != 19 & Cluster != 20 & Cluster != 21)
+
+
+
+# Regroup east/west plains
+sites.assigned.929 <- rename(sites.assigned.929, SiteOld = Site, Site = SiteName)
+sites.assigned.929 <- mutate(sites.assigned.929, SiteGroup = ifelse(Site == 1, "1: Gorge Rim, 36",
+                                                                    ifelse(Site == 2 & MLRA == 36 | Site == 2 & MLRA == 51 & Cluster == 3| Site == 4 & MLRA == 36 | Site == 4 & MLRA == 48 | Site == 4 & MLRA == 51 & Cluster == 2 | Site == 5 & MLRA == 36 | Site == 5 & MLRA == 51 & Cluster == 2 | Site == 5 & MLRA == 51 & Cluster == 3, "2: Limy Plains, 36",
+                                                                           ifelse(Site == 2 & MLRA == 51 | Site == 4 & MLRA == 51 | Site == 5 & MLRA == 51 | Site == 7 & MLRA == 51, "3: Limy Plains, 51",
+                                                                                  ifelse(Site == 3 & MLRA == 36, "5: Loamy Plains, 36",
+                                                                                         ifelse(Site == 3 & MLRA == 51, "6: Loamy Plains, 51",
+                                                                                                ifelse(Site == 5 & MLRA == 48 | Site == 7 & MLRA == 48 | Site == 6, "4: Limy Plains, 48",
+                                                                                                                     ifelse(Site == 8, "7: Volcanic Fan",
+                                                                                                                            ifelse(Site == 9, "9: Shallow Footslopes",
+                                                                                                                                   ifelse(Site == 10, "8: Deep Footslopes",
+                                                                                                                                          ifelse(Site == 11, "10: Volcanic Slopes", NA)))))))))))
+
+temp <- filter(sites.assigned.929, is.na(SiteGroup))
+temp <- select(temp, PrimaryKey, PlotID, MLRA, Site, SiteGroup, Cluster)
+
+sitesgroup.clusts <- sites.assigned.929 %>%
+  group_by(SiteGroup, Cluster) %>%
+  summarise(Count = n())
+
+sitesgroup.clusts$SiteGroup <- factor(sitesgroup.clusts$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Limy Plains, 36",
+                                                                              "3: Limy Plains, 51", "4: Limy Plains, 48",
+                                                                              "5: Loamy Plains, 36", "6: Loamy Plains, 51",
+                                                                              "7: Volcanic Fan", "8: Deep Footslopes",
+                                                                              "9: Shallow Footslopes", "10: Volcanic Slopes"))
+
+
+ggplot(sitesgroup.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteGroup)) +
+  geom_bar(position = "stack", stat = "identity") + 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1", "goldenrod3", "gray", "darkorange1")) +
+  theme(axis.text.x = element_text(angle = 90))
+
+sitegroups.mlras <- sites.assigned.929 %>%
+  group_by(SiteGroup, MLRA) %>%
+  summarise(Count = n())
