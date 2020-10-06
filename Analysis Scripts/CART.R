@@ -143,3 +143,14 @@ sites$Cluster <- as.factor(sites$Cluster)
 tree <- rpart(Cluster ~ ., data = sites, method = "class")
 rpart.plot(tree, cex = 0.7, extra = 7)
 rpart.rules(tree, clip.facs  = TRUE)
+
+# Site MLRA groups
+mlra.sites <- select(sites.assigned.929, SiteGroup, Depth, AvgPrecip, Elevation, TempMin, Slope,
+                     SurfaceFrags:MaxFrags, PH_30R,
+                     Clay0, Clay15, SandEst0, SandEst15, Eff0, Eff15, Frags0, Frags15, PSC)
+table(mlra.sites$SiteGroup)
+tree <- rpart(SiteGroup ~ ., data = mlra.sites, method = "class")
+rpart.plot(tree, cex = 0.7, extra = 7)
+rpart.rules(tree, clip.facs  = TRUE)
+
+table(sites.assigned.929$SiteGroup)

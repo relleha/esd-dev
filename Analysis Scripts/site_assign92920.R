@@ -295,6 +295,12 @@ sitesgroup.clusts$SiteGroup <- factor(sitesgroup.clusts$SiteGroup, levels = c("1
                                                                               "7: Volcanic Fan", "8: Deep Footslopes",
                                                                               "9: Shallow Footslopes", "10: Volcanic Slopes"))
 
+sites.assigned.929$SiteGroup <- factor(sites.assigned.929$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Limy Plains, 36",
+                                                                              "3: Limy Plains, 51", "4: Limy Plains, 48",
+                                                                              "5: Loamy Plains, 36", "6: Loamy Plains, 51",
+                                                                              "7: Volcanic Fan", "8: Deep Footslopes",
+                                                                              "9: Shallow Footslopes", "10: Volcanic Slopes"))
+
 
 ggplot(sitesgroup.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteGroup)) +
   geom_bar(position = "stack", stat = "identity") + 
@@ -307,3 +313,109 @@ ggplot(sitesgroup.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteGrou
 sitegroups.mlras <- sites.assigned.929 %>%
   group_by(SiteGroup, MLRA) %>%
   summarise(Count = n())
+
+
+# Site Group Plots
+sites.assigned.929 %>%
+  ggplot(aes(x = as.factor(SiteGroup), y = Depth, fill = as.factor(SiteGroup))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("orangered3", "paleturquoise1", "paleturquoise3", "paleturquoise4",  
+                               "deepskyblue", "deepskyblue3",
+                               "palegreen1", "palegreen3", 
+                               "palegreen4", "darkolivegreen")) +
+  theme(axis.text.x = element_text(angle = 90))
+
+
+sitegroups.pscs <- sites.assigned.929 %>%
+  group_by(SiteGroup, PSC) %>%
+  summarise(Count = n())
+ggplot(sitegroups.pscs, aes(fill = PSC, y = Count, x = SiteGroup)) +
+  geom_bar(position = "fill", stat = 'identity') +
+  theme(axis.text.x = element_text(angle = 90))
+
+# Soil textures
+soil.standarddepths <- read.csv("soil.data.newvars.csv")
+sitegroups.textures <- sites.assigned.929 %>%
+  group_by(SiteGroup, Texture30) %>%
+  summarise(Count = n())
+sitegroups.textures$Texture30 <- as.factor(sitegroups.textures$Texture30)
+ggplot(sitegroups.textures, aes(fill = Texture30, y = Count, x = SiteGroup)) +
+  geom_bar(position = "fill", stat = 'identity') +
+  theme(axis.text.x = element_text(angle = 90))
+
+
+
+# Summarize env vars
+env.sitegroups <- sites.assigned.929 %>%
+  group_by(SiteGroup) %>%
+  summarise(MinElev = min(Elevation),
+            MaxElev = max(Elevation),
+            MinAvgPrecip = min(AvgPrecip),
+            MaxAvgPrecip = max(AvgPrecip),
+            MinEff = min(MaxEff),
+            MaxEff = max(MaxEff),
+            MinEffD = min(HZUpperMaxEff),
+            MaxEffD = max(HZUpperMaxEff),
+            MinSlope = min(Slope),
+            MaxSlope = max(Slope),
+            MinPH = min(PH_30R),
+            MaxPH = max(PH_30R))
+
+
+# Treatments within site groups
+treated <- filter(sites.assigned.929, TreatCat != "N")
+table(treated$Cluster)
+treated <- mutate(treated, TreatName = ifelse(TreatCat == "C", "Chemical",
+                                              ifelse(TreatCat == "F", "Fire",
+                                                     ifelse(TreatCat == "M" | TreatCat == "MS", "Mechanical", "NA"))))
+treated <- mutate(treated, ClustName = ifelse(Cluster == 3, "3: Big sagebrush/bare soil",
+                                              ifelse(Cluster == 6, "6: Pinon forest",
+                                                     ifelse(Cluster == 7, "7: Mixed forest",
+                                                            ifelse(Cluster == 8, "8: Western wheat/C4 bunchgrass/big sagebrush",
+                                                                   ifelse(Cluster == 9, "9: Western wheat/big sagebrush",
+                                                                          ifelse(Cluster == 10, "10: Western wheat/bare soil",
+                                                                                 ifelse(Cluster == 11, "11: Invaded grassland",
+                                                                                        ifelse(Cluster == 13, "13: Perennial bunchgrass",
+                                                                                               ifelse(Cluster == 14, "14: Perennial bunchgrass/subshrub",
+                                                                                                      ifelse(Cluster == 15, "15: Invaded bunchgrass", 
+                                                                                                             ifelse(Cluster == 16, "16: Grass/shrub/subshrub/large gaps", "21: Post-fire"))))))))))))
+
+table(treated$ClustName)
+
+treated$ClustName <- factor(treated$ClustName, levels = c("3: Big sagebrush/bare soil", "6: Pinon forest", "7: Mixed forest",
+                                                      "8: Western wheat/C4 bunchgrass/big sagebrush", "9: Western wheat/big sagebrush",
+                                                      "10: Western wheat/bare soil", "11: Invaded grassland", "13: Perennial bunchgrass", 
+                                                      "14: Perennial bunchgrass/subshrub", "15: Invaded bunchgrass", "16: Grass/shrub/subshrub/large gaps",
+                                                      "21: Post-fire"))
+treat.count <- treated %>%
+  group_by(TreatName, ClustName) %>%
+  summarize(Count = n())
+ggplot(treat.count, aes(fill = ClustName, x = TreatName, y = Count)) + geom_bar(position = "fill", stat = "identity") +
+  scale_fill_manual(values = c("darkseagreen1", "tan3", "tan4", "indianred4", "indianred3", "palevioletred1", "pink1", 
+                               "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1",
+                                  "firebrick1"))  +
+  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", 
+       fill = "Vegetation Cluster") +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
+        axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
+        legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12))
+# Mechanical treatments produce the most variable results
+# Facet by site?
+treat.count.sites <- treated %>%
+  group_by(SiteGroup, TreatName, ClustName) %>%
+  summarize(Count = n())
+ggplot(treat.count.sites, aes(fill = ClustName, x = TreatName, y = Count)) + geom_bar(position = "fill", stat = "identity") +
+  scale_fill_manual(values = c("darkseagreen1", "tan3", "tan4", "indianred4", "indianred3", "palevioletred1", "pink1", 
+                               "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1",
+                               "firebrick1"))  +
+  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", 
+       fill = "Vegetation Cluster") +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
+        axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
+        legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12)) +
+  theme(axis.text.x = element_text(angle = 90)) +
+  facet_wrap(~ SiteGroup)
+
+
