@@ -1,0 +1,431 @@
+# Assigning plots to sites based on CART 9/24/20
+setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
+
+library(tidyverse)
+
+# In this rendition, I used the original community assignments but filtered out rock outcrop and multisite
+
+analysis.table.assigned <- read.csv("analysis.table.assigned.csv")
+analysis.table.assigned <- select(analysis.table.assigned, -X)
+
+all.assigned <- read.csv("all.assigned.csv")
+table(all.assigned$Cluster)
+
+sites.assigned.107 <- analysis.table.assigned %>%
+  mutate(Site = ifelse(Elevation < 2335 & Elevation > 2266 & HZUpperMaxEff < 26 & AvgPrecip < 334, 1,
+                       ifelse(Elevation < 2335 & Elevation > 2266 & HZUpperMaxEff < 26 & AvgPrecip > 333, 2,
+                              ifelse(Elevation < 2335 & Elevation > 2266 & HZUpperMaxEff > 25, 3,
+                                     ifelse(Elevation < 2267, 4,
+                                            ifelse(Elevation > 2334 & PH_30R < 7.5, 5,
+                                                   ifelse(Elevation > 2541 & PH_30R < 8 & PH_30R > 7.4, 6,
+                                                          ifelse(Elevation > 2334 & PH_30R < 8 & Elevation < 2542 & Depth < 60, 7,
+                                                                 ifelse(Elevation > 2334 & PH_30R < 8 & Elevation < 2542 & Depth > 59, 8,
+                                                                        ifelse(Elevation > 2334 & PH_30R > 7.9, 9, NA))))))))))
+
+
+
+
+table(sites.assigned.107$Site)
+temp <- filter(sites.assigned.107, is.na(Site))
+# Plots across sites
+# Recode to compare like sites
+sites.assigned.107 <- sites.assigned.107 %>%
+  mutate(SiteName = ifelse(Site == 1, 2, 
+                           ifelse(Site == 2, 6, 
+                                  ifelse(Site == 3, 4,
+                                         ifelse(Site == 4, 1,
+                                                ifelse(Site == 5, 9,
+                                                       ifelse(Site == 6, 5,
+                                                              ifelse(Site == 7, 7,
+                                                                     ifelse(Site == 8, 8,
+                                                                            ifelse(Site == 9, 3, NA))))))))))
+
+
+
+
+# Plots
+ggplot(sites.assigned.107, aes(x = as.factor(SiteName), y = Elevation, fill = as.factor(SiteName))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("orangered3", "paleturquoise1", "paleturquoise4", "deepskyblue", "deepskyblue3",
+                               "orchid4", "rosybrown", "palegreen1", "palegreen3", 
+                               "palegreen4", "darkolivegreen")) +
+  geom_point(alpha = 0.5) 
+
+
+# Figures
+# PSCs by site
+sites.pscs <- sites.assigned.107 %>%
+  group_by(SiteName, PSC) %>%
+  summarise(Count = n())
+
+ggplot(sites.pscs, aes(fill = PSC, y = Count, x = SiteName)) +
+  geom_bar(position = "stack", stat = 'identity')
+
+# Clusters by site
+sites.clusts <- sites.assigned.107 %>%
+  group_by(SiteName, Cluster) %>%
+  summarise(Count = n())
+
+ggplot(sites.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteName)) +
+  geom_bar(position = "stack", stat = "identity") + 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1", "goldenrod3", "gray", "darkorange1")) +
+  theme(axis.text.x = element_text(angle = 90))
+
+
+
+# Kruskal-wallis testing for significant differences
+kruskal.test(Elevation ~ SiteName, data = sites.assigned.107)
+# Elevation is significant across many
+# AvgPrecip is significant - there are distinct,intuitive groups
+# Depth is significant - 9 from all except 7 - this test doesn't seem very good though?
+# 9 and 11 form a group, significant with everyone else but not each other, otherwise few
+
+# Pairwise comparison
+pairwise.wilcox.test(sites.assigned.107$PH_30cm, sites.assigned.107$SiteName)
+# Make compact letters
+library(ggpubr)
+
+# Clusters
+ggplot(sites.assigned.107, aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1", "chocolate1", "gray83", "firebrick1")) +
+  geom_hline(yintercept = 20, linetype = 2) 
+
+
+# Add dominant species groups
+sites.assigned.107 <- sites.assigned.107 %>%
+  mutate(ClusterGroup = ifelse(Cluster == 1 | Cluster == 2 | Cluster == 3, "Sagebrush",
+                               ifelse(Cluster == 4 | Cluster == 5, "Winterfat",
+                                      ifelse(Cluster == 6 | Cluster == 7 | Cluster == 19 | Cluster == 21, "Forest",
+                                             ifelse(Cluster == 8 | Cluster == 9 | Cluster == 10 | Cluster == 11, "Western Wheat",
+                                                    ifelse(Cluster == 12 | Cluster == 20, "Black Sage",
+                                                           ifelse(Cluster == 13 | Cluster == 14 | Cluster == 15 | Cluster == 16, "Bunchgrass", "NA")))))))
+
+# Within functional group groups
+# Sagebrush
+sites.assigned.107 %>%
+  filter(ClusterGroup == "Sagebrush") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(2, 3)))
+
+# Winterfat
+sites.assigned.107 %>%
+  filter(ClusterGroup == "Winterfat") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("plum4",
+                               "plum3")) +
+  stat_compare_means(comparisons = list(c(1, 2)))
+
+# Forest
+sites.assigned.107 %>%
+  filter(ClusterGroup == "Forest") %>%
+  ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("tan4", "tan3", "chocolate1", "firebrick1")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+
+# WW
+sites.assigned.107 %>%
+  filter(ClusterGroup == "Western Wheat") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("indianred4", "indianred3", 
+                               "palevioletred1", "pink1")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+
+# Black sage
+sites.assigned.107 %>%
+  filter(ClusterGroup == "Black Sage") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("snow4", "gray83")) +
+  stat_compare_means(comparisons = list(c(1, 2)))
+# Reassign high S plots
+sites.assigned.107 <- sites.assigned.107 %>%
+  mutate(Cluster = ifelse(Cluster == 12 & S > 30, 20, Cluster))
+
+
+
+# Bunchgrass
+sites.assigned.107 %>%
+  filter(ClusterGroup == "Bunchgrass") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+
+
+
+
+# Thresholds: min and max S and Gap2 across clusters
+structure.inds <- sites.assigned.107 %>%
+  group_by(Cluster) %>%
+  summarise(MinSoil = min(S),
+            MaxSoil = max(S),
+            MinGap = min(Gap2),
+            MaxGap = max(Gap2))
+
+litter.inds <- sites.assigned.107 %>%
+  group_by(Cluster) %>%
+  summarise(MinL = min(L),
+            MaxL = max(L),
+            MinWL = min(WL),
+            MaxWL = max(WL),
+            MinTL = min(TL),
+            MaxTL = max(TL))
+
+
+
+
+# Regroup east/west plains
+sites.assigned.107 <- rename(sites.assigned.107, SiteOld = Site, Site = SiteName)
+sites.assigned.107 <- mutate(sites.assigned.107, SiteGroup = ifelse(Site == 1, "1: Gorge Rim, 36",
+                                                                    ifelse(Site == 2 & MLRA == 36 | Site == 2 & MLRA == 51 & Cluster == 3| Site == 3 & MLRA == 36 | Site == 3 & MLRA == 51 & Cluster == 2 | Site == 5 & MLRA == 51 & Cluster == 2 | Site == 5 & MLRA == 51 & Cluster == 3, "2: Limy Plains, 36",
+                                                                           ifelse(Site == 2 & MLRA == 51 | Site == 3 & MLRA == 51 | Site == 5 & MLRA == 51, "3: Limy Plains, 51",
+                                                                                  ifelse(Site == 4 & MLRA == 36, "5: Loamy Plains, 36",
+                                                                                         ifelse(Site == 4 & MLRA == 51, "6: Loamy Plains, 51",
+                                                                                                ifelse(Site == 3 & MLRA == 48 | Site == 2 & MLRA == 48 | Site == 5 & MLRA == 48, "4: Frigid Plains, 48",
+                                                                                                       ifelse(Site == 6, "7: Volcanic Fan",
+                                                                                                              ifelse(Site == 7, "8: Shallow Footslopes",
+                                                                                                                     ifelse(Site == 8, "9: Deep Footslopes",
+                                                                                                                            ifelse(Site == 9, "10: Volcanic Slopes", NA)))))))))))
+
+temp <- filter(sites.assigned.107, SiteGroup == "2: Frigid Plains, 36")
+temp <- select(temp, PrimaryKey, PlotID, MLRA, Site, SiteGroup, Cluster)
+
+
+# Manually move two plots from Limy 36 that should be in Limy 48 (MLRA 48 boundary can move eastward)
+sites.assigned.107[38, 198] = "4: Frigid Plains, 48"
+sites.assigned.107[190, 198] = "4: Frigid Plains, 48"
+sites.assigned.107[205, 198] = "4: Frigid Plains, 48"
+
+
+
+sitesgroup.clusts <- sites.assigned.107 %>%
+  group_by(SiteGroup, Cluster) %>%
+  summarise(Count = n())
+
+sitesgroup.clusts$SiteGroup <- factor(sitesgroup.clusts$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Limy Plains, 36",
+                                                                              "3: Limy Plains, 51", "4: Frigid Plains, 48",
+                                                                              "5: Loamy Plains, 36", "6: Loamy Plains, 51",
+                                                                              "7: Volcanic Fan", "8: Shallow Footslopes",
+                                                                              "9: Deep Footslopes", "10: Volcanic Slopes"))
+
+sites.assigned.107$SiteGroup <- factor(sites.assigned.107$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Limy Plains, 36",
+                                                                                "3: Limy Plains, 51", "4: Frigid Plains, 48",
+                                                                                "5: Loamy Plains, 36", "6: Loamy Plains, 51",
+                                                                                "7: Volcanic Fan", "8: Shallow Footslopes",
+                                                                                "9: Deep Footslopes", "10: Volcanic Slopes"))
+
+
+ggplot(sitesgroup.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteGroup)) +
+  geom_bar(position = "stack", stat = "identity") + 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
+                               "plum3", "tan4", "tan3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1", "goldenrod3", "gray", "darkorange1")) +
+  theme(axis.text.x = element_text(angle = 90))
+
+
+
+# Site Group Plots
+sites.assigned.107 %>%
+  ggplot(aes(x = SiteGroup, y = HZUpperMaxEff, fill = SiteGroup)) + 
+  geom_boxplot(color = "black", varwidth = TRUE) +
+  scale_fill_manual(values = c("orangered3", "paleturquoise1", "paleturquoise3", "paleturquoise4",  
+                               "deepskyblue", "deepskyblue3",
+                               "palegreen1", "palegreen3", 
+                               "palegreen4", "darkolivegreen")) +
+  theme(axis.text.x = element_text(angle = 90))
+
+
+# Summarize env vars
+env.sitegroups <- sites.assigned.107 %>%
+  group_by(SiteGroup) %>%
+  summarise(MinElev = min(Elevation),
+            MaxElev = max(Elevation),
+            MinAvgPrecip = min(AvgPrecip),
+            MaxAvgPrecip = max(AvgPrecip),
+            MinEff = min(MaxEff),
+            MaxEff = max(MaxEff),
+            MinEffD = min(HZUpperMaxEff),
+            MaxEffD = max(HZUpperMaxEff),
+            MinSlope = min(Slope),
+            MaxSlope = max(Slope),
+            MinPH = min(PH_30R),
+            MaxPH = max(PH_30R))
+
+
+# Treatments within site groups
+treated <- filter(sites.assigned.107, TreatCat != "N")
+table(treated$Cluster)
+treated <- mutate(treated, TreatName = ifelse(TreatCat == "C", "Chemical",
+                                              ifelse(TreatCat == "F", "Fire",
+                                                     ifelse(TreatCat == "M" | TreatCat == "MS", "Mechanical", "NA"))))
+treated <- mutate(treated, ClustName = ifelse(Cluster == 3, "3: Big sagebrush/bare soil",
+                                              ifelse(Cluster == 6, "6: Pinon forest",
+                                                     ifelse(Cluster == 7, "7: Mixed forest",
+                                                            ifelse(Cluster == 8, "8: Western wheat/C4 bunchgrass/big sagebrush",
+                                                                   ifelse(Cluster == 9, "9: Western wheat/big sagebrush",
+                                                                          ifelse(Cluster == 10, "10: Western wheat/bare soil",
+                                                                                 ifelse(Cluster == 11, "11: Invaded grassland",
+                                                                                        ifelse(Cluster == 13, "13: Perennial bunchgrass",
+                                                                                               ifelse(Cluster == 14, "14: Perennial bunchgrass/subshrub",
+                                                                                                      ifelse(Cluster == 15, "15: Invaded bunchgrass", 
+                                                                                                             ifelse(Cluster == 16, "16: Grass/shrub/subshrub/large gaps", "21: Post-fire"))))))))))))
+
+table(treated$ClustName)
+
+treated$ClustName <- factor(treated$ClustName, levels = c("3: Big sagebrush/bare soil", "6: Pinon forest", "7: Mixed forest",
+                                                          "8: Western wheat/C4 bunchgrass/big sagebrush", "9: Western wheat/big sagebrush",
+                                                          "10: Western wheat/bare soil", "11: Invaded grassland", "13: Perennial bunchgrass", 
+                                                          "14: Perennial bunchgrass/subshrub", "15: Invaded bunchgrass", "16: Grass/shrub/subshrub/large gaps",
+                                                          "21: Post-fire"))
+treat.count <- treated %>%
+  group_by(TreatName, ClustName) %>%
+  summarize(Count = n())
+
+names(treated)
+treat.sums <- treated %>%
+  group_by(TreatName) %>%
+  mutate(PG = Achnatherum.B + Agropyron.B + Aristida.B + Blepharoneuron.B + Bouteloua.B + Bouteloua.R +
+           Distichlis.R + Elymus.B + Elymus.R + Festuca.B + Hesperostipa.B + Koeleria.B + Muhlenbergia.B + 
+           Piptatheropsis.B + Pleuraphis.B + Poa.B + Psathyrostachus.B + Sporobolus.B) %>%
+  summarise(minPG = min(PG),
+            maxPG = max(PG),
+            minSLN = min(SLN),
+            maxSLN = max(SLN),
+            minNox = min(Nox),
+            maxNox = max(Nox),
+            minS = min(S),
+            maxS = max(S),
+            minGap2 = min(Gap2),
+            maxGap2 = max(Gap2),
+            minL = min(L),
+            maxL = max(L),
+            minWL = min(WL),
+            maxWL = max(WL),
+            minTL = min(TL),
+            maxTL = max(TL))
+
+treat.count <- treated %>%
+  group_by(TreatName, Cluster) %>%
+  summarise(Count = n())
+
+ggplot(treat.count, aes(fill = ClustName, x = TreatName, y = Count)) + geom_bar(position = "stack", stat = "identity") +
+  scale_fill_manual(values = c("darkseagreen1", "tan3", "tan4", "indianred4", "indianred3", "palevioletred1", "pink1", 
+                               "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1",
+                               "firebrick1"))  +
+  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", 
+       fill = "Vegetation Cluster") +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
+        axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
+        legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12))
+# Mechanical treatments produce the most variable results
+# Facet by site?
+treat.count.sites <- treated %>%
+  group_by(SiteGroup, TreatName, ClustName) %>%
+  summarize(Count = n())
+ggplot(treat.count.sites, aes(fill = ClustName, x = TreatName, y = Count)) + geom_bar(position = "fill", stat = "identity") +
+  scale_fill_manual(values = c("darkseagreen1", "tan3", "tan4", "indianred4", "indianred3", "palevioletred1", "pink1", 
+                               "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1",
+                               "firebrick1"))  +
+  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", 
+       fill = "Vegetation Cluster") +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
+        axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
+        legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12)) +
+  theme(axis.text.x = element_text(angle = 90)) +
+  facet_wrap(~ SiteGroup)
+
+# Stacks for each treatment
+names(treated)
+treated.sites <- treated %>%
+  group_by(TreatName, SiteGroup, Cluster) %>%
+  summarise(Count = n())
+ggplot(treated.sites, aes(fill = as.factor(Cluster), y = Count, x = SiteGroup)) +
+  geom_bar(position = "stack", stat = "identity") + 
+  scale_fill_manual(values = c("darkseagreen1", "tan3", "tan4", "indianred4", "indianred3", "palevioletred1", "pink1", 
+                               "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1",
+                               "firebrick1")) +
+  theme(axis.text.x = element_text(angle = 90)) +
+  facet_wrap(~ TreatName)
+# Plotting separately rather than facet wrapping
+chem.sites <- treated %>%
+  filter(TreatName == "Chemical") %>%
+  group_by(SiteGroup, Cluster) %>%
+  summarise(Count = n())
+ggplot(chem.sites, aes(fill = as.factor(Cluster), y = Count, x = SiteGroup)) +
+  geom_bar(position = "stack", stat = "identity") + 
+  scale_fill_manual(values = c("indianred4", 
+                               "royalblue4", "royalblue3")) +
+  theme(axis.text.x = element_text(angle = 90)) 
+
+mech.sites <- treated %>%
+  filter(TreatName == "Mechanical") %>%
+  group_by(SiteGroup, Cluster) %>%
+  summarise(Count = n())
+ggplot(mech.sites, aes(fill = as.factor(Cluster), y = Count, x = SiteGroup)) +
+  geom_bar(position = "stack", stat = "identity") + 
+  scale_fill_manual(values = c("darkseagreen1", "indianred4", "indianred3", "palevioletred1", "pink1", 
+                               "royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1")) +
+  theme(axis.text.x = element_text(angle = 90)) 
+
+
+fire.sites <- treated %>%
+  filter(TreatName == "Fire") %>%
+  group_by(SiteGroup, Cluster) %>%
+  summarise(Count = n())
+ggplot(fire.sites, aes(fill = as.factor(Cluster), y = Count, x = SiteGroup)) +
+  geom_bar(position = "stack", stat = "identity") + 
+  scale_fill_manual(values = c("tan3", "tan4", "indianred4", 
+                               "royalblue4", "royalblue3",
+                               "lightskyblue1",
+                               "firebrick1")) +
+  theme(axis.text.x = element_text(angle = 90)) 
+
+
+
+temp <- treated %>%
+  filter(TreatName == "Mechanical") %>%
+  group_by(Cluster) %>%
+  summarise(Count = n())
+
+
+
+
+write.csv(sites.assigned.107, "sites.assigned.107.csv")
+
+
+sage <- sites.assigned.107 %>%
+  filter(Artemisia.tridentata > 0) %>%
+  summarise(MinTemp = min(TempMin),
+            MaxTemp = max(TempMin),
+            MinEl = min(Elevation),
+            MaxEl = max(Elevation),
+            MinPre = min(AvgPrecip),
+            MaxPre = max(AvgPrecip))
+
+wf <- sites.assigned.107 %>%
+  filter(Kraschenninikovia. > 0) %>%
+summarise(MinTemp = min(TempMin),
+MaxTemp = max(TempMin),
+MinEl = min(Elevation),
+MaxEl = max(Elevation),
+MinPre = min(AvgPrecip),
+MaxPre = max(AvgPrecip))
+
