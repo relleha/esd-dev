@@ -3,6 +3,8 @@ setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
 
 library(tidyverse)
 
+sites.assigned.107 <- read.csv("sites.assigned.107.csv")
+
 # In this rendition, I used the original community assignments but filtered out rock outcrop and multisite
 
 analysis.table.assigned <- read.csv("analysis.table.assigned.csv")
@@ -205,10 +207,13 @@ temp <- select(temp, PrimaryKey, PlotID, MLRA, Site, SiteGroup, Cluster)
 
 
 # Manually move two plots from Limy 36 that should be in Limy 48 (MLRA 48 boundary can move eastward)
-sites.assigned.107[38, 198] = "4: Frigid Plains, 48"
-sites.assigned.107[190, 198] = "4: Frigid Plains, 48"
-sites.assigned.107[205, 198] = "4: Frigid Plains, 48"
-
+# May need to change column number
+sites.assigned.107$SiteGroup <- as.character(sites.assigned.107$SiteGroup)
+str(sites.assigned.107)
+sites.assigned.107[38, 199] = "4: Frigid Plains, 48"
+sites.assigned.107[190, 199] = "4: Frigid Plains, 48"
+sites.assigned.107[205, 199] = "4: Frigid Plains, 48"
+sites.assigned.107$SiteGroup <- as.factor(sites.assigned.107$SiteGroup)
 
 
 sitesgroup.clusts <- sites.assigned.107 %>%
@@ -240,7 +245,7 @@ ggplot(sitesgroup.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteGrou
 
 # Site Group Plots
 sites.assigned.107 %>%
-  ggplot(aes(x = SiteGroup, y = HZUpperMaxEff, fill = SiteGroup)) + 
+  ggplot(aes(x = SiteGroup, y = Clay_30cm, fill = SiteGroup)) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("orangered3", "paleturquoise1", "paleturquoise3", "paleturquoise4",  
                                "deepskyblue", "deepskyblue3",
@@ -292,8 +297,13 @@ treated$ClustName <- factor(treated$ClustName, levels = c("3: Big sagebrush/bare
                                                           "14: Perennial bunchgrass/subshrub", "15: Invaded bunchgrass", "16: Grass/shrub/subshrub/large gaps",
                                                           "21: Post-fire"))
 treat.count <- treated %>%
-  group_by(TreatName, ClustName) %>%
+  group_by(TreatName, SiteGroup, ClustName) %>%
   summarize(Count = n())
+treat.count <- treated %>%
+  group_by(TreatName) %>%
+  summarize(Count = n())
+
+
 
 names(treated)
 treat.sums <- treated %>%
@@ -429,3 +439,22 @@ MaxEl = max(Elevation),
 MinPre = min(AvgPrecip),
 MaxPre = max(AvgPrecip))
 
+min(sites.assigned.107$AvgPrecip)
+max(sites.assigned.107$AvgPrecip)
+
+j <- sites.assigned.107 %>%
+  filter(Juniperus.scopulorum > 0) %>%
+  summarise(MinTemp = min(TempMin),
+            MaxTemp = max(TempMin),
+            MinEl = min(Elevation),
+            MaxEl = max(Elevation),
+            MinPre = min(AvgPrecip),
+            MaxPre = max(AvgPrecip))
+j.m <- sites.assigned.107 %>%
+  filter(Juniperus.monosperma > 0) %>%
+  summarise(MinTemp = min(TempMin),
+            MaxTemp = max(TempMin),
+            MinEl = min(Elevation),
+            MaxEl = max(Elevation),
+            MinPre = min(AvgPrecip),
+            MaxPre = max(AvgPrecip))
