@@ -192,15 +192,15 @@ litter.inds <- sites.assigned.107 %>%
 # Regroup east/west plains
 sites.assigned.107 <- rename(sites.assigned.107, SiteOld = Site, Site = SiteName)
 sites.assigned.107 <- mutate(sites.assigned.107, SiteGroup = ifelse(Site == 1, "1: Gorge Rim, 36",
-                                                                    ifelse(Site == 2 & MLRA == 36 | Site == 2 & MLRA == 51 & Cluster == 3| Site == 3 & MLRA == 36 | Site == 3 & MLRA == 51 & Cluster == 2 | Site == 5 & MLRA == 51 & Cluster == 2 | Site == 5 & MLRA == 51 & Cluster == 3, "2: Limy Plains, 36",
-                                                                           ifelse(Site == 2 & MLRA == 51 | Site == 3 & MLRA == 51 | Site == 5 & MLRA == 51, "3: Limy Plains, 51",
-                                                                                  ifelse(Site == 4 & MLRA == 36, "5: Loamy Plains, 36",
-                                                                                         ifelse(Site == 4 & MLRA == 51, "6: Loamy Plains, 51",
-                                                                                                ifelse(Site == 3 & MLRA == 48 | Site == 2 & MLRA == 48 | Site == 5 & MLRA == 48, "4: Frigid Plains, 48",
-                                                                                                       ifelse(Site == 6, "7: Volcanic Fan",
+                                                                    ifelse(Site == 2 & MLRA == 36 | Site == 2 & MLRA == 51 & Cluster == 3| Site == 3 & MLRA == 36 | Site == 3 & MLRA == 51 & Cluster == 2 | Site == 5 & MLRA == 51 & Cluster == 2 | Site == 5 & MLRA == 51 & Cluster == 3, "2: Mesic Alkaline Plains",
+                                                                           ifelse(Site == 2 & MLRA == 51 | Site == 3 & MLRA == 51 | Site == 5 & MLRA == 51, "3: Frigid Alkaline Plains",
+                                                                                  ifelse(Site == 4 & MLRA == 36, "5: Mesic Loamy Plains",
+                                                                                         ifelse(Site == 4 & MLRA == 51, "6: Frigid Loamy Plains",
+                                                                                                ifelse(Site == 3 & MLRA == 48 | Site == 2 & MLRA == 48 | Site == 5 & MLRA == 48, "4: Fan Remnant",
+                                                                                                       ifelse(Site == 6, "7: Alluvial Fan",
                                                                                                               ifelse(Site == 7, "8: Shallow Footslopes",
                                                                                                                      ifelse(Site == 8, "9: Deep Footslopes",
-                                                                                                                            ifelse(Site == 9, "10: Volcanic Slopes", NA)))))))))))
+                                                                                                                            ifelse(Site == 9, "10: Volcanic Cones", NA)))))))))))
 
 temp <- filter(sites.assigned.107, SiteGroup == "2: Frigid Plains, 36")
 temp <- select(temp, PrimaryKey, PlotID, MLRA, Site, SiteGroup, Cluster)
@@ -210,31 +210,31 @@ temp <- select(temp, PrimaryKey, PlotID, MLRA, Site, SiteGroup, Cluster)
 # May need to change column number
 sites.assigned.107$SiteGroup <- as.character(sites.assigned.107$SiteGroup)
 str(sites.assigned.107)
-sites.assigned.107[38, 199] = "4: Frigid Plains, 48"
-sites.assigned.107[190, 199] = "4: Frigid Plains, 48"
-sites.assigned.107[205, 199] = "4: Frigid Plains, 48"
-sites.assigned.107$SiteGroup <- as.factor(sites.assigned.107$SiteGroup)
+sites.assigned.107[38, 199] = "4: Fan Remnant"
+sites.assigned.107[190, 199] = "4: Fan Remnant"
+sites.assigned.107[205, 199] = "4: Fan Remnant"
+
 
 
 sitesgroup.clusts <- sites.assigned.107 %>%
   group_by(SiteGroup, Cluster) %>%
   summarise(Count = n())
 
-sitesgroup.clusts$SiteGroup <- factor(sitesgroup.clusts$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Limy Plains, 36",
-                                                                              "3: Limy Plains, 51", "4: Frigid Plains, 48",
-                                                                              "5: Loamy Plains, 36", "6: Loamy Plains, 51",
-                                                                              "7: Volcanic Fan", "8: Shallow Footslopes",
-                                                                              "9: Deep Footslopes", "10: Volcanic Slopes"))
+sitesgroup.clusts$SiteGroup <- factor(sitesgroup.clusts$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Mesic Alkaline Plains",
+                                                                              "3: Frigid Alkaline Plains", "4: Fan Remnant",
+                                                                              "5: Mesic Loamy Plains", "6: Frigid Loamy Plains",
+                                                                              "7: Alluvial Fan", "8: Shallow Footslopes",
+                                                                              "9: Deep Footslopes", "10: Volcanic Cones"))
 
-sites.assigned.107$SiteGroup <- factor(sites.assigned.107$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Limy Plains, 36",
-                                                                                "3: Limy Plains, 51", "4: Frigid Plains, 48",
-                                                                                "5: Loamy Plains, 36", "6: Loamy Plains, 51",
-                                                                                "7: Volcanic Fan", "8: Shallow Footslopes",
-                                                                                "9: Deep Footslopes", "10: Volcanic Slopes"))
+sites.assigned.107$SiteGroup <- factor(sites.assigned.107$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Mesic Alkaline Plains",
+                                                                                "3: Frigid Alkaline Plains", "4: Fan Remnant",
+                                                                                "5: Mesic Loamy Plains", "6: Frigid Loamy Plains",
+                                                                                "7: Alluvial Fan", "8: Shallow Footslopes",
+                                                                                "9: Deep Footslopes", "10: Volcanic Cones"))
 
 
 ggplot(sitesgroup.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteGroup)) +
-  geom_bar(position = "stack", stat = "identity") + 
+  geom_bar(position = "fill", stat = "identity") + 
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "plum4",
                                "plum3", "tan4", "tan3", "indianred4", "indianred3", 
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
@@ -302,6 +302,11 @@ treat.count <- treated %>%
 treat.count <- treated %>%
   group_by(TreatName) %>%
   summarize(Count = n())
+
+# How many treatments have invasive species?
+temp <- filter(treated, TreatCat == "C" | TreatCat == "M" | TreatCat == "MS")
+temp <- filter(treated, Nox > 0.00)
+
 
 
 
@@ -423,12 +428,16 @@ write.csv(sites.assigned.107, "sites.assigned.107.csv")
 
 sage <- sites.assigned.107 %>%
   filter(Artemisia.tridentata > 0) %>%
+  group_by(SiteGroup) %>%
   summarise(MinTemp = min(TempMin),
             MaxTemp = max(TempMin),
             MinEl = min(Elevation),
             MaxEl = max(Elevation),
             MinPre = min(AvgPrecip),
             MaxPre = max(AvgPrecip))
+
+584/25.4
+330/25.4
 
 wf <- sites.assigned.107 %>%
   filter(Kraschenninikovia. > 0) %>%
@@ -458,3 +467,7 @@ j.m <- sites.assigned.107 %>%
             MaxEl = max(Elevation),
             MinPre = min(AvgPrecip),
             MaxPre = max(AvgPrecip))
+
+
+temp <- filter(sites.assigned.107, SiteGroup == "1: Gorge Rim" | SiteGroup == "2: Mesic Alkaline Plains" | SiteGroup == "4: Fan Remnant")
+temp <- filter(temp, Cluster == 2)
