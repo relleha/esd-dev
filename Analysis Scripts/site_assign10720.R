@@ -4,6 +4,7 @@ setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
 library(tidyverse)
 
 sites.assigned.107 <- read.csv("sites.assigned.107.csv")
+sites.assigned.107 <- select(sites.assigned.107, -X)
 
 # In this rendition, I used the original community assignments but filtered out rock outcrop and multisite
 
@@ -210,9 +211,9 @@ temp <- select(temp, PrimaryKey, PlotID, MLRA, Site, SiteGroup, Cluster)
 # May need to change column number
 sites.assigned.107$SiteGroup <- as.character(sites.assigned.107$SiteGroup)
 str(sites.assigned.107)
-sites.assigned.107[38, 199] = "4: Fan Remnant"
-sites.assigned.107[190, 199] = "4: Fan Remnant"
-sites.assigned.107[205, 199] = "4: Fan Remnant"
+sites.assigned.107[38, 198] = "4: Fan Remnant"
+sites.assigned.107[190, 198] = "4: Fan Remnant"
+sites.assigned.107[205, 198] = "4: Fan Remnant"
 
 
 

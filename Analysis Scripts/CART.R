@@ -154,3 +154,11 @@ rpart.plot(tree, cex = 0.7, extra = 7)
 rpart.rules(tree, clip.facs  = TRUE)
 
 table(sites.assigned.929$SiteGroup)
+
+
+# For site groups, 10-26-20
+temp <- filter(sites.assigned.107, Site == 2 | Site == 3 | Site == 5)
+temp <- select(temp, Site, Depth, AvgPrecip, Elevation, TempMin, HZUpperMaxEff, MaxEff, PH_30R)
+tree <- rpart(Site ~ ., data = temp, method = "class")
+rpart.plot(tree, cex = 0.7, extra = 7)
+rpart.rules(tree, clip.facs  = TRUE)
