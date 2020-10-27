@@ -10,6 +10,12 @@ lpi.foliar.species <- read.csv("lpi.foliar.species.csv")
 lpi.foliar.species <- select(lpi.foliar.species, -X)
 
 
+# Total Foliar
+# Spread
+totalfoliar <- lpi.foliar.species %>%
+  spread(Species, percent) %>%
+  mutate(TF = rowSums(.[2:367]))
+# Works but some sum to greater than 100? 
 
 
 # Genus level codes (current grouping)

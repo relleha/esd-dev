@@ -148,7 +148,7 @@ sites.assigned.107 %>%
 # Black sage
 sites.assigned.107 %>%
   filter(ClusterGroup == "Black Sage") %>%
-  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
   geom_boxplot() +
   scale_fill_manual(values = c("snow4", "gray83")) +
   stat_compare_means(comparisons = list(c(1, 2)))
@@ -156,6 +156,15 @@ sites.assigned.107 %>%
 sites.assigned.107 <- sites.assigned.107 %>%
   mutate(Cluster = ifelse(Cluster == 12 & S > 30, 20, Cluster))
 
+temp <- sites.assigned.107 %>%
+  filter(Cluster == 12 | Cluster == 20) %>%
+  group_by(Cluster) %>%
+  summarise(minS = min(S),
+            maxS = max(S),
+            meanS = mean(S),
+            minG = min(Gap2),
+            maxG = max(Gap2),
+            meanG = mean(Gap2))
 
 
 # Bunchgrass
@@ -175,8 +184,10 @@ structure.inds <- sites.assigned.107 %>%
   group_by(Cluster) %>%
   summarise(MinSoil = min(S),
             MaxSoil = max(S),
+            MeanSoil = mean(S),
             MinGap = min(Gap2),
-            MaxGap = max(Gap2))
+            MaxGap = max(Gap2),
+            MeanGap = mean(Gap2))
 
 litter.inds <- sites.assigned.107 %>%
   group_by(Cluster) %>%
@@ -186,6 +197,20 @@ litter.inds <- sites.assigned.107 %>%
             MaxWL = max(WL),
             MinTL = min(TL),
             MaxTL = max(TL))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -246,7 +271,7 @@ ggplot(sitesgroup.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteGrou
 
 # Site Group Plots
 sites.assigned.107 %>%
-  ggplot(aes(x = SiteGroup, y = Clay_30cm, fill = SiteGroup)) + 
+  ggplot(aes(x = SiteGroup, y = PH_30cm, fill = SiteGroup)) + 
   geom_boxplot(color = "black", varwidth = TRUE) +
   scale_fill_manual(values = c("orangered3", "paleturquoise1", "paleturquoise3", "paleturquoise4",  
                                "deepskyblue", "deepskyblue3",
@@ -335,10 +360,10 @@ treat.sums <- treated %>%
             maxTL = max(TL))
 
 treat.count <- treated %>%
-  group_by(TreatName, Cluster) %>%
+  group_by(TreatName, ClustName) %>%
   summarise(Count = n())
 
-ggplot(treat.count, aes(fill = ClustName, x = TreatName, y = Count)) + geom_bar(position = "stack", stat = "identity") +
+ggplot(treat.count, aes(fill = as.factor(ClustName), x = TreatName, y = Count)) + geom_bar(position = "stack", stat = "identity") +
   scale_fill_manual(values = c("darkseagreen1", "tan3", "tan4", "indianred4", "indianred3", "palevioletred1", "pink1", 
                                "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1",
@@ -422,7 +447,7 @@ temp <- treated %>%
   summarise(Count = n())
 
 
-
+write.csv(treated, "treated.1027.csv")
 
 write.csv(sites.assigned.107, "sites.assigned.107.csv")
 

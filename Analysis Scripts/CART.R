@@ -162,3 +162,9 @@ temp <- select(temp, Site, Depth, AvgPrecip, Elevation, TempMin, HZUpperMaxEff, 
 tree <- rpart(Site ~ ., data = temp, method = "class")
 rpart.plot(tree, cex = 0.7, extra = 7)
 rpart.rules(tree, clip.facs  = TRUE)
+
+# Cart for treated sites, is treatment or site a better predictor?
+temp <- select(treated, Cluster, SiteGroup, TreatName, TimeSince)
+tree <- rpart(Cluster ~ ., data = temp, method = "class", minsplit = 20)
+rpart.plot(tree, cex = 0.7, extra = 7)
+rpart.rules(tree, clip.facs  = TRUE)
