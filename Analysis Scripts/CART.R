@@ -91,11 +91,10 @@ rpart.rules(tree, clip.facs  = TRUE)
 
 
 # With forest groups, not significantly different
-forest <- filter(sites.assigned.929, Cluster == 6 | Cluster == 7)
+forest <- filter(sites.assigned.107, Cluster == 6 | Cluster == 7)
 forest$Cluster <- as.factor(forest$Cluster)
 names(forest)
-forest <- select(forest, Cluster, Depth, AvgPrecip, Elevation, TempMin, SurfaceFrags:MaxFrags, L, WL, PH_30cm,
-                 Clay0:PSC)
+forest <- select(forest, Cluster, Abies:Yucca, Gap2, S)
 
 tree <- rpart(Cluster ~ ., method = "class", data = forest)
 rpart.plot(tree, cex = 0.7, extra = 5)

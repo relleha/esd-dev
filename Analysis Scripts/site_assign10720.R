@@ -80,14 +80,14 @@ ggplot(sites.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteName)) +
 
 
 # Kruskal-wallis testing for significant differences
-kruskal.test(Elevation ~ SiteName, data = sites.assigned.107)
+kruskal.test(Elevation ~ SiteGroup, data = sites.assigned.107)
 # Elevation is significant across many
 # AvgPrecip is significant - there are distinct,intuitive groups
 # Depth is significant - 9 from all except 7 - this test doesn't seem very good though?
 # 9 and 11 form a group, significant with everyone else but not each other, otherwise few
 
 # Pairwise comparison
-pairwise.wilcox.test(sites.assigned.107$PH_30cm, sites.assigned.107$SiteName)
+pairwise.wilcox.test(sites.assigned.107$Elevation, sites.assigned.107$SiteGroup)
 # Make compact letters
 library(ggpubr)
 
@@ -294,7 +294,9 @@ env.sitegroups <- sites.assigned.107 %>%
             MinSlope = min(Slope),
             MaxSlope = max(Slope),
             MinPH = min(PH_30R),
-            MaxPH = max(PH_30R))
+            MaxPH = max(PH_30R),
+            MinDepth = min(Depth),
+            MaxDepth = max(Depth))
 
 
 # Treatments within site groups
@@ -330,7 +332,6 @@ treat.count <- treated %>%
   summarize(Count = n())
 
 # How many treatments have invasive species?
-temp <- filter(treated, TreatCat == "C" | TreatCat == "M" | TreatCat == "MS")
 temp <- filter(treated, Nox > 0.00)
 
 
@@ -373,6 +374,22 @@ ggplot(treat.count, aes(fill = as.factor(ClustName), x = TreatName, y = Count)) 
   theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
         axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
         legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12))
+# How many of the plots in invaded sites were in treatments?
+sites.assigned.107 <- mutate(sites.assigned.107, TreatName = ifelse(TreatCat == "C", "Chemical",
+                                              ifelse(TreatCat == "F", "Fire",
+                                                     ifelse(TreatCat == "M" | TreatCat == "MS", "Mechanical", "None"))))
+
+
+temp <- sites.assigned.107 %>%
+  group_by(Cluster, TreatName) %>%
+  summarise(count = n())
+
+
+
+
+
+
+
 # Mechanical treatments produce the most variable results
 # Facet by site?
 treat.count.sites <- treated %>%
@@ -497,3 +514,84 @@ j.m <- sites.assigned.107 %>%
 
 temp <- filter(sites.assigned.107, SiteGroup == "1: Gorge Rim" | SiteGroup == "2: Mesic Alkaline Plains" | SiteGroup == "4: Fan Remnant")
 temp <- filter(temp, Cluster == 2)
+
+
+
+# How many plots for each final cluster?
+temp <- sites.assigned.107 %>%
+  group_by(Cluster) %>%
+  summarize(count = n())
+
+# Change cluster names
+sites.assigned.107 <- mutate(sites.assigned.107, Cluster = ifelse(Cluster == 19, 17,
+                                                                  ifelse(Cluster == 20, 18,
+                                                                         ifelse(Cluster == 21, 19, Cluster))))
+
+
+
+
+
+#  Calculate dom species for extra clusters
+allgroups.mean <- sites.assigned.107 %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
+  gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(mean))
+
+allgroups.min <- sites.assigned.107 %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
+  gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(min))
+
+allgroups.max <- sites.assigned.107 %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
+  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(max))
+
+
+allgroups.sums <- allgroups.mean %>%
+  inner_join(allgroups.min) %>%
+  inner_join(allgroups.max) %>%
+  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
+write.csv(allgroups.sums, "allgroups.sums.csv")
+
+
+
+
+sprich <- read.csv("sprich.wide.2019.csv")
+sprich <- select(sprich, -X)
+allgroups.max <- sites.assigned.107 %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
+  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(max))
+
+PK <- select(sites.assigned.107, PrimaryKey, Cluster)
+sprich.count <- left_join(sprich, PK, by = "PrimaryKey")
+sprich.count <- subset(sprich.count, sprich.count$PrimaryKey %in% PK$PrimaryKey)
+sprich.count <- sprich.count %>%
+  dplyr::select(Cluster, Abies:Yucca) %>%
+  gather(Species, Count, Abies:Yucca) %>%
+  filter(Count > 0) 
+
+sprich.count <- sprich.count %>%
+  group_by(Cluster, Species) %>%
+  summarize(Count = n()) %>%
+  mutate(Freq = ifelse(Cluster == 1, (Count*100)/9,
+                            ifelse(Cluster == 2 | Cluster == 3 | Cluster == 6 | Cluster == 15, (Count*100)/15,
+                                   ifelse(Cluster == 4 | Cluster == 10, (Count*100)/16,
+                                          ifelse(Cluster == 5, (Count*100)/17,
+                                                        ifelse(Cluster == 7, (Count*100)/11,
+                                                               ifelse(Cluster == 8 | Cluster == 14, (Count*100)/13,
+                                                                      ifelse(Cluster == 9 | Cluster == 12 | Cluster == 19, (Count*100)/6,
+                                                                             ifelse(Cluster == 11 | Cluster == 13, (Count*100)/8,
+                                                                                    ifelse(Cluster == 16, (Count*100)/10,
+                                                                                           ifelse(Cluster == 17, (Count*100)/2, (Count*100)/4)))))))))))
+
+write.csv(sprich.count, "sprich.count.all.csv")
