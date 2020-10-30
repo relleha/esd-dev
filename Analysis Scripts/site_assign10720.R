@@ -80,14 +80,22 @@ ggplot(sites.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteName)) +
 
 
 # Kruskal-wallis testing for significant differences
-kruskal.test(Elevation ~ SiteGroup, data = sites.assigned.107)
+kruskal.test(Slope ~ SiteGroup, data = sites.assigned.1030)
 # Elevation is significant across many
 # AvgPrecip is significant - there are distinct,intuitive groups
 # Depth is significant - 9 from all except 7 - this test doesn't seem very good though?
 # 9 and 11 form a group, significant with everyone else but not each other, otherwise few
 
 # Pairwise comparison
-pairwise.wilcox.test(sites.assigned.107$Elevation, sites.assigned.107$SiteGroup)
+pairwise.wilcox.test(sites.assigned.1030$Slope, sites.assigned.1030$SiteGroup)
+# Plots
+sites.assigned.1030 %>%
+  ggplot(aes(x = as.factor(SiteGroup), y = Slope, fill = as.factor(SiteGroup))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("orangered3", "paleturquoise1", "paleturquoise4", "deepskyblue", "deepskyblue3",
+                               "orchid4", "rosybrown", "palegreen1", "palegreen3", 
+                               "palegreen4", "darkolivegreen", "gray")) +
+  stat_compare_means()
 # Make compact letters
 library(ggpubr)
 
@@ -99,6 +107,7 @@ ggplot(sites.assigned.107, aes(x = as.factor(Cluster), y = S, fill = as.factor(C
                                "palevioletred1", "pink1", "snow4", "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1", "chocolate1", "gray83", "firebrick1")) +
   geom_hline(yintercept = 20, linetype = 2) 
+
 
 
 # Add dominant species groups
@@ -114,7 +123,7 @@ sites.assigned.107 <- sites.assigned.107 %>%
 # Sagebrush
 sites.assigned.107 %>%
   filter(ClusterGroup == "Sagebrush") %>%
-  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
   geom_boxplot() +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1")) +
   stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(2, 3)))
@@ -151,7 +160,19 @@ sites.assigned.107 %>%
   ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
   geom_boxplot() +
   scale_fill_manual(values = c("snow4", "gray83")) +
+  labs(x = "Vegetation Community", y = "Bare Soil (%)") +
+  theme(legend.position = "none", aspect.ratio=10/5) +
   stat_compare_means(comparisons = list(c(1, 2)))
+sites.assigned.107 %>%
+  filter(ClusterGroup == "Black Sage") %>%
+  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("snow4", "gray83"), 
+                    labels = c("12: Black sagebrush/perennial grass", "20: Black sagebrush/bare soil")) +
+  labs(x = "Vegetation Community", y = "Proportion of Intercanopy Gap > 100 cm", 
+       fill = "Vegetation Community") +
+  stat_compare_means(comparisons = list(c(1, 2)))
+
 # Reassign high S plots
 sites.assigned.107 <- sites.assigned.107 %>%
   mutate(Cluster = ifelse(Cluster == 12 & S > 30, 20, Cluster))
@@ -281,23 +302,37 @@ sites.assigned.107 %>%
 
 
 # Summarize env vars
-env.sitegroups <- sites.assigned.107 %>%
+env.sitegroups <- sites.assigned.1030 %>%
   group_by(SiteGroup) %>%
   summarise(MinElev = min(Elevation),
             MaxElev = max(Elevation),
+            MeanElev = mean(Elevation),
+            SDElev = sd(Elevation),
             MinAvgPrecip = min(AvgPrecip),
             MaxAvgPrecip = max(AvgPrecip),
+            MeanAvgPrecip = mean(AvgPrecip),
+            SDAvgPrecip = sd(AvgPrecip),
             MinEff = min(MaxEff),
             MaxEff = max(MaxEff),
+            MeanEff= mean(MaxEff),
+            SDMaxEff = sd(MaxEff),
             MinEffD = min(HZUpperMaxEff),
             MaxEffD = max(HZUpperMaxEff),
+            MeanEffD = mean(HZUpperMaxEff),
+            SDEffD = sd(HZUpperMaxEff),
             MinSlope = min(Slope),
             MaxSlope = max(Slope),
+            MeanSlope = mean(Slope),
+            SDSlope = sd(Slope),
             MinPH = min(PH_30R),
             MaxPH = max(PH_30R),
+            MeanPH = mean(PH_30R),
+            SDPH = sd(PH_30R),
             MinDepth = min(Depth),
-            MaxDepth = max(Depth))
-
+            MaxDepth = max(Depth),
+            MeanDepth = mean(Depth),
+            SDDepth = sd(Depth))
+write.csv(env.sitegroups, "env.sitegroups.csv")
 
 # Treatments within site groups
 treated <- filter(sites.assigned.107, TreatCat != "N")
@@ -327,9 +362,7 @@ treated$ClustName <- factor(treated$ClustName, levels = c("3: Big sagebrush/bare
 treat.count <- treated %>%
   group_by(TreatName, SiteGroup, ClustName) %>%
   summarize(Count = n())
-treat.count <- treated %>%
-  group_by(TreatName) %>%
-  summarize(Count = n())
+
 
 # How many treatments have invasive species?
 temp <- filter(treated, Nox > 0.00)
@@ -369,11 +402,11 @@ ggplot(treat.count, aes(fill = as.factor(ClustName), x = TreatName, y = Count)) 
                                "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1",
                                "firebrick1"))  +
-  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", 
-       fill = "Vegetation Cluster") +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
+  labs(x = "Treatment Type", y = "Number of Plots", 
+       fill = "Vegetation Communities") +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 10),  
         axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
-        legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12))
+        legend.title = element_text(size = 10, face = "bold"), legend.text = element_text(size = 10))
 # How many of the plots in invaded sites were in treatments?
 sites.assigned.107 <- mutate(sites.assigned.107, TreatName = ifelse(TreatCat == "C", "Chemical",
                                               ifelse(TreatCat == "F", "Fire",
@@ -595,3 +628,85 @@ sprich.count <- sprich.count %>%
                                                                                            ifelse(Cluster == 17, (Count*100)/2, (Count*100)/4)))))))))))
 
 write.csv(sprich.count, "sprich.count.all.csv")
+
+
+
+# Check out rock outcrop site, want to include
+all.assigned <- read.csv("all.assigned.csv")
+analysis.table.assigned <- read.csv("analysis.table.assigned.992020.csv")
+analysis.table.assigned <- select(analysis.table.assigned, -X)
+names(analysis.table.assigned)
+stony <- filter(analysis.table.assigned, Cluster == 17 | Cluster == 18)
+
+stony.mean <- stony %>%
+  dplyr::select(Abies:Yucca, S, Gap2, R) %>%
+  gather(Species, MeanCover, Abies:R, factor_key = FALSE) %>%
+  group_by(Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(mean))
+
+stony.min <- stony %>%
+  dplyr::select(Abies:Yucca, S, Gap2, R) %>%
+  gather(Species, MinCover, Abies:R, factor_key = FALSE) %>%
+  group_by(Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(min))
+
+stony.max <- stony %>%
+  dplyr::select(Abies:Yucca, S, Gap2, R) %>%
+  gather(Species, MaxCover, Abies:R, factor_key = FALSE) %>%
+  group_by(Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(max))
+
+
+stony.sums <- stony.mean %>%
+  inner_join(stony.min) %>%
+  inner_join(stony.max) %>%
+  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
+write.csv(stony.sums, "stony.sums.csv")
+
+sprich <- read.csv("sprich.wide.2019.csv")
+sprich <- select(sprich, -X)
+
+PK <- select(stony, PrimaryKey)
+sprich.count <- subset(sprich, sprich$PrimaryKey %in% PK$PrimaryKey)
+sprich.count <- sprich.count %>%
+  dplyr::select(Abies:Yucca) %>%
+  gather(Species, Count, Abies:Yucca) %>%
+  filter(Count > 0) 
+
+sprich.count <- sprich.count %>%
+  group_by(Species) %>%
+  summarize(Count = n()) %>%
+  mutate(Freq = (Count*100)/5)
+
+write.csv(sprich.count, "sprich.stony.csv")
+
+# MTN 200 clearly multisite
+# 139 with high membership values, 74 fuzzy
+# 4 removed for being multisite, 56 assigned to clusters 1-16
+# 14 assigned to new communities
+
+# Add rock outcrop back in
+stony <- filter(stony, PlotID != "MTN-200")
+names(stony)
+names(sites.assigned.107)
+
+library(arsenal)
+
+summary(comparedf(sites.assigned.107, stony))
+
+sites.assigned.1030 <- select(sites.assigned.107, -SiteOld)
+stony <- select(stony, -FinalPSC)
+# Add variables ph_30r, clustergroup, sitegroup
+stony <- stony %>%
+  mutate(PH_30R = ifelse(PH_30cm == 78 | PH_30cm == 80 | PH_30cm == 81, 8.0, 8.5)) %>%
+  mutate(ClusterGroup = "Bunchgrass") %>%
+  mutate(SiteGroup = "11: Rock Outcrop")
+summary(comparedf(sites.assigned.1030, stony))
+
+sites.assigned.1030 <- rbind(sites.assigned.1030, stony)
+
+write.csv(sites.assigned.1030, "sites.assigned.1030.csv")
+
