@@ -3,8 +3,8 @@ setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
 
 library(tidyverse)
 
-sites.assigned.107 <- read.csv("sites.assigned.107.csv")
-sites.assigned.107 <- select(sites.assigned.107, -X)
+sites.assigned.1030 <- read.csv("sites.assigned.1030.csv")
+sites.assigned.1030 <- select(sites.assigned.1030, -X)
 
 # In this rendition, I used the original community assignments but filtered out rock outcrop and multisite
 
@@ -80,14 +80,15 @@ ggplot(sites.clusts, aes(fill = as.factor(Cluster), y = Count, x = SiteName)) +
 
 
 # Kruskal-wallis testing for significant differences
-kruskal.test(Slope ~ SiteGroup, data = sites.assigned.1030)
+kruskal.test(Depth ~ MaxEff, data = sites.assigned.1030)
 # Elevation is significant across many
 # AvgPrecip is significant - there are distinct,intuitive groups
 # Depth is significant - 9 from all except 7 - this test doesn't seem very good though?
 # 9 and 11 form a group, significant with everyone else but not each other, otherwise few
 
 # Pairwise comparison
-pairwise.wilcox.test(sites.assigned.1030$Slope, sites.assigned.1030$SiteGroup)
+pairwise.wilcox.test(sites.assigned.1030$MaxEff, sites.assigned.1030$SiteGroup)
+
 # Plots
 sites.assigned.1030 %>%
   ggplot(aes(x = as.factor(SiteGroup), y = Slope, fill = as.factor(SiteGroup))) +
@@ -308,31 +309,40 @@ env.sitegroups <- sites.assigned.1030 %>%
             MaxElev = max(Elevation),
             MeanElev = mean(Elevation),
             SDElev = sd(Elevation),
+            MedElev = median(Elevation),
             MinAvgPrecip = min(AvgPrecip),
             MaxAvgPrecip = max(AvgPrecip),
             MeanAvgPrecip = mean(AvgPrecip),
             SDAvgPrecip = sd(AvgPrecip),
+            MedAvgPrecip = median(AvgPrecip),
             MinEff = min(MaxEff),
             MaxEff = max(MaxEff),
             MeanEff= mean(MaxEff),
             SDMaxEff = sd(MaxEff),
+            MedMaxEff = median(MaxEff),
             MinEffD = min(HZUpperMaxEff),
             MaxEffD = max(HZUpperMaxEff),
             MeanEffD = mean(HZUpperMaxEff),
             SDEffD = sd(HZUpperMaxEff),
+            MedEffD = median(HZUpperMaxEff),
             MinSlope = min(Slope),
             MaxSlope = max(Slope),
             MeanSlope = mean(Slope),
             SDSlope = sd(Slope),
+            MedSlope = median(Slope),
             MinPH = min(PH_30R),
             MaxPH = max(PH_30R),
             MeanPH = mean(PH_30R),
             SDPH = sd(PH_30R),
+            MedPH = median(PH_30R),
             MinDepth = min(Depth),
             MaxDepth = max(Depth),
             MeanDepth = mean(Depth),
-            SDDepth = sd(Depth))
+            SDDepth = sd(Depth),
+            MedDepth = median(Depth))
+env.sitegroups.long <- gather(env.sitegroups, Indicator, Value, MinElev:MedDepth)
 write.csv(env.sitegroups, "env.sitegroups.csv")
+write.csv(env.sitegroups.long, "env.sitegroups.long.csv")
 
 # Treatments within site groups
 treated <- filter(sites.assigned.107, TreatCat != "N")
