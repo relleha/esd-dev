@@ -3,6 +3,13 @@
 # Separated out of site_assign
 
 # 11/6/20
+
+# Setwd
+setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
+# Load packages
+library(tidyverse)
+
+# Read in data
 sites.assigned.1030 <- read.csv("sites.assigned.1030.csv")
 sites.assigned.1030 <- select(sites.assigned.1030, -X)
 str(sites.assigned.1030$SiteGroup)
@@ -103,41 +110,53 @@ sites.assigned.1030 <- sites.assigned.1030 %>%
 
 # Within functional group groups
 # Sagebrush
-sites.assigned.107 %>%
+sites.assigned.1030 %>%
   filter(ClusterGroup == "Sagebrush") %>%
   ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
   geom_boxplot() +
   scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1")) +
   stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(2, 3)))
+sagebrush <- filter(sites.assigned.1030, Cluster == 1 | Cluster == 2 | Cluster == 3)
+kruskal.test(Gap2 ~ Cluster, data = sagebrush)
+pairwise.wilcox.test(sagebrush$Gap2, sagebrush$Cluster)
 
 # Winterfat
-sites.assigned.107 %>%
+sites.assigned.1030 %>%
   filter(ClusterGroup == "Winterfat") %>%
   ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
   geom_boxplot() +
   scale_fill_manual(values = c("plum4",
                                "plum3")) +
   stat_compare_means(comparisons = list(c(1, 2)))
+winterfat <- filter(sites.assigned.1030, Cluster == 4 | Cluster == 5)
+kruskal.test(Gap2 ~ Cluster, data = winterfat)
+pairwise.wilcox.test(winterfat$Gap2, winterfat$Cluster)
 
 # Forest
-sites.assigned.107 %>%
+sites.assigned.1030 %>%
   filter(ClusterGroup == "Forest") %>%
   ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
   geom_boxplot() +
   scale_fill_manual(values = c("tan4", "tan3", "chocolate1", "firebrick1")) +
   stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+trees <- filter(sites.assigned.1030, Cluster == 6 | Cluster == 7 | Cluster == 17 | Cluster == 19)
+kruskal.test(S ~ Cluster, data = trees)
+pairwise.wilcox.test(trees$S, trees$Cluster)
 
 # WW
-sites.assigned.107 %>%
+sites.assigned.1030 %>%
   filter(ClusterGroup == "Western Wheat") %>%
-  ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
+  ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
   geom_boxplot() +
   scale_fill_manual(values = c("indianred4", "indianred3", 
                                "palevioletred1", "pink1")) +
   stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+ww <- filter(sites.assigned.1030, Cluster == 8 | Cluster == 9 | Cluster == 10 | Cluster == 11)
+kruskal.test(Gap2 ~ Cluster, data = ww)
+pairwise.wilcox.test(ww$Gap2, ww$Cluster)
 
 # Black sage
-sites.assigned.107 %>%
+sites.assigned.1030 %>%
   filter(ClusterGroup == "Black Sage") %>%
   ggplot(aes(x = as.factor(Cluster), y = S, fill = as.factor(Cluster))) +
   geom_boxplot() +
@@ -145,7 +164,7 @@ sites.assigned.107 %>%
   labs(x = "Vegetation Community", y = "Bare Soil (%)") +
   theme(legend.position = "none", aspect.ratio=10/5) +
   stat_compare_means(comparisons = list(c(1, 2)))
-sites.assigned.107 %>%
+sites.assigned.1030 %>%
   filter(ClusterGroup == "Black Sage") %>%
   ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
   geom_boxplot() +
@@ -154,6 +173,9 @@ sites.assigned.107 %>%
   labs(x = "Vegetation Community", y = "Proportion of Intercanopy Gap > 100 cm", 
        fill = "Vegetation Community") +
   stat_compare_means(comparisons = list(c(1, 2)))
+bs <- filter(sites.assigned.1030, Cluster == 12 | Cluster == 18)
+kruskal.test(Gap2 ~ Cluster, data = bs)
+pairwise.wilcox.test(bs$Gap2, bs$Cluster)
 
 # Reassign high S plots
 sites.assigned.107 <- sites.assigned.107 %>%
@@ -169,15 +191,31 @@ temp <- sites.assigned.107 %>%
             maxG = max(Gap2),
             meanG = mean(Gap2))
 
+# Write csv file with mean gap and soil 
+structure.inds <- sites.assigned.1030 %>%
+  group_by(Cluster) %>%
+  summarise(MeanS = mean(S),
+            MinS = min(S),
+            MaxS = max(S),
+            SdS = sd(S),
+            MeanGap2 = mean(Gap2),
+            MinG = min(Gap2),
+            MaxG = max(Gap2),
+            SdG = sd(Gap2))
+write.csv(structure.inds, "structure.inds.csv")
+
 
 # Bunchgrass
-sites.assigned.107 %>%
+sites.assigned.1030 %>%
   filter(ClusterGroup == "Bunchgrass") %>%
   ggplot(aes(x = as.factor(Cluster), y = Gap2, fill = as.factor(Cluster))) +
   geom_boxplot() +
   scale_fill_manual(values = c("royalblue4", "royalblue3",
-                               "steelblue2", "lightskyblue1")) +
-  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(2, 3), c(2, 4), c(3, 4)))
+                               "steelblue2", "lightskyblue1", "black")) +
+  stat_compare_means(comparisons = list(c(1, 2), c(1, 3), c(1, 4), c(1,5), c(2, 3), c(2, 4), c(2,5), c(3, 4), c(3,5), c(4,5)))
+bg <- filter(sites.assigned.1030, Cluster == 13 | Cluster == 14 | Cluster == 15 | Cluster == 16 | Cluster == 20)
+kruskal.test(Gap2 ~ Cluster, data = bg)
+pairwise.wilcox.test(bg$Gap2, bg$Cluster)
 
 
 

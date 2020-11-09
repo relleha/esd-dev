@@ -276,3 +276,5 @@ sites.assigned.1030 <- sites.assigned.1030 %>%
 sites.assigned.1030 <- mutate(sites.assigned.1030, Cluster = ifelse(Cluster == 50, 20, Cluster))
 
 sites.assigned.1030 <- select(sites.assigned.1030, -198)
+
+write.csv(sites.assigned.1030, "sites.assigned.1030.csv")
