@@ -149,21 +149,21 @@ sites.assigned.107 <- mutate(sites.assigned.107, Cluster = ifelse(Cluster == 19,
 
 
 #  Calculate dom species for extra clusters and rock outcrop
-allgroups.mean <- sites.assigned.107 %>%
+allgroups.mean <- sites.assigned.1030 %>%
   dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
   gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(mean))
 
-allgroups.min <- sites.assigned.107 %>%
+allgroups.min <- sites.assigned.1030 %>%
   dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
   gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
   select_if(is.numeric) %>%
   summarise_all(funs(min))
 
-allgroups.max <- sites.assigned.107 %>%
+allgroups.max <- sites.assigned.1030 %>%
   dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
   gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
   group_by(Cluster, Species) %>%
@@ -182,14 +182,7 @@ write.csv(allgroups.sums, "allgroups.sums.csv")
 
 sprich <- read.csv("sprich.wide.2019.csv")
 sprich <- select(sprich, -X)
-allgroups.max <- sites.assigned.107 %>%
-  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
-  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
-  group_by(Cluster, Species) %>%
-  select_if(is.numeric) %>%
-  summarise_all(funs(max))
-
-PK <- select(sites.assigned.107, PrimaryKey, Cluster)
+PK <- select(sites.assigned.1030, PrimaryKey, Cluster)
 sprich.count <- left_join(sprich, PK, by = "PrimaryKey")
 sprich.count <- subset(sprich.count, sprich.count$PrimaryKey %in% PK$PrimaryKey)
 sprich.count <- sprich.count %>%
@@ -213,7 +206,76 @@ sprich.count <- sprich.count %>%
 
 write.csv(sprich.count, "sprich.count.all.csv")
 
+allgroups.sums.freq <- full_join(allgroups.sums, sprich.count)
+write.csv(allgroups.sums.freq, "allgroups.sums.freq.csv")
 
+# Summarize for sites AND states
+allgroups.mean <- sites.assigned.1030 %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster, SiteGroup) %>%
+  gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(SiteGroup, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(mean))
+
+allgroups.min <- sites.assigned.1030 %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster, SiteGroup) %>%
+  gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(SiteGroup, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(min))
+
+allgroups.max <- sites.assigned.1030 %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster, SiteGroup) %>%
+  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(SiteGroup, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(max))
+
+allgroups.sd <- sites.assigned.1030 %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster, SiteGroup) %>%
+  gather(Species, SDCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(SiteGroup, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(sd))
+
+allgroups.sums <- allgroups.mean %>%
+  inner_join(allgroups.min) %>%
+  inner_join(allgroups.max) %>%
+  inner_join(allgroups.sd) %>%
+  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
+write.csv(allgroups.sums, "allgroups.sites.sums.csv")
+
+
+# Would have to recalculate numbers for site and group
+sprich <- read.csv("sprich.wide.2019.csv")
+sprich <- select(sprich, -X)
+PK <- select(sites.assigned.1030, PrimaryKey, Cluster, SiteGroup)
+sprich.count <- left_join(sprich, PK, by = "PrimaryKey")
+sprich.count <- subset(sprich.count, sprich.count$PrimaryKey %in% PK$PrimaryKey)
+sprich.count <- sprich.count %>%
+  dplyr::select(Cluster, Abies:Yucca) %>%
+  gather(Species, Count, Abies:Yucca) %>%
+  filter(Count > 0) 
+
+sprich.count <- sprich.count %>%
+  group_by(SiteGroup, Cluster, Species) %>%
+  summarize(Count = n()) %>%
+  mutate(Freq = ifelse(Cluster == 1, (Count*100)/9,
+                       ifelse(Cluster == 2 | Cluster == 3 | Cluster == 6 | Cluster == 15, (Count*100)/15,
+                              ifelse(Cluster == 4 | Cluster == 10, (Count*100)/16,
+                                     ifelse(Cluster == 5, (Count*100)/17,
+                                            ifelse(Cluster == 7, (Count*100)/11,
+                                                   ifelse(Cluster == 8 | Cluster == 14, (Count*100)/13,
+                                                          ifelse(Cluster == 9 | Cluster == 12 | Cluster == 19, (Count*100)/6,
+                                                                 ifelse(Cluster == 11 | Cluster == 13, (Count*100)/8,
+                                                                        ifelse(Cluster == 16, (Count*100)/10,
+                                                                               ifelse(Cluster == 17, (Count*100)/2, (Count*100)/4)))))))))))
+
+
+
+# Count clusters within sites
+temp <- filter(sites.assigned.1030, SiteGroup == "1: Gorge Rim, 36")
+table(temp$Cluster)
 
 # Calculate summary for stony site
 stony.mean <- stony %>%

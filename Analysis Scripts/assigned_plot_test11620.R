@@ -14,7 +14,7 @@ sites.assigned.1030 <- read.csv("sites.assigned.1030.csv")
 sites.assigned.1030 <- select(sites.assigned.1030, -X)
 str(sites.assigned.1030$SiteGroup)
 
-
+table(sites.assigned.1030$Cluster)
 
 sites.assigned.1030$SiteGroup <- factor(sites.assigned.1030$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Mesic Alkaline Plains",
                                                                                 "3: Frigid Alkaline Plains", "4: Fan Remnant",
