@@ -432,10 +432,6 @@ temp <- sites.assigned.107 %>%
 
 
 
-
-
-
-
 # Mechanical treatments produce the most variable results
 # Facet by site?
 treat.count.sites <- treated %>%
@@ -509,3 +505,38 @@ temp <- treated %>%
   group_by(Cluster) %>%
   summarise(Count = n())
 
+
+# Broader functional groups in sites
+names(sites.assigned.1030)
+sites.assigned.1030 <- sites.assigned.1030 %>%
+  mutate(PG = Achnatherum.B + Agropyron.B + Aristida.B + Blepharoneuron.B + Bouteloua.B + Bouteloua.R +
+           Distichlis.R + Elymus.B + Elymus.R + Festuca.B + Hesperostipa.B + Koeleria.B + Muhlenbergia.B +
+           Piptatheropsis.B + Pleuraphis.B + Poa.B + Psathyrostachus.B + Sporobolus.B,
+         Shrub = Artemisia.arbuscula + Artemisia.filifolia + Artemisia.nova + Artemisia.tridentata + Atriplex +
+           Cercocarpus + Fallugia + Ribes + Rosa + Rhus,
+         Tree = Juniperus.monosperma + Juniperus.scopulorum + Pinus.edulis + Pinus.ponderosa + Pseudotsuga + 
+           Quercus + Abies,
+         Resprout = Chrysothamnus + Ericameria + Gutierrezia,
+         Subshrub = Artemisia.frigida + Kraschenninikovia.)
+site.sums.broad <- sites.assigned.1030 %>%
+  select(PG, Shrub, Tree, Resprout, Subshrub, Cluster, SiteGroup) %>%
+  gather(Species, MeanCover, PG:Subshrub, factor_key = FALSE) %>%
+  group_by(SiteGroup, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(mean))
+site.sumssd.broad <- sites.assigned.1030 %>%
+  select(PG, Shrub, Tree, Resprout, Subshrub, Cluster, SiteGroup) %>%
+  gather(Species, SDCover, PG:Subshrub, factor_key = FALSE) %>%
+  group_by(SiteGroup, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(sd))
+site.sums.broad <- left_join(site.sums.broad, site.sumssd.broad)
+write.csv(site.sums.broad, "site.sums.broad.csv")
+
+
+# Count treatment types in sites/clusters
+unique(sites.assigned.1030$SiteGroup)
+site5 <- sites.assigned.1030 %>%
+  filter(SiteGroup == "5: Mesic Loamy Plains") %>%
+  group_by(Cluster, TreatCat) %>%
+  summarise(Count = n())

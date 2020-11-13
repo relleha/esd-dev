@@ -1,0 +1,336 @@
+SiteGroup,Cluster,Species,MeanCover,SDCover
+"1: Gorge Rim, 36",1,PG,44,20
+"1: Gorge Rim, 36",1,Resprout,3,1
+"1: Gorge Rim, 36",1,Shrub,28,13
+"1: Gorge Rim, 36",1,Subshrub,0,0
+"1: Gorge Rim, 36",1,Tree,0,0
+"1: Gorge Rim, 36",2,PG,17,NA
+"1: Gorge Rim, 36",2,Resprout,5,NA
+"1: Gorge Rim, 36",2,Shrub,47,NA
+"1: Gorge Rim, 36",2,Subshrub,0,NA
+"1: Gorge Rim, 36",2,Tree,1,NA
+"1: Gorge Rim, 36",3,PG,13,5
+"1: Gorge Rim, 36",3,Resprout,8,6
+"1: Gorge Rim, 36",3,Shrub,23,6
+"1: Gorge Rim, 36",3,Subshrub,0,0
+"1: Gorge Rim, 36",3,Tree,0,0
+"1: Gorge Rim, 36",15,PG,38,NA
+"1: Gorge Rim, 36",15,Resprout,1,NA
+"1: Gorge Rim, 36",15,Shrub,6,NA
+"1: Gorge Rim, 36",15,Subshrub,0,NA
+"1: Gorge Rim, 36",15,Tree,0,NA
+10: Volcanic Cones,6,PG,7,5
+10: Volcanic Cones,6,Resprout,0,0
+10: Volcanic Cones,6,Shrub,1,2
+10: Volcanic Cones,6,Subshrub,0,0
+10: Volcanic Cones,6,Tree,52,13
+10: Volcanic Cones,7,PG,8,4
+10: Volcanic Cones,7,Resprout,1,1
+10: Volcanic Cones,7,Shrub,5,3
+10: Volcanic Cones,7,Subshrub,0,0
+10: Volcanic Cones,7,Tree,36,12
+10: Volcanic Cones,17,PG,16,16
+10: Volcanic Cones,17,Resprout,0,0
+10: Volcanic Cones,17,Shrub,1,0
+10: Volcanic Cones,17,Subshrub,0,0
+10: Volcanic Cones,17,Tree,38,12
+10: Volcanic Cones,19,PG,10,NA
+10: Volcanic Cones,19,Resprout,3,NA
+10: Volcanic Cones,19,Shrub,12,NA
+10: Volcanic Cones,19,Subshrub,0,NA
+10: Volcanic Cones,19,Tree,7,NA
+11: Rock Outcrop,20,PG,27,12
+11: Rock Outcrop,20,Resprout,5,4
+11: Rock Outcrop,20,Shrub,9,11
+11: Rock Outcrop,20,Subshrub,3,3
+11: Rock Outcrop,20,Tree,0,0
+2: Mesic Alkaline Plains,1,PG,31,7
+2: Mesic Alkaline Plains,1,Resprout,10,13
+2: Mesic Alkaline Plains,1,Shrub,23,5
+2: Mesic Alkaline Plains,1,Subshrub,0,0
+2: Mesic Alkaline Plains,1,Tree,0,0
+2: Mesic Alkaline Plains,2,PG,18,16
+2: Mesic Alkaline Plains,2,Resprout,1,1
+2: Mesic Alkaline Plains,2,Shrub,35,16
+2: Mesic Alkaline Plains,2,Subshrub,0,0
+2: Mesic Alkaline Plains,2,Tree,4,4
+2: Mesic Alkaline Plains,3,PG,13,9
+2: Mesic Alkaline Plains,3,Resprout,5,5
+2: Mesic Alkaline Plains,3,Shrub,27,10
+2: Mesic Alkaline Plains,3,Subshrub,0,0
+2: Mesic Alkaline Plains,3,Tree,0,0
+2: Mesic Alkaline Plains,8,PG,33,NA
+2: Mesic Alkaline Plains,8,Resprout,0,NA
+2: Mesic Alkaline Plains,8,Shrub,19,NA
+2: Mesic Alkaline Plains,8,Subshrub,0,NA
+2: Mesic Alkaline Plains,8,Tree,0,NA
+2: Mesic Alkaline Plains,10,PG,37,16
+2: Mesic Alkaline Plains,10,Resprout,15,14
+2: Mesic Alkaline Plains,10,Shrub,8,4
+2: Mesic Alkaline Plains,10,Subshrub,0,0
+2: Mesic Alkaline Plains,10,Tree,0,0
+2: Mesic Alkaline Plains,13,PG,66,16
+2: Mesic Alkaline Plains,13,Resprout,3,4
+2: Mesic Alkaline Plains,13,Shrub,9,8
+2: Mesic Alkaline Plains,13,Subshrub,0,0
+2: Mesic Alkaline Plains,13,Tree,0,0
+2: Mesic Alkaline Plains,14,PG,54,8
+2: Mesic Alkaline Plains,14,Resprout,14,3
+2: Mesic Alkaline Plains,14,Shrub,9,6
+2: Mesic Alkaline Plains,14,Subshrub,3,3
+2: Mesic Alkaline Plains,14,Tree,0,0
+2: Mesic Alkaline Plains,15,PG,32,4
+2: Mesic Alkaline Plains,15,Resprout,5,3
+2: Mesic Alkaline Plains,15,Shrub,2,2
+2: Mesic Alkaline Plains,15,Subshrub,7,10
+2: Mesic Alkaline Plains,15,Tree,0,0
+2: Mesic Alkaline Plains,16,PG,20,16
+2: Mesic Alkaline Plains,16,Resprout,8,8
+2: Mesic Alkaline Plains,16,Shrub,5,2
+2: Mesic Alkaline Plains,16,Subshrub,4,5
+2: Mesic Alkaline Plains,16,Tree,0,0
+3: Frigid Alkaline Plains,4,PG,30,13
+3: Frigid Alkaline Plains,4,Resprout,5,6
+3: Frigid Alkaline Plains,4,Shrub,1,2
+3: Frigid Alkaline Plains,4,Subshrub,18,6
+3: Frigid Alkaline Plains,4,Tree,0,0
+3: Frigid Alkaline Plains,5,PG,16,11
+3: Frigid Alkaline Plains,5,Resprout,6,6
+3: Frigid Alkaline Plains,5,Shrub,1,2
+3: Frigid Alkaline Plains,5,Subshrub,24,10
+3: Frigid Alkaline Plains,5,Tree,0,0
+3: Frigid Alkaline Plains,8,PG,48,7
+3: Frigid Alkaline Plains,8,Resprout,2,3
+3: Frigid Alkaline Plains,8,Shrub,4,7
+3: Frigid Alkaline Plains,8,Subshrub,2,3
+3: Frigid Alkaline Plains,8,Tree,1,2
+3: Frigid Alkaline Plains,10,PG,39,12
+3: Frigid Alkaline Plains,10,Resprout,2,1
+3: Frigid Alkaline Plains,10,Shrub,17,7
+3: Frigid Alkaline Plains,10,Subshrub,0,0
+3: Frigid Alkaline Plains,10,Tree,0,0
+3: Frigid Alkaline Plains,11,PG,29,NA
+3: Frigid Alkaline Plains,11,Resprout,0,NA
+3: Frigid Alkaline Plains,11,Shrub,9,NA
+3: Frigid Alkaline Plains,11,Subshrub,0,NA
+3: Frigid Alkaline Plains,11,Tree,0,NA
+3: Frigid Alkaline Plains,13,PG,67,12
+3: Frigid Alkaline Plains,13,Resprout,6,7
+3: Frigid Alkaline Plains,13,Shrub,2,2
+3: Frigid Alkaline Plains,13,Subshrub,1,1
+3: Frigid Alkaline Plains,13,Tree,0,0
+3: Frigid Alkaline Plains,14,PG,40,4
+3: Frigid Alkaline Plains,14,Resprout,11,6
+3: Frigid Alkaline Plains,14,Shrub,3,1
+3: Frigid Alkaline Plains,14,Subshrub,2,2
+3: Frigid Alkaline Plains,14,Tree,0,0
+3: Frigid Alkaline Plains,15,PG,19,10
+3: Frigid Alkaline Plains,15,Resprout,10,9
+3: Frigid Alkaline Plains,15,Shrub,4,6
+3: Frigid Alkaline Plains,15,Subshrub,1,2
+3: Frigid Alkaline Plains,15,Tree,0,0
+3: Frigid Alkaline Plains,16,PG,15,6
+3: Frigid Alkaline Plains,16,Resprout,4,6
+3: Frigid Alkaline Plains,16,Shrub,12,4
+3: Frigid Alkaline Plains,16,Subshrub,4,4
+3: Frigid Alkaline Plains,16,Tree,0,0
+4: Fan Remnant,1,PG,41,NA
+4: Fan Remnant,1,Resprout,3,NA
+4: Fan Remnant,1,Shrub,25,NA
+4: Fan Remnant,1,Subshrub,15,NA
+4: Fan Remnant,1,Tree,1,NA
+4: Fan Remnant,2,PG,4,NA
+4: Fan Remnant,2,Resprout,1,NA
+4: Fan Remnant,2,Shrub,39,NA
+4: Fan Remnant,2,Subshrub,0,NA
+4: Fan Remnant,2,Tree,9,NA
+4: Fan Remnant,3,PG,0,NA
+4: Fan Remnant,3,Resprout,7,NA
+4: Fan Remnant,3,Shrub,19,NA
+4: Fan Remnant,3,Subshrub,0,NA
+4: Fan Remnant,3,Tree,0,NA
+4: Fan Remnant,8,PG,62,3
+4: Fan Remnant,8,Resprout,5,0
+4: Fan Remnant,8,Shrub,0,0
+4: Fan Remnant,8,Subshrub,5,2
+4: Fan Remnant,8,Tree,1,1
+4: Fan Remnant,10,PG,27,NA
+4: Fan Remnant,10,Resprout,19,NA
+4: Fan Remnant,10,Shrub,0,NA
+4: Fan Remnant,10,Subshrub,1,NA
+4: Fan Remnant,10,Tree,0,NA
+4: Fan Remnant,12,PG,24,11
+4: Fan Remnant,12,Resprout,2,1
+4: Fan Remnant,12,Shrub,36,15
+4: Fan Remnant,12,Subshrub,1,2
+4: Fan Remnant,12,Tree,0,0
+4: Fan Remnant,13,PG,49,11
+4: Fan Remnant,13,Resprout,16,3
+4: Fan Remnant,13,Shrub,1,2
+4: Fan Remnant,13,Subshrub,0,0
+4: Fan Remnant,13,Tree,1,1
+4: Fan Remnant,14,PG,38,7
+4: Fan Remnant,14,Resprout,12,5
+4: Fan Remnant,14,Shrub,1,2
+4: Fan Remnant,14,Subshrub,6,0
+4: Fan Remnant,14,Tree,1,1
+4: Fan Remnant,16,PG,19,NA
+4: Fan Remnant,16,Resprout,16,NA
+4: Fan Remnant,16,Shrub,1,NA
+4: Fan Remnant,16,Subshrub,12,NA
+4: Fan Remnant,16,Tree,0,NA
+4: Fan Remnant,18,PG,20,14
+4: Fan Remnant,18,Resprout,4,2
+4: Fan Remnant,18,Shrub,17,17
+4: Fan Remnant,18,Subshrub,1,2
+4: Fan Remnant,18,Tree,0,0
+5: Mesic Loamy Plains,8,PG,84,22
+5: Mesic Loamy Plains,8,Resprout,0,0
+5: Mesic Loamy Plains,8,Shrub,19,1
+5: Mesic Loamy Plains,8,Subshrub,0,0
+5: Mesic Loamy Plains,8,Tree,0,0
+5: Mesic Loamy Plains,9,PG,63,14
+5: Mesic Loamy Plains,9,Resprout,1,1
+5: Mesic Loamy Plains,9,Shrub,3,3
+5: Mesic Loamy Plains,9,Subshrub,0,0
+5: Mesic Loamy Plains,9,Tree,0,0
+5: Mesic Loamy Plains,10,PG,37,4
+5: Mesic Loamy Plains,10,Resprout,3,3
+5: Mesic Loamy Plains,10,Shrub,7,11
+5: Mesic Loamy Plains,10,Subshrub,0,1
+5: Mesic Loamy Plains,10,Tree,0,1
+5: Mesic Loamy Plains,11,PG,34,10
+5: Mesic Loamy Plains,11,Resprout,6,4
+5: Mesic Loamy Plains,11,Shrub,3,4
+5: Mesic Loamy Plains,11,Subshrub,2,3
+5: Mesic Loamy Plains,11,Tree,0,0
+5: Mesic Loamy Plains,13,PG,61,0
+5: Mesic Loamy Plains,13,Resprout,10,14
+5: Mesic Loamy Plains,13,Shrub,5,8
+5: Mesic Loamy Plains,13,Subshrub,0,0
+5: Mesic Loamy Plains,13,Tree,0,0
+5: Mesic Loamy Plains,15,PG,31,5
+5: Mesic Loamy Plains,15,Resprout,4,2
+5: Mesic Loamy Plains,15,Shrub,6,6
+5: Mesic Loamy Plains,15,Subshrub,0,0
+5: Mesic Loamy Plains,15,Tree,0,0
+5: Mesic Loamy Plains,16,PG,13,NA
+5: Mesic Loamy Plains,16,Resprout,2,NA
+5: Mesic Loamy Plains,16,Shrub,2,NA
+5: Mesic Loamy Plains,16,Subshrub,13,NA
+5: Mesic Loamy Plains,16,Tree,0,NA
+6: Frigid Loamy Plains,8,PG,57,3
+6: Frigid Loamy Plains,8,Resprout,4,4
+6: Frigid Loamy Plains,8,Shrub,5,5
+6: Frigid Loamy Plains,8,Subshrub,0,0
+6: Frigid Loamy Plains,8,Tree,0,0
+6: Frigid Loamy Plains,9,PG,58,NA
+6: Frigid Loamy Plains,9,Resprout,0,NA
+6: Frigid Loamy Plains,9,Shrub,15,NA
+6: Frigid Loamy Plains,9,Subshrub,0,NA
+6: Frigid Loamy Plains,9,Tree,0,NA
+6: Frigid Loamy Plains,10,PG,39,NA
+6: Frigid Loamy Plains,10,Resprout,1,NA
+6: Frigid Loamy Plains,10,Shrub,1,NA
+6: Frigid Loamy Plains,10,Subshrub,0,NA
+6: Frigid Loamy Plains,10,Tree,0,NA
+6: Frigid Loamy Plains,11,PG,28,10
+6: Frigid Loamy Plains,11,Resprout,0,0
+6: Frigid Loamy Plains,11,Shrub,2,3
+6: Frigid Loamy Plains,11,Subshrub,0,1
+6: Frigid Loamy Plains,11,Tree,0,0
+6: Frigid Loamy Plains,14,PG,33,8
+6: Frigid Loamy Plains,14,Resprout,15,3
+6: Frigid Loamy Plains,14,Shrub,14,4
+6: Frigid Loamy Plains,14,Subshrub,0,0
+6: Frigid Loamy Plains,14,Tree,0,0
+6: Frigid Loamy Plains,15,PG,25,NA
+6: Frigid Loamy Plains,15,Resprout,2,NA
+6: Frigid Loamy Plains,15,Shrub,3,NA
+6: Frigid Loamy Plains,15,Subshrub,0,NA
+6: Frigid Loamy Plains,15,Tree,0,NA
+6: Frigid Loamy Plains,16,PG,28,18
+6: Frigid Loamy Plains,16,Resprout,5,5
+6: Frigid Loamy Plains,16,Shrub,10,7
+6: Frigid Loamy Plains,16,Subshrub,0,0
+6: Frigid Loamy Plains,16,Tree,0,0
+7: Alluvial Fan,2,PG,10,10
+7: Alluvial Fan,2,Resprout,1,1
+7: Alluvial Fan,2,Shrub,31,14
+7: Alluvial Fan,2,Subshrub,0,0
+7: Alluvial Fan,2,Tree,12,13
+7: Alluvial Fan,3,PG,10,NA
+7: Alluvial Fan,3,Resprout,1,NA
+7: Alluvial Fan,3,Shrub,30,NA
+7: Alluvial Fan,3,Subshrub,0,NA
+7: Alluvial Fan,3,Tree,2,NA
+7: Alluvial Fan,7,PG,19,9
+7: Alluvial Fan,7,Resprout,0,0
+7: Alluvial Fan,7,Shrub,0,0
+7: Alluvial Fan,7,Subshrub,0,0
+7: Alluvial Fan,7,Tree,18,25
+7: Alluvial Fan,11,PG,16,NA
+7: Alluvial Fan,11,Resprout,1,NA
+7: Alluvial Fan,11,Shrub,1,NA
+7: Alluvial Fan,11,Subshrub,0,NA
+7: Alluvial Fan,11,Tree,0,NA
+7: Alluvial Fan,14,PG,44,11
+7: Alluvial Fan,14,Resprout,4,2
+7: Alluvial Fan,14,Shrub,4,3
+7: Alluvial Fan,14,Subshrub,0,0
+7: Alluvial Fan,14,Tree,0,0
+8: Shallow Footslopes,6,PG,9,NA
+8: Shallow Footslopes,6,Resprout,0,NA
+8: Shallow Footslopes,6,Shrub,0,NA
+8: Shallow Footslopes,6,Subshrub,0,NA
+8: Shallow Footslopes,6,Tree,37,NA
+8: Shallow Footslopes,7,PG,15,8
+8: Shallow Footslopes,7,Resprout,0,0
+8: Shallow Footslopes,7,Shrub,0,0
+8: Shallow Footslopes,7,Subshrub,0,0
+8: Shallow Footslopes,7,Tree,28,15
+8: Shallow Footslopes,14,PG,31,NA
+8: Shallow Footslopes,14,Resprout,11,NA
+8: Shallow Footslopes,14,Shrub,0,NA
+8: Shallow Footslopes,14,Subshrub,4,NA
+8: Shallow Footslopes,14,Tree,3,NA
+8: Shallow Footslopes,15,PG,35,NA
+8: Shallow Footslopes,15,Resprout,1,NA
+8: Shallow Footslopes,15,Shrub,7,NA
+8: Shallow Footslopes,15,Subshrub,8,NA
+8: Shallow Footslopes,15,Tree,0,NA
+8: Shallow Footslopes,19,PG,44,6
+8: Shallow Footslopes,19,Resprout,2,2
+8: Shallow Footslopes,19,Shrub,3,5
+8: Shallow Footslopes,19,Subshrub,0,0
+8: Shallow Footslopes,19,Tree,4,4
+9: Deep Footslopes,1,PG,39,NA
+9: Deep Footslopes,1,Resprout,2,NA
+9: Deep Footslopes,1,Shrub,25,NA
+9: Deep Footslopes,1,Subshrub,0,NA
+9: Deep Footslopes,1,Tree,0,NA
+9: Deep Footslopes,2,PG,18,10
+9: Deep Footslopes,2,Resprout,2,3
+9: Deep Footslopes,2,Shrub,29,3
+9: Deep Footslopes,2,Subshrub,0,0
+9: Deep Footslopes,2,Tree,11,9
+9: Deep Footslopes,6,PG,5,4
+9: Deep Footslopes,6,Resprout,0,0
+9: Deep Footslopes,6,Shrub,2,3
+9: Deep Footslopes,6,Subshrub,0,0
+9: Deep Footslopes,6,Tree,52,8
+9: Deep Footslopes,8,PG,71,5
+9: Deep Footslopes,8,Resprout,4,1
+9: Deep Footslopes,8,Shrub,16,9
+9: Deep Footslopes,8,Subshrub,0,0
+9: Deep Footslopes,8,Tree,0,0
+9: Deep Footslopes,10,PG,31,NA
+9: Deep Footslopes,10,Resprout,6,NA
+9: Deep Footslopes,10,Shrub,23,NA
+9: Deep Footslopes,10,Subshrub,1,NA
+9: Deep Footslopes,10,Tree,0,NA
+9: Deep Footslopes,19,PG,35,NA
+9: Deep Footslopes,19,Resprout,27,NA
+9: Deep Footslopes,19,Shrub,1,NA
+9: Deep Footslopes,19,Subshrub,0,NA
+9: Deep Footslopes,19,Tree,0,NA
