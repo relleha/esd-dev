@@ -540,3 +540,27 @@ site5 <- sites.assigned.1030 %>%
   filter(SiteGroup == "5: Mesic Loamy Plains") %>%
   group_by(Cluster, TreatCat) %>%
   summarise(Count = n())
+
+
+
+
+# STM building 
+site2lowprecip <- site2 %>%
+  select(PrimaryKey, PlotID, Year, AvgPrecip, Cluster, TreatCat, TreatType, TreatDate, TimeSince) %>%
+  filter(AvgPrecip < 320) %>%
+  arrange(Cluster, TreatCat)
+
+site2highprecip <- site2 %>%
+  select(PrimaryKey, PlotID, Year, AvgPrecip, Cluster, TreatCat, TreatType, TreatDate, TimeSince) %>%
+  filter(AvgPrecip > 315) %>%
+  arrange(Cluster, TreatCat)
+
+site5 <- sites.assigned.1030 %>%
+  filter(SiteGroup == "5: Mesic Loamy Plains") %>%
+  select(PrimaryKey, PlotID, Year, AvgPrecip, Cluster, TreatCat, TreatType, TreatDate, TimeSince) %>%
+  arrange(Cluster, TreatCat)
+
+site3 <- sites.assigned.1030 %>%
+  filter(SiteGroup == "3: Frigid Alkaline Plains") %>%
+  select(PrimaryKey, PlotID, Year, AvgPrecip, Cluster, TreatCat, TreatType, TreatDate, TimeSince) %>%
+  arrange(Cluster, TreatCat)
