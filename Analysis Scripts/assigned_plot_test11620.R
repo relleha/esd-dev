@@ -14,9 +14,9 @@ sites.assigned.1030 <- read.csv("sites.assigned.1030.csv")
 sites.assigned.1030 <- select(sites.assigned.1030, -X)
 str(sites.assigned.1030$SiteGroup)
 
-table(sites.assigned.1030$Cluster)
+table(sites.assigned.1030$SiteGroup)
 
-sites.assigned.1030$SiteGroup <- factor(sites.assigned.1030$SiteGroup, levels = c("1: Gorge Rim, 36", "2: Mesic Alkaline Plains",
+sites.assigned.1030$SiteGroup <- factor(sites.assigned.1030$SiteGroup, levels = c("1: Gorge Rim", "2: Mesic Alkaline Plains",
                                                                                 "3: Frigid Alkaline Plains", "4: Fan Remnant",
                                                                                 "5: Mesic Loamy Plains", "6: Frigid Loamy Plains",
                                                                                 "7: Alluvial Fan", "8: Shallow Footslopes",
@@ -315,22 +315,22 @@ treated <- mutate(treated, TreatName = ifelse(TreatCat == "C", "Chemical",
 treated <- mutate(treated, ClustName = ifelse(Cluster == 3, "3: Big sagebrush/bare soil",
                                               ifelse(Cluster == 6, "6: Pinon forest",
                                                      ifelse(Cluster == 7, "7: Mixed forest",
-                                                            ifelse(Cluster == 8, "8: Western wheat/C4 bunchgrass/big sagebrush",
+                                                            ifelse(Cluster == 8, "8: Western wheat/C4 bunchgrass",
                                                                    ifelse(Cluster == 9, "9: Western wheat/big sagebrush",
                                                                           ifelse(Cluster == 10, "10: Western wheat/bare soil",
-                                                                                 ifelse(Cluster == 11, "11: Invaded grassland",
+                                                                                 ifelse(Cluster == 11, "11: Invaded grassland/large gaps",
                                                                                         ifelse(Cluster == 13, "13: Perennial bunchgrass",
                                                                                                ifelse(Cluster == 14, "14: Perennial bunchgrass/subshrub",
                                                                                                       ifelse(Cluster == 15, "15: Invaded bunchgrass", 
-                                                                                                             ifelse(Cluster == 16, "16: Grass/shrub/subshrub/large gaps", "21: Post-fire"))))))))))))
+                                                                                                             ifelse(Cluster == 16, "16: Grass/shrub/subshrub/large gaps", "19: Perennial grass/shrub/post-fire"))))))))))))
 
 table(treated$ClustName)
 
 treated$ClustName <- factor(treated$ClustName, levels = c("3: Big sagebrush/bare soil", "6: Pinon forest", "7: Mixed forest",
-                                                          "8: Western wheat/C4 bunchgrass/big sagebrush", "9: Western wheat/big sagebrush",
-                                                          "10: Western wheat/bare soil", "11: Invaded grassland", "13: Perennial bunchgrass", 
+                                                          "8: Western wheat/C4 bunchgrass", "9: Western wheat/big sagebrush",
+                                                          "10: Western wheat/bare soil", "11: Invaded grassland/large gaps", "13: Perennial bunchgrass", 
                                                           "14: Perennial bunchgrass/subshrub", "15: Invaded bunchgrass", "16: Grass/shrub/subshrub/large gaps",
-                                                          "21: Post-fire"))
+                                                          "19: Perennial grass/shrub/post-fire"))
 treat.count <- treated %>%
   group_by(TreatName, SiteGroup, ClustName) %>%
   summarize(Count = n())
@@ -377,6 +377,34 @@ fire.sum <- fire %>%
             MG = mean(Gap2),
             SDG = sd(Gap2))
 
+treat.sums <- treated %>%
+  group_by(TreatName) %>%
+  summarise(MPG = mean(PG),
+            SDPG = sd(PG),
+            MSh = mean(Shrub),
+            SDSh = sd(Shrub),
+            MTr = mean(Tree),
+            SDTr = sd(Tree),
+            MRes = mean(Resprout),
+            SDRes = sd(Resprout),
+            MSub = mean(Subshrub),
+            SDSub = sd(Subshrub),
+            MNox = mean(Nox),
+            SDNox = sd(Nox),
+            MBS = mean(S),
+            SDBS = sd(S),
+            MG = mean(Gap2),
+            SDG = sd(Gap2),
+            ML = mean(L),
+            SDL = sd(L),
+            MWL = mean(WL),
+            SDWL = sd(WL),
+            MTL = mean(TL),
+            SDTL = sd(TL))
+# Make long
+treat.sums.long.broad <- treat.sums %>%
+  gather(Ind, Value, 2:23)
+write.csv(treat.sums.long.broad, "treat.sums.long.broad.csv")
 # How many treatments have invasive species?
 temp <- filter(treated, Nox > 0.00)
 
@@ -442,11 +470,11 @@ ggplot(treat.count.sites, aes(fill = ClustName, x = TreatName, y = Count)) + geo
                                "royalblue4", "royalblue3",
                                "steelblue2", "lightskyblue1",
                                "firebrick1"))  +
-  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", 
+  labs(x = "Treatment Type", y = "Proportion of Treatment", 
        fill = "Vegetation Cluster") +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
-        axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
-        legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12)) +
+  theme(axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
+        legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12),
+        strip.text.x = element_text(size = 11)) +
   theme(axis.text.x = element_text(angle = 90)) +
   facet_wrap(~ SiteGroup)
 

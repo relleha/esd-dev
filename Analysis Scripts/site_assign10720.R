@@ -340,3 +340,10 @@ sites.assigned.1030 <- mutate(sites.assigned.1030, Cluster = ifelse(Cluster == 5
 sites.assigned.1030 <- select(sites.assigned.1030, -198)
 
 write.csv(sites.assigned.1030, "sites.assigned.1030.csv")
+
+
+# Update site name for concept 1
+sites.assigned.1030$SiteGroup <- as.character(sites.assigned.1030$SiteGroup)
+sites.assigned.1030 <- mutate(sites.assigned.1030, SiteGroup = ifelse(SiteGroup == "1: Gorge Rim, 36", "1: Gorge Rim", SiteGroup))
+table(sites.assigned.1030$SiteGroup)                                                                  
+sites.assigned.1030$SiteGroup <- as.factor(sites.assigned.1030$SiteGroup)
