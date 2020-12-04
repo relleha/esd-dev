@@ -2,7 +2,7 @@
 # 11/24/20
 
 # Setwd
-setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
+setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 # Load packages
 library(tidyverse)
 
@@ -33,14 +33,6 @@ sites.assigned %>%
   scale_fill_manual(values = c("darkgreen", "goldenrod2", "darkslateblue", "darkslategray3")) +
   geom_jitter()
 
-# Separate by abiotic values and see how well they separate
-sites.assigned <- sites.assigned %>%
-  mutate(MLRAGroup = ifelse(Elevation > 2275 & AvgPrecip > 299, 1,
-                            ifelse(Elevation < 2444 & AvgPrecip > 291 & AvgPrecip < 351, 2,
-                                   ifelse(Elevation > 2267 & Elevation < 2521 & AvgPrecip < 357, 3, NA))))
-table(sites.assigned$MLRAGroup)
-
-
 # CART on MLRAs
 library(rpart)
 library(rpart.plot)
@@ -53,7 +45,35 @@ temp$HZUpperMaxEff <- as.numeric(temp$HZUpperMaxEff)
 temp$TempMin <- as.numeric(temp$TempMin)
 tree <- rpart(MLRAGroup ~ ., 
               data = temp,
+              method = "class", minbucket = 20)
+
+rpart.plot(tree, cex = 0.7, extra  = 0)
+rpart.rules(tree, clip.facs  = TRUE)
+# This produces kind of a nice tree? On PH twice, and temp min. Each group is a terminal node. 
+
+
+# Separate by abiotic values and see how well they separate
+flat36 <- filter(sites.assigned, MLRAGroup == "36 Flat")
+cones36 <- filter(sites.assigned, MLRAGroup == "36 Cones")
+flat51 <- filter(sites.assigned, MLRAGroup == "51 Flat")
+flat48 <- filter(sites.assigned, MLRAGroup == "48 Flat")
+table(flat36$Cluster)
+table(cones36$Cluster)
+table(flat51$Cluster)
+table(flat48$Cluster)
+
+names(flat36)
+flat36tree <- select(flat36, Cluster, Slope, Northness, Eastness, SurfaceFrags, MaxEff,
+                     HZUpperMaxEff, Depth, R, PSC)
+flat36tree$Cluster <- as.factor(flat36tree$Cluster)
+tree <- rpart(Cluster ~ ., 
+              data = flat36tree,
               method = "class")
 
 rpart.plot(tree, cex = 0.7, extra  = 0)
 rpart.rules(tree, clip.facs  = TRUE)
+
+write.csv(flat36, "flat36.csv")
+write.csv(flat51, "flat51.csv")
+write.csv(flat48, "flat48.csv")
+write.csv(cones36, "cones36.csv")
