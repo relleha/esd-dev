@@ -7,7 +7,7 @@ setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 library(tidyverse)
 
 # Read in data
-sites.assigned.1030 <- read.csv("sites.assigned.1030.csv")
+sites.assigned.1030 <- read.csv("sites.assigned.12320.csv")
 sites.assigned.1030 <- select(sites.assigned.1030, -X)
 
 
@@ -77,3 +77,58 @@ write.csv(flat36, "flat36.csv")
 write.csv(flat51, "flat51.csv")
 write.csv(flat48, "flat48.csv")
 write.csv(cones36, "cones36.csv")
+
+# PSCn isn't working for 36 flat
+table(cones36$PSCn)
+table(flat36$PSCn)
+
+# Stack graph of clusters by pscn
+clusters.pscs <- flat36 %>%
+  group_by(Cluster, PSCn) %>%
+  summarise(Count = n())
+
+clusters.pscs$Cluster <- as.factor(clusters.pscs$Cluster)
+
+ggplot(clusters.pscs, aes(fill = Cluster, y = Count, x = PSCn)) +
+  geom_bar(position = "stack", stat = 'identity') + 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", "indianred4", 
+                               "indianred3", 
+                             "palevioletred1", "pink1", "royalblue4", "royalblue3",
+                             "steelblue2", "lightskyblue1"))
+# Sort of shows western wheatgrass dominated sites primarily on fine and loamy soils
+# Sagebrush on all
+# Bunchgrasses all but sandy shallow and sandy skeletal
+clusters.pscs <- flat51 %>%
+  group_by(Cluster, PSCn) %>%
+  summarise(Count = n())
+clusters.pscs$Cluster <- as.factor(clusters.pscs$Cluster)
+ggplot(clusters.pscs, aes(fill = Cluster, y = Count, x = PSCn)) +
+  geom_bar(position = "stack", stat = 'identity') + 
+  scale_fill_manual(values = c("plum4",
+                               "plum3", "indianred4", "indianred3", 
+                               "palevioletred1", "pink1","royalblue4", "royalblue3",
+                               "steelblue2", "lightskyblue1",
+                               "black"))
+# Not much pattern for flat51
+
+clusters.pscs <- flat48 %>%
+  group_by(Cluster, PSCn) %>%
+  summarise(Count = n())
+clusters.pscs$Cluster <- as.factor(clusters.pscs$Cluster)
+ggplot(clusters.pscs, aes(fill = Cluster, y = Count, x = PSCn)) +
+  geom_bar(position = "stack", stat = 'identity') + 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1","indianred4", 
+                               "palevioletred1", "snow4", "royalblue4", "royalblue3",
+                               "lightskyblue1","gray"))
+# Not much pattern
+
+clusters.pscs <- cones36 %>%
+  group_by(Cluster, PSCn) %>%
+  summarise(Count = n())
+clusters.pscs$Cluster <- as.factor(clusters.pscs$Cluster)
+ggplot(clusters.pscs, aes(fill = Cluster, y = Count, x = PSCn)) +
+  geom_bar(position = "stack", stat = 'identity') + 
+  scale_fill_manual(values = c("darkseagreen4", "darkseagreen3", "darkseagreen1", 
+                               "tan4", "tan3", "indianred4",
+                               "palevioletred1", "pink1", "royalblue3",
+                               "steelblue2", "goldenrod3", "darkorange1"))

@@ -84,3 +84,45 @@ sites.assigned <- left_join(sites.assigned, PSCn)
 # Writecsv
 write.csv(sites.assigned, "sites.assigned.12320.csv")
 
+
+# What if I mimic my original methods with the above refined groups?
+# Calculate horizon thickness
+particle.size.calc <- mutate(particle.size.calc, HorizonThickness = HorizonDepthLower - HorizonDepthUpper)
+
+# Multiply clay, sand, rock by horizon thickness
+particle.size.calc <- mutate(particle.size.calc, ClayMult = PercentClay * HorizonThickness,
+                             SandMult = SandEst * HorizonThickness,
+                             FragMult = TotalFragments * HorizonThickness)
+
+# Sum these values
+particle.size.calc <- particle.size.calc %>%
+  mutate(WeightedClay = (ClayMult)/HorizonThickness,
+         WeightedSand = (SandMult)/HorizonThickness,
+         WeightedFrags = (FragMult)/HorizonThickness) 
+
+
+
+
+
+shals <- particle.size.calc %>%
+  filter(Depth < 30)
+shals <- shals %>%
+  
+  
+  
+  
+  mutate(PSC = ifelse(Depth < 36 & TotalFragments < 35 & PercentClay < 35, "loamy",
+                      ifelse(Depth < 36 & PercentClay > 35, "clayey",
+                             ifelse(TotalFragments > 35 & Texture == "COS" | TotalFragments > 35 & Texture == "S" | TotalFragments > 35 & Texture == "LCOS" | TotalFragments > 35 & Texture == "LS" | TotalFragments > 35 & Texture == "LFS", "sandy-skeletal",
+                                    ifelse(TotalFragments > 35 & PercentClay < 35, "loamy-skeletal",
+                                           ifelse(TotalFragments > 35 & PercentClay > 34, "clayey-skeletal",
+                                                  ifelse(TotalFragments < 36 & Texture == "COS" | TotalFragments < 36 & Texture == "S" | TotalFragments < 36 & Texture == "LCOS" | TotalFragments < 36 & Texture == "LS" | TotalFragments < 36 & Texture == "LFS", "sandy",
+                                                         ifelse(GR_Vol > 14 & PercentClay < 18, "coarse-loamy",
+                                                                ifelse(GR_Vol > 14 & PercentClay > 17 & PercentClay < 36, "fine-loamy",
+                                                                       ifelse(GR_Vol < 15 & PercentClay < 18, "coarse-silty",
+                                                                              ifelse(GR_Vol < 15 & PercentClay > 17 & PercentClay < 36, "fine-silty",
+                                                                                     ifelse(PercentClay > 35 & PercentClay < 61, "fine",
+                                                                                            ifelse(PercentClay > 60, "very-fine", "NA")))))))))))))
+
+
+
