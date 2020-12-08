@@ -1,8 +1,10 @@
 # Building tables of functional indicators with Terradactyl
-# Uses dsn defined by definestudyarea_R
+# Uses dsn defined by definestudyarea.R
 
-setwd("C:\\Users\\aheller\\Desktop\\ESDs\\R\\riogrande-esds\\Working Tables")
+# Set working directory
+setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 
+# Load packages
 library(terradactyl)
 library(tidyverse)
 library(sf)
@@ -16,7 +18,7 @@ tdat.lengths <- gap.tdat %>%
   distinct()
 
 
-
+# Build gap classes
 gap.tdat <- gap.tdat %>%
   select(LineKey, PrimaryKey, Gap) %>%
   mutate(Class = ifelse(Gap > 0 & Gap < 25, 1,
@@ -46,6 +48,7 @@ lmf.lengths <- gap.lmf %>%
   mutate(LineLengthAmount = (LineLengthAmount * 100)) %>%
   distinct()
 
+# Build classes
 gap.lmf <- gap.lmf %>%
   select(LineKey, PrimaryKey, Gap) %>%
   mutate(Class = ifelse(Gap > 0 & Gap < 25, 1,
@@ -68,7 +71,7 @@ lmf.gap.sums <- gap.lmf %>%
 gap.sums <- rbind(gap.sums, lmf.gap.sums)
 
 
-# Alternate gap, with gaps > 100
+# Find gaps greater than 100 cm
 gap.100.tdat <- gap.tdat %>%
   select(LineKey, PrimaryKey, Gap) %>%
   mutate(Class = ifelse(Gap > 0 & Gap < 101, 1, 2)) %>%
@@ -102,7 +105,7 @@ gap.sums <- rbind(gap.sums, lmf.gap.sums)
 
 
 
-# Bring in AIM heights
+# Bring in AIM vegetation heights
 tdat.height <- gather_height_terradat(source.dsn)
 str(tdat.height)
 # Subset to study area
@@ -119,7 +122,9 @@ tdat.height.means <- tdat.height %>%
   na.omit() %>%
   group_by(PrimaryKey, Group) %>%
   summarise(Mean = mean(Height))
+# Check values
 unique(tdat.height.means$PrimaryKey)
+# Write to csv
 write.csv(tdat.height.means, "tdat.height.means.csv")
 
 # Bring in LMF heights
@@ -133,7 +138,9 @@ lmf.height.means <- lmf.height %>%
   na.omit() %>%
   group_by(PrimaryKey, Group) %>%
   summarise(Mean = mean(Height)) 
+# Check values
 unique(lmf.height.means$PrimaryKey)
+# Write to csv
 write.csv(lmf.height.means, "lmf.height.means.csv")
 
 # Join LMF and tdat heights
@@ -148,7 +155,7 @@ mean.heights.wide <- mutate_if(mean.heights.wide, is.numeric, ~replace(., is.na(
 
 
 
-# Alternative height schema, with woody/herb (not functional group)
+# Alternative height schema, with woody and herbaceous categories rather than functional group
 tdat.height <- gather_height_terradat(source.dsn)
 str(tdat.height)
 # Subset to study area
@@ -166,9 +173,7 @@ tdat.height.means.wh <- tdat.height %>%
   group_by(PrimaryKey, type) %>%
   summarise(Mean = mean(Height))
 unique(tdat.height.means$PrimaryKey)
-
-
-# Bring in LMF heights
+# Bring in LMF heights (W/H categories)
 lmf.height <- gather_height_lmf(source.dsn, file_type = "gdb")
 str(lmf.height)
 lmf.height <- subset(lmf.height, lmf.height$PrimaryKey %in% lmf.study.PK$PrimaryKey)
@@ -180,10 +185,12 @@ lmf.height.means.wh <- lmf.height %>%
   summarise(Mean = mean(Height)) 
 unique(lmf.height.means$PrimaryKey)
 
-# Join LMF and tdat heights
+# Join LMF and AIM heights
 mean.heights.wh <- rbind(lmf.height.means.wh, tdat.height.means.wh)
+# Write to csv
 write.csv(mean.heights.wh, "mean.heights.wh.csv")
-# Spread
+
+# Convert to wide table
 mean.heights.wh.wide <- mean.heights.wh %>%
   spread(type, Mean, drop = TRUE) 
 
@@ -191,18 +198,16 @@ mean.heights.wh.wide <- mean.heights.wh %>%
 str(mean.heights.wh.wide)
 mean.heights.wh.wide <- mutate_if(mean.heights.wh.wide, is.numeric, ~replace(., is.na(.), 0))
 
+# Collapse values
 mean.heights.wh.wide <- mean.heights.wh.wide %>%
   group_by(PrimaryKey) %>%
   fill(herbaceous, woody) %>%
   fill(herbaceous, woody, .direction = 'up') %>%
   distinct 
-
 mean.heights.wh.wide <- select(mean.heights.wh.wide, -X)
 
 
-
-
-# Gather soil stability
+# Gather soil stability from AIM plots
 tdat.soilstab <- gather_soil_stability_terradat(source.dsn)
 str(tdat.soilstab)
 tdat.soilstab <- subset(tdat.soilstab, tdat.soilstab$PrimaryKey %in% tdat.study.PK$PrimaryKey)
@@ -212,7 +217,7 @@ tdat.ss.means <- tdat.soilstab %>%
   mutate(Cover = ifelse(Veg == "NC", "N", "Y")) %>%
   group_by(PrimaryKey, Cover) %>%
   summarise(Mean = mean(Rating))
-
+# Gather soil stability from LMF plots
 lmf.soilstab <- gather_soil_stability_lmf(source.dsn, file_type = "gdb")
 str(lmf.soilstab)
 lmf.soilstab <- subset(lmf.soilstab, lmf.soilstab$PrimaryKey %in% lmf.study.PK$PrimaryKey)
@@ -222,7 +227,7 @@ lmf.ss.means <- lmf.soilstab %>%
   mutate(Cover = ifelse(Veg == "NC", "N", "Y")) %>%
   group_by(PrimaryKey, Cover) %>%
   summarise(Mean = mean(Rating))
-
+# Vertical join on lmf/aim soil stabilities
 ss.means <- rbind(lmf.ss.means, tdat.ss.means)
 unique(ss.means$PrimaryKey)
 
@@ -236,9 +241,6 @@ lpi.betweenplant <- lpi.betweenplant %>%
   summarise(Mean = mean(percent))
 unique(lpi.betweenplant$PrimaryKey)
 
-
-
-
 # Join all functional indicators
 lpi.betweenplant.w <- spread(lpi.betweenplant, indicator, Mean)
 lpi.betweenplant.w <- mutate(lpi.betweenplant.w, L = HL + L)  
@@ -247,17 +249,18 @@ lpi.betweenplant.w <- mutate(lpi.betweenplant.w, R = R + RF)
 lpi.betweenplant.w <- mutate(lpi.betweenplant.w, TL = L + WL + OM)
 lpi.betweenplant.w <- select(lpi.betweenplant.w, -HL, -EL, -NL, -CY, -M, -LC, -NL, -OM, -RF)
 
-
+# Create wide soil stability table
 ss.wide <- spread(ss.means, Cover, Mean) %>%
   select(SS_NC = N, SS_C = Y) %>%
   mutate(SS_T = (SS_NC + SS_C)/2) 
 
-
+# Reformat height table 
 mean.heights <- mean.heights %>%
   mutate(Height = "height") %>%
   unite(Height_cm, type, Height, sep = "_") 
 mean.heights <- spread(mean.heights, Height_cm, Mean)
 
+# Reformat gap table
 gap.w <- spread(gap.sums, Class, PlotPercent)
 gap.w <- gap.w %>%
   ungroup() %>%
@@ -265,7 +268,7 @@ gap.w <- gap.w %>%
   select(PrimaryKey, Gap1 = 2, Gap2 = 3)
 
 
-
+# Join all functional indicators in single table
 func.inds <- lpi.betweenplant.w %>%
   left_join(gap.w, by = "PrimaryKey") %>%
   left_join(ss.wide) %>%

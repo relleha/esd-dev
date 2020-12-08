@@ -3,7 +3,8 @@
 # Set working directory
 setwd("C:\\Users\\aheller\\Desktop\\ESDs\\R\\riogrande-esds\\Working Tables")
 
-# Assumes study area has been defined with terradactyl
+# Assumes study area has been defined (definestudyarea.R)
+# Relies on some lists created in definestudyarea.R
 
 # Load packages
 library(sf)
@@ -41,7 +42,7 @@ lmf.plotinfotbl.study <- select(lmf.plotinfotbl.study, "PrimaryKey", "STATE", "C
 
 
 # Transform states and counties from code to standard abbreviation or name
-# Cross reference with a spatial layer to determine what codes LMF is using for states and counties
+# Cross reference with a spatial layer in GIS map to determine what codes LMF is using for states and counties
 unique(lmf.plotinfotbl.study$STATE, incomparables=FALSE)
 lmf.plotinfotbl.study$STATE <- ifelse(lmf.plotinfotbl.study$STATE %in% c(35), "NM", "CO")
 
@@ -111,7 +112,7 @@ lmf.plotinfotbl.study <- lmf.plotinfotbl.study %>%
          Elevation)
 
 
-# Add precip table (calculated in arcmap)
+# Add precip table (csv calculated in arcGIS from PRISM raster)
 lmf.precip <- read.csv("lmf_precip.csv")
 lmf.plotinfotbl.study <- merge(lmf.plotinfotbl.study, lmf.precip)
 
@@ -143,16 +144,16 @@ tdat.plotinfotbl.study$MLRA <- ifelse(tdat.plotinfotbl.study$MLRA %in% c(NA), 51
 # Join lmf and tdat tables vertically 
 site.data.table <- rbind(tdat.plotinfotbl.study, lmf.plotinfotbl.study)
 
-# Load in PDIR (calculated in ArcMap)
+# Load in PDIR (csv calculated in ArcMap)
 pdir.study <- read.csv("PDIR_73119.csv")
 site.data.table <- left_join(site.data.table, pdir.study)
 
-# Load in min temps (calculated in arcmap)
+# Load in min temps (calculated in arcmap from USGS Geospatial Gateway raster)
 mintemps <- read.csv("mintemps.csv")
 
 site.data.table <- left_join(site.data.table, mintemps)
 
-# Manually edit values as needed
+# Find missing data and add manually as needed
 site.data.table[351, "Aspect"] <- 169
 site.data.table[356, "Aspect"] <- 118
 site.data.table[124, "AvgPrecip"] <- 282
@@ -160,5 +161,5 @@ site.data.table[167, "AvgPrecip"] <- 235
 site.data.table[406, "Aspect"] <- 194
 site.data.table[406, "Slope_Shape"] <- "LL"
 
-# Write to table
+# Write to csv
 write.csv (site.data.table, "site.data.table.csv")

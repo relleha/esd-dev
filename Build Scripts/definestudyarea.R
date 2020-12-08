@@ -2,13 +2,11 @@
 # 07/01/2019
 
 # Set working directory
-setwd("C:\\Users\\aheller\\Desktop\\ESDs\\R\\riogrande-esds\\Working Tables")
+setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 
+# Install/load
 library(devtools)
-devtools::install_github("smccord/terradactyl")
-devtools::install_github("nstauffer/dima.tools")
-
-# Load packages
+devtools::install_github("nstauffer/terradactyl")
 library(tidyverse)
 library(sf)
 library(terradactyl)
@@ -25,7 +23,7 @@ study.area <- sf::st_read(study.area.dsn)
 plot(study.area)
 
 # Read in all plots from TerrADat
-# Because that data is being pulled from a .gdb with multiple layers, we need to specify the layer we want
+# Because that data is being pulled from a .gdb with multiple layers, the desired layer must be specified
 tdat.plots <- sf::st_read(dsn = source.dsn, layer = "tblPlots")
 save(tdat.plots, file = "tdat.plots.Rdata")
 
@@ -38,7 +36,7 @@ tdat.study.plots <- sf::st_intersection(study.area, tdat.plots)
 # Map the clipped plots
 plot(tdat.study.plots, max.plot=1)
 
-# Check that the number of plots subsetted matches what you expect
+# Check that the number of plots in subset matches what is expected
 length(unique(tdat.study.plots$PrimaryKey))
 
 # Gather AIM LPI Data
@@ -58,24 +56,23 @@ lmf.study.plots <- sf::st_intersection(study.area, lmf.plots)
 # Map study.plots
 plot(lmf.study.plots, max.plot=1)
 
-# Check that the number of plots subsetted matches what you expect
+# Check that the number of plots subsetted matches what is expected
 length(unique(lmf.study.plots$PrimaryKey))
 
 # Gather LMF LPI Data
 lmf.lpi.tall <- terradactyl::gather_lpi(source.dsn, file_type="gdb", source = "LMF")
 
-#### #### #### #### #### #### #### #### #### ####
+###################################################################
 
 # Merge the TerrADat and LMF tall datasets
 lpi.tall <- dplyr::full_join(tdat.lpi.tall, lmf.lpi.tall)
 
-# Get the PrimaryKeys for all LMF plots in the study area, to subset the LPI dataset
+# Get the PrimaryKeys for all LMF plots in the study area, in order to subset the LPI dataset
 lmf.study.PK <- lmf.study.plots["PrimaryKey"] 
 
 # Remove geometry variable from PrimaryKeys
 lmf.study.PK$geometry <- NULL
 save(lmf.study.PK, file="lmf.study.PK.Rdata")
-
 
 # Get the PrimaryKeys for TerrADat plots
 tdat.study.PK <- tdat.study.plots["PrimaryKey"]
@@ -89,6 +86,7 @@ study.PK <-rbind(lmf.study.PK, tdat.study.PK)
 # Subset lpi.tall to the study area via PrimaryKeys
 lpi.tall.study <- merge(lpi.tall, study.PK)
 
+# Read in species file from csv document
 species_file <- "C:\\Users\\aheller\\Desktop\\ESDs\\R\\riogrande-esds\\Working Tables\\NM_BLM_SpeciesList.csv"
 
 # QC with gather species

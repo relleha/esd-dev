@@ -1,13 +1,11 @@
 # Building the soil data table
-
-# Assumes study area has been defined with terradactyl
+setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
+# Assumes study area has been defined 
 
 library(sf)
 library(tidyverse)
-library(plyr)
 library(dplyr)
 
-#### #### #### #### #### #### #### #### #### #### 
 
 #  Read in tblSoilPitHorizons from TerrADat
 tdat.soilpithorizons <- sf::st_read(dsn = source.dsn, layer = "tblSoilPitHorizons")
@@ -15,7 +13,7 @@ tdat.soilpithorizons <- sf::st_read(dsn = source.dsn, layer = "tblSoilPitHorizon
 # Subset to study area
 tdat.soils.study <- merge(tdat.soilpithorizons, tdat.study.PK)
 
-# Check that the number of plots subsetted matches what is expected
+# Check that the number of plots matches what is expected
 length(unique(tdat.soils.study$PrimaryKey))
 
 # Clean data table to remove unneccessary variables
@@ -82,7 +80,7 @@ tdat.soils.study <- mutate(tdat.soils.study, TextureModifier = ifelse(is.na(Text
 
 
 
-#### #### #### #### #### #### #### #### #### #### #### 
+
 
 # Read in LMF soils data from SOILHORIZON table
 lmfsoilpithorizons <- sf::st_read(dsn = source.dsn, layer="SOILHORIZON")
