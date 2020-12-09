@@ -6,3 +6,4 @@ indicators.R
 foliardata.R
 soildata.R
 
+Combining scripts that use terradat into one
