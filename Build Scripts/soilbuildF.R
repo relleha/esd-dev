@@ -1,0 +1,293 @@
+# This script will pull soil data for AIM and LMF plots from the TerrADat database 
+# and also develop derivatives and covariates from the original soil data that are useful for
+# ecosystem classification
+# This script should be run after definestudyarea.R and relies on definitions established within that script
+
+# Set working directory
+# setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
+setwd("C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables")
+
+# Install/load
+library(devtools)
+library(tidyverse)
+library(sf)
+
+
+###### GATHER SOIL DATA
+#  Read in tblSoilPitHorizons from TerrADat
+tdat.soilpithorizons <- sf::st_read(dsn = source.dsn, layer = "tblSoilPitHorizons")
+# Subset to study area
+tdat.soils.study <- subset(tdat.soilpithorizons, tdat.soilpithorizons$PrimaryKey %in% tdat.study.PK$PrimaryKey) 
+# Check that the number of plots matches what is expected
+length(unique(tdat.soils.study$PrimaryKey))
+# Clean data table to remove unneccessary variables
+tdat.soils.study <- select(tdat.soils.study, PrimaryKey, HorizonDepthUpper, Texture, PercentClay = ESD_PctClay, TotalFragments = RockFragments, 
+                           Effer, HorizonDepthLower, GR_Vol = ESD_FragVolPct, CB_Vol = ESD_FragVolPct2, 
+                           ST_Vol = ESD_FragVolPct3)
+# Add horizon numbers
+horizons <- tdat.soils.study %>%
+  select(PrimaryKey, HorizonDepthUpper) %>%
+  arrange(PrimaryKey, HorizonDepthUpper)
+# Add a column of horizon numbers as proxies for horizon designations 
+horizons <- plyr::ddply(horizons, .(PrimaryKey), mutate, HorizonNumber = seq_along(HorizonDepthUpper))
+# Join with main table
+tdat.soils.study <- left_join(tdat.soils.study, horizons)
+# Look for any PercentClay values that don't fall within the bounds of the assigned texture class
+tdat.soils.study <- mutate(tdat.soils.study, ClayQC = ifelse(Texture=="COS" | Texture=="FS" | Texture=="S" | Texture=="VFS" & PercentClay < 11, "Yes",
+                                                             ifelse(Texture=="LCOS" | Texture=="LFS" | Texture=="LS" | Texture=="LVFS" & PercentClay > 9 & PercentClay < 16, "Yes",
+                                                                    ifelse(Texture=="COSL" | Texture=="FSL" | Texture=="SL" | Texture=="VFSL" & PercentClay > 14 & PercentClay < 21, "Yes",
+                                                                           ifelse(Texture=="SCL" & PercentClay > 19 & PercentClay < 36, "Yes",
+                                                                                  ifelse(Texture=="SC" & PercentClay > 34 & PercentClay < 56, "Yes",  
+                                                                                         ifelse(Texture=="L" & PercentClay > 6 & PercentClay < 29, "Yes",
+                                                                                                ifelse(Texture=="CL" | Texture=="SICL" & PercentClay > 26 & PercentClay < 41, "Yes",
+                                                                                                       ifelse(Texture=="SIL" & PercentClay < 29, "Yes",
+                                                                                                              ifelse(Texture=="C" & PercentClay > 39 & PercentClay < 100, "Yes", 
+                                                                                                                     ifelse(Texture=="SI" & PercentClay < 13, "Yes",
+                                                                                                                            ifelse(Texture=="SIC" & PercentClay > 39 & PercentClay < 61, "Yes", "No"))))))))))))
+# Replace incorrect PercentClay with NA
+# These horizons will have a ClayEst (estimate) instead of PercentClay, calculated from the midpoint of the assigned texture class
+tdat.soils.study$PercentClay <- ifelse(tdat.soils.study$ClayQC %in% c('No', NA), NA, tdat.soils.study$PercentClay)
+# Remove QC column from tdat.soils.study
+tdat.soils.study <- select(tdat.soils.study, -ClayQC)
+# Convert fragment classes to numeric (they import as character)
+str(tdat.soils.study)
+tdat.soils.study$GR_Vol <- as.numeric(tdat.soils.study$GR_Vol)
+tdat.soils.study$CB_Vol <- as.numeric(tdat.soils.study$CB_Vol)
+tdat.soils.study$ST_Vol <- as.numeric(tdat.soils.study$ST_Vol)
+# Convert NA to 0
+tdat.soils.study$GR_Vol[is.na(tdat.soils.study$GR_Vol)] <- 0
+tdat.soils.study$CB_Vol[is.na(tdat.soils.study$CB_Vol)] <- 0
+tdat.soils.study$ST_Vol[is.na(tdat.soils.study$ST_Vol)] <- 0
+
+# Read in LMF soils data from SOILHORIZON table
+lmfsoilpithorizons <- sf::st_read(dsn = source.dsn, layer="SOILHORIZON")
+# Subset to study area
+lmf.soils.study <- subset(lmfsoilpithorizons, lmfsoilpithorizons$PrimaryKey %in% lmf.study.PK$PrimaryKey)
+# Check that the number of plots matches what is expected
+length(unique(lmf.soils.study$PrimaryKey))
+# Clean data to remove unnecessary variables and rename variables as needed to be compatible with AIM plots
+lmf.soils.study <- select(lmf.soils.study, PrimaryKey, HorizonNumber = SEQNUM, HorizonDepthLower = DEPTH, Texture = HORIZON_TEXTURE,
+                          TextureModifier = TEXTURE_MODIFIER, Effer = EFFERVESCENCE_CLASS)
+# Convert texture and texture modifier codes to uppercase and match codes to AIM codes
+lmf.soils.study <- mutate_at(lmf.soils.study, .vars="Texture", .funs=(toupper))
+lmf.soils.study <- mutate_at(lmf.soils.study, .vars="TextureModifier", .funs=(toupper))
+lmf.soils.study <- mutate(lmf.soils.study, TextureModifier = ifelse(TextureModifier == "GR" | TextureModifier == "GRF" | TextureModifier == "GRM" | TextureModifier == "GRC", "GR",
+                                                                    ifelse(TextureModifier == "GRV", "VGR",
+                                                                           ifelse(TextureModifier == "GRX", "XGR",
+                                                                                  ifelse(TextureModifier == "CB", "CB",
+                                                                                         ifelse(TextureModifier == "CVB", "VCB",
+                                                                                                ifelse(TextureModifier == "CBX", "XCB",
+                                                                                                       ifelse(TextureModifier == "ST", "ST",
+                                                                                                              ifelse(TextureModifier == "STV", "VST",
+                                                                                                                     ifelse(TextureModifier == "STX", "XST",
+                                                                                                                            ifelse(TextureModifier == "BY", "BY",
+                                                                                                                                   ifelse(TextureModifier == "BYX", "XBY", NA)))))))))))) 
+# Convert horizon depth units of measurement from inches to cm (LMF) 
+lmf.soils.study$HorizonDepthLower <- lmf.soils.study$HorizonDepthLower * 2.54
+# Sort horizons from top to bottom
+lmf.soils.study <- ddply(lmf.soils.study, 'PrimaryKey', function(x) {x[order(x$HorizonNumber),]})
+# Add a column to approximate horizon depth upper (missing from LMF soils)
+lmf.soils.study <- lmf.soils.study %>%
+  mutate(HorizonDepthUpper = ifelse(HorizonNumber == 1, 0, NA))
+# Manually edit for horizons lower than 0
+# This should be automated but how? Need to figure out how to use value from the preceding horizon to create the beginning of the next
+lmf.soils.study[2, "HorizonDepthUpper"] <- 15
+lmf.soils.study[5, "HorizonDepthUpper"] <- 8
+lmf.soils.study[6, "HorizonDepthUpper"] <- 36
+lmf.soils.study[8, "HorizonDepthUpper"] <- 5
+lmf.soils.study[9, "HorizonDepthUpper"] <- 20
+lmf.soils.study[11, "HorizonDepthUpper"] <- 10
+lmf.soils.study[13, "HorizonDepthUpper"] <- 8
+lmf.soils.study[14, "HorizonDepthUpper"] <- 36
+lmf.soils.study[16, "HorizonDepthUpper"] <- 10
+lmf.soils.study[18, "HorizonDepthUpper"] <- 13
+lmf.soils.study[20, "HorizonDepthUpper"] <- 5
+lmf.soils.study[21, "HorizonDepthUpper"] <- 25
+lmf.soils.study[23, "HorizonDepthUpper"] <- 5
+# Add fields to the LMF soils table for missing variables to match tdat.soils.study, in order to use rbind function 
+lmf.soils.study$PercentClay <- NA
+lmf.soils.study$TotalFragments <- NA
+lmf.soils.study$GR_Vol <- NA
+lmf.soils.study$CB_Vol <- NA
+lmf.soils.study$ST_Vol <- NA
+# Estimate total fragments based on texture modifier
+lmf.soils.study <- mutate(lmf.soils.study, TotalFragmentsEst=ifelse(TextureModifier == "XST" | TextureModifier=="XCB" | TextureModifier=="XGR", 75,
+                                                                    ifelse(TextureModifier == "VST" | TextureModifier=="VCB" | TextureModifier=="VGR", 47.5,
+                                                                           ifelse(TextureModifier == "ST" | TextureModifier=="CB" | TextureModifier=="GR", 25,
+                                                                                  ifelse(TextureModifier=="NONE", 0, NA)))))
+
+
+tdat.soils.study$TotalFragmentsEst <- NA
+# Do variables match?
+names(tdat.soils.study)
+names(lmf.soils.study)
+lmf.soils.study <- select(lmf.soils.study, -TextureModifier)
+# Merge tables vertically
+soil.data.table <- rbind(tdat.soils.study, lmf.soils.study)
+
+
+# Add percent clay estimate using midpoint value of texture class
+# Values are derived from the texture.class.awc dataframe generated by running Jeb's code
+# to calculate available water holding capacity (AWC)
+soil.data.table <- mutate(soil.data.table, ClayEst = ifelse(Texture=="COS" | Texture=="FS" | Texture=="S" | Texture=="VFS", 4,
+                                                            ifelse(Texture=="LCOS" | Texture=="LFS" | Texture=="LS" | Texture=="LVFS" | Texture=="SI", 6,
+                                                                   ifelse(Texture=="COSL" | Texture=="FSL" | Texture=="SL" | Texture=="VFSL", 10,
+                                                                          ifelse(Texture=="SIL", 14,
+                                                                                 ifelse(Texture=="L", 19,
+                                                                                        ifelse(Texture=="SCL", 27,
+                                                                                               ifelse(Texture=="CL" | Texture=="SICL", 34,
+                                                                                                      ifelse(Texture=="SC", 42,
+                                                                                                             ifelse(Texture=="SIC", 47,
+                                                                                                                    ifelse(Texture=="C", 63, NA)))))))))))
+# Add percent sand estimate using midpoint value of texture class
+# Values are derived from the texture.class.awc dataframe generated by running Jeb's code
+# to calculate available water holding capacity (AWC)
+soil.data.table <- mutate(soil.data.table, SandEst = ifelse(Texture=="SI" | Texture=="SIC", 7,
+                                                            ifelse(Texture=="SICL", 10,
+                                                                   ifelse(Texture=="C", 20,
+                                                                          ifelse(Texture=="SIL", 21,
+                                                                                 ifelse(Texture=="CL", 32,
+                                                                                        ifelse(Texture=="L", 41,
+                                                                                               ifelse(Texture=="SC", 51,
+                                                                                                      ifelse(Texture=="SCL", 59,
+                                                                                                             ifelse(Texture=="COSL" | Texture=="FSL" | Texture=="SL" | Texture=="VFSL", 65,
+                                                                                                                    ifelse(Texture=="LCOS" | Texture=="LFS" | Texture=="LS" | Texture=="LVFS", 82,
+                                                                                                                           ifelse(Texture=="COS" | Texture=="FS" | Texture=="S" | Texture=="VFS", 91, NA))))))))))))
+# Collapse variables
+# Bring values from TotalFragmentsEst into TotalFragments, when TotalFragments is missing
+soil.data.table$TotalFragments[is.na(soil.data.table$TotalFragments)] <- soil.data.table$TotalFragmentsEst[is.na(soil.data.table$TotalFragments)]
+# Bring ClayEst into PercentClay, when PercentClay is missing
+soil.data.table$PercentClay[is.na(soil.data.table$PercentClay)] <- soil.data.table$ClayEst[is.na(soil.data.table$PercentClay)]
+# Check that the number of plots in the final soils table matches what is expected
+length(unique(soil.data.table$PrimaryKey))
+# Change PrimaryKey to factor
+soil.data.table$PrimaryKey <- as.factor(soil.data.table$PrimaryKey)
+# Save output
+write.csv("soil.data.table.csv")
+
+###### ADD ADDITIONAL SOIL COVARIATES AND DERIVATIVE VARIABLES
+# Create standard depths for soil pits 
+# First, convert effervescence classes to ordinal values
+soil.standards <- mutate(soil.data.table, OrdinalEffervescence = ifelse(Effer == "NE", 1,
+                                                                        ifelse(Effer == "VS", 2,
+                                                                               ifelse(Effer == "SL", 3,
+                                                                                      ifelse(Effer == "ST", 4, 
+                                                                                             ifelse(Effer == "VE", 5, NA))))))
+# Create numeric texture classes
+Texture <- unique(soil.standards$Texture)
+n <- c(1:17, "NA")
+texturekey <- data.frame(Texture, n)
+soil.standards <- left_join(soil.standards, texturekey)
+# Create an integer vector for use in ifelse
+soil.standards$HorizonDepthLower <- as.integer(soil.standards$HorizonDepthLower)
+soil.standards$HorizonDepthUpper <- as.integer(soil.standards$HorizonDepthUpper)
+# Extract clay at standard depths
+soil.standards <- soil.standards %>%
+  mutate(Clay0 = ifelse(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, PercentClay, NA_integer_),
+         Clay15 = ifelse(HorizonDepthUpper < 15 & 14 < HorizonDepthLower, PercentClay, NA_integer_),
+         Clay30 = ifelse(HorizonDepthUpper < 30 & 29 < HorizonDepthLower, PercentClay, NA_integer_),
+         Clay60 = ifelse(HorizonDepthUpper < 60 & 59 < HorizonDepthLower, PercentClay, NA_integer_))
+# Extract texture at standard depths
+soil.standards <- dplyr::rename(soil.standards, TextureCode = n)
+soil.standards$TextureCode <- as.integer(soil.standards$TextureCode)
+soil.standards <- soil.standards %>%
+  mutate(Texture0 = if_else(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, TextureCode, NA_integer_),
+         Texture15 = if_else(HorizonDepthUpper < 15 & 14 < HorizonDepthLower, TextureCode, NA_integer_),
+         Texture30 = if_else(HorizonDepthUpper < 30 & 29 < HorizonDepthLower, TextureCode, NA_integer_),
+         Texture60 = if_else(HorizonDepthUpper < 60 & 59 < HorizonDepthLower, TextureCode, NA_integer_))
+# Eff
+soil.standards$OrdinalEffervescence <- as.integer(soil.standards$OrdinalEffervescence)
+soil.standards <- soil.standards %>%
+  mutate(Eff0 = if_else(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, OrdinalEffervescence, NA_integer_),
+         Eff15 = if_else(HorizonDepthUpper < 15 & 16 < HorizonDepthLower, OrdinalEffervescence, NA_integer_),
+         Eff30 = if_else(HorizonDepthUpper < 30 & 31 < HorizonDepthLower, OrdinalEffervescence, NA_integer_),
+         Eff60 = if_else(HorizonDepthUpper < 60 & 61 < HorizonDepthLower, OrdinalEffervescence, NA_integer_))
+# Fragments
+soil.standards$TotalFragments <- as.integer(soil.standards$TotalFragments)
+soil.standards <- soil.standards %>%
+  mutate(Frags0 = if_else(HorizonDepthUpper == 0 | HorizonDepthUpper == 1, TotalFragments, NA_integer_),
+         Frags15 = if_else(HorizonDepthUpper < 15 & 14 < HorizonDepthLower, TotalFragments, NA_integer_),
+         Frags30 = if_else(HorizonDepthUpper < 30 & 29 < HorizonDepthLower, TotalFragments, NA_integer_),
+         Frags60 = if_else(HorizonDepthUpper < 60 & 59 < HorizonDepthLower, TotalFragments, NA_integer_))
+# Extract depth of each soil pit
+depth.restrict <- soil.data.table%>%
+  group_by(PrimaryKey) %>%
+  slice(which.max(HorizonDepthLower)) %>%
+  select(PrimaryKey, Depth = HorizonDepthLower)
+# Separate each variable type and collapse rows so there is a single row for each soil pit
+clays <- soil.standards %>%
+  left_join(depth.restrict) %>%
+  select(PrimaryKey, Clay0:Clay60, Depth) %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
+effs <- soil.standards %>%
+  left_join(depth.restrict) %>%
+  select(PrimaryKey, Eff0:Eff60, Depth) %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
+frags <- soil.standards %>%
+  left_join(depth.restrict) %>%
+  select(PrimaryKey, Frags0:Frags60, Depth) %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
+textures <- soil.standards %>%
+  left_join(depth.restrict) %>%
+  select(PrimaryKey, Texture0:Texture60, Depth) %>%
+  group_by(PrimaryKey) %>%
+  summarise_each(funs(first(na.omit(.))))
+# Rejoin collapsed variables
+soil.standards <- clays %>%
+  left_join(effs) %>%
+  left_join(frags) %>%
+  left_join(textures) 
+# Save output to csv
+write.csv(soil.standards, "soil.standards.csv")
+
+
+
+# Create ordinal effervescence classes
+soil.data.table <- mutate(soil.data.table, OrdinalEffervescence = ifelse(Effer == "NE", 1,
+                                                               ifelse(Effer == "VS", 2,
+                                                                      ifelse(Effer == "SL", 3,
+                                                                             ifelse(Effer == "ST", 4, 
+                                                                                    ifelse(Effer == "VE", 5, NA))))))
+# Rank effervescence classes within each soil pit
+soil.data.table <- soil.data.table[order(soil.data.table$PrimaryKey, soil.data.table$OrdinalEffervescence), ]
+# Create a new dataframe of the horizon with the highest effervescence class for each soil pit
+max.eff <- soil.data.table %>%
+  group_by(PrimaryKey) %>%
+  arrange(OrdinalEffervescence) %>%
+  slice(which.max(OrdinalEffervescence)) %>%
+  select(PrimaryKey, HZUpperMaxEff = HorizonDepthUpper, MaxEff = OrdinalEffervescence)
+# Calculate the increase in effervescence within each soil pit
+min.eff <- soil.data.table %>%
+  group_by(PrimaryKey) %>%
+  slice(which.min(OrdinalEffervescence)) %>%
+  select(PrimaryKey, HZUpperMinEff = HorizonDepthUpper, MinEff = OrdinalEffervescence)
+change.eff <- inner_join(min.eff, max.eff)
+change.eff <- change.eff %>%
+  mutate(EffChange = MaxEff - MinEff) %>%
+  select(PrimaryKey, EffChange)
+# Extract horizon with greatest fragment content for each soil pit
+max.frags <- soil.data.table %>%
+  group_by(PrimaryKey) %>%
+  slice(which.max(TotalFragments)) %>%
+  select(PrimaryKey, HZUpperMaxFrags = HorizonDepthUpper, MaxFrags = TotalFragments)
+# Extract horizon with maximum clay for each plot
+max.clay <- soil.data.table %>%
+  select(PrimaryKey, HorizonDepthUpper, ClayEst, PercentClay)
+max.clay <- mutate(max.clay, PercentClay = ifelse(is.na(PercentClay), ClayEst, PercentClay))
+max.clay <- max.clay %>%
+  group_by(PrimaryKey) %>%
+  slice(which.max(PercentClay)) %>%
+  select(PrimaryKey, HZUpperMaxClay = HorizonDepthUpper, MaxPercentClay = PercentClay)
+# Extract percent surface clay for each soil pit
+surface.clay <- soil.data.table %>%
+  filter(HorizonNumber == 1) %>%
+  select(PrimaryKey, ClayEst, PercentClay) %>%
+  mutate(PercentClay = ifelse(is.na(PercentClay), ClayEst, PercentClay)) %>%
+  select(PrimaryKey, SurfacePctClay = PercentClay)
+# Extract surface texture
+surface.texture <- soil.data.table %>%
+  filter(HorizonNumber == 1) %>%
+  select(PrimaryKey, Texture)
