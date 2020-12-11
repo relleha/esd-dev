@@ -10,7 +10,6 @@ setwd("C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables")
 library(devtools)
 library(tidyverse)
 library(sf)
-library(plyr)
 
 ###### DEFINE STUDY AREA
 # Point to the source geodatabase 
@@ -186,6 +185,12 @@ site.data.table <- left_join(site.data.table, pdir.study)
 # Load in min temps (calculated in arcmap from USGS Geospatial Gateway raster)
 mintemps <- read.csv("mintemps.csv")
 site.data.table <- left_join(site.data.table, mintemps)
+# Convert aspects to northness/eastness
+# Make sure aspect is a numeric data type
+str(site.data.table$Aspect)
+site.data.table$Aspect <- as.numeric(site.data.table$Aspect)
+site.data.table <- site.data.table %>%
+  mutate(Northness = cos(Aspect), Eastness = sin(Aspect)) 
 
 # Find missing data and revise as needed
 missingdatacheck <- site.data.table[rowSums(is.na(site.data.table)) > 0, ]

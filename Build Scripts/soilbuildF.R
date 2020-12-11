@@ -291,3 +291,15 @@ surface.clay <- soil.data.table %>%
 surface.texture <- soil.data.table %>%
   filter(HorizonNumber == 1) %>%
   select(PrimaryKey, Texture)
+
+##### JOIN SOILS VARIABLES TOGETHER
+# Table will have one row per soil pit
+soil.variables.joined <- soil.standards %>%
+  left_join(surface.clay) %>%
+  left_join(max.eff) %>%
+  left_join(max.frags) %>%
+  left_join(max.clay) %>%
+  left_join(depth.restrict) %>%
+  left_join(change.eff)
+# Save table to csv
+write.csv(soil.variables.joined, "soil.variables.joined.csv")

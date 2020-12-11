@@ -1,9 +1,5 @@
-Build Scripts:
-definestudyarea.R
-sitedata.R
-speciesrichness.R
-indicators.R
-foliardata.R
-soildata.R
-
-Combining scripts that use terradat into one
+Combined into the following that should be run in order:
+definestudyareaF.R
+soilbuildF.R
+coverbuildF.R
+analysistablebuildF.R
