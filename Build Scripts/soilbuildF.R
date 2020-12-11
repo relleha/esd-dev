@@ -292,7 +292,136 @@ surface.texture <- soil.data.table %>%
   filter(HorizonNumber == 1) %>%
   select(PrimaryKey, Texture)
 
-##### JOIN SOILS VARIABLES TOGETHER
+
+###### ESTIMATE AVAILABLE WATER HOLDING CAPACITY
+# Jeb Williamson developed this code for an ecological site development project in Mongolia using similar monitoring data
+# Code for calculating AWC, modified from Jeb Williamson's Mongolia ESD AWC Code
+library(soiltexture)
+# Create data points corresponding to all possible whole number combinations of percent clay, silt, and sand
+cases <- expand.grid(1:100, 1:100)
+colnames(cases) <- c("CLAY", "SILT")
+cases$total <- cases$CLAY + cases$SILT
+cases.sub <- cases[cases$total <= 100,]
+cases.sub$SAND <- 100-cases.sub$total
+textures <- cases.sub[c("CLAY", "SILT", "SAND")]
+# Assign USDA texture class names to each point
+class <- TT.points.in.classes(textures, "USDA.TT", "t")
+# Determine which points lie at the boundary between classes and subset those not on a boundary
+class.pos <- TT.points.in.classes(textures, "USDA.TT", "n")
+class.edge <- apply(class.pos, 1, max)
+texture.class <- data.frame(textures, class)
+texture.class.sub <- texture.class[class.edge == 1,]
+# Compute class midpoints
+class.mean <- aggregate(texture.class.sub[c("CLAY", "SILT", "SAND")], by=list(texture.class.sub$class), mean)
+class.mean.round <- round(class.mean[c("CLAY", "SILT", "SAND")])
+# Plot texture triangle with class midpoints
+TT.plot(NULL, class.mean[c("CLAY", "SILT", "SAND")], css.lab=c(main=c("Clay (%)", "Silt (%)", "Sand (%)")), lwd.lab = 1, cex=1, cex.main=0.9, cex.axis=0.7, cex.lab=0.9, pch=16, col="black", lwd.axis=1, class.sys="USDA.TT", class.lab.show="none", new.mar=c(2,1,1.5,1)) 
+# Helper function
+awc.wrapper <- function(series){
+  s <- as.numeric(series[3])
+  c <- as.numeric(series[1])
+  return(awc(s,c))
+}
+# Function to compute awc
+awc <- function(pctsand, pctclay){
+  acoef <- exp(-4.396-0.0715*pctclay-0.000488*(pctsand^2)-0.00004285*(pctsand^2)*pctclay)
+  bcoef <- -3.14-0.00222*(pctclay^2)-0.00003484*(pctsand^2)*pctclay
+  sat <- 0.332-0.0007251*pctsand+0.1276*log10(pctclay)
+  wp.raw <- (15.0/acoef)^(1.0/bcoef)
+  fc.raw <- (0.333/acoef)^(1.0/bcoef)
+  ksat.raw <- exp((12.012-0.0755*pctsand)+(-3.895+0.03671*pctsand-0.1103*pctclay+0.00087546*(pctclay^2))/sat)
+  bd.raw <- (1-sat)*2.65
+  awc.raw <- fc.raw - wp.raw
+  return(c(wp.raw, fc.raw, ksat.raw, bd.raw, awc.raw))
+}
+# Compute awc
+awc.results <- apply(class.mean.round, 1, awc.wrapper)
+# Format results
+awc.results.t <- t(awc.results)
+colnames(awc.results.t) <- c("wiltpt", "fieldc", "ksat", "bulkd", "awc")
+texture.class.mp <- data.frame(class.mean[1], class.mean.round)
+texture.class.awc <- data.frame(texture.class.mp, awc.results.t)
+###### End Jeb's Code
+# Calculate AWC for each horizon based on texture
+AWC.percents <- soil.data.table
+AWC.percents <- mutate(AWC.percents, AWCEst= ifelse(Texture=="COS" | Texture=="S", 0.07245468,
+                                                    ifelse(Texture=="LCOS" | Texture=="LFS" | Texture=="LS", 0.08487086,
+                                                           ifelse(Texture=="SC", 0.09573519,
+                                                                  ifelse(Texture=="SCL", 0.09654914,
+                                                                         ifelse(Texture=="COSL" | Texture=="FSL" | Texture=="SL" | Texture=="VFSL", 0.10670923,
+                                                                                ifelse(Texture=="C", 0.12658014,
+                                                                                       ifelse(Texture=="L", 0.13663598,
+                                                                                              ifelse(Texture=="CL", 0.13870157,
+                                                                                                     ifelse(Texture=="SIC", 0.16242865,
+                                                                                                            ifelse(Texture=="SICL", 0.17362045,
+                                                                                                                   ifelse(Texture=="SIL", 0.1797128, NA))))))))))))
+AWC.percents <- AWC.percents %>%
+  select(PrimaryKey, HorizonDepthUpper, AWCEst)
+# Correct for fragments
+all.frags <- soil.data.table %>%
+  group_by(PrimaryKey) %>%
+  mutate(HZDepth = HorizonDepthLower - HorizonDepthUpper) %>%
+  mutate(HZDepthCorrected = HZDepth - (TotalFragments / 100)) %>%
+  select(PrimaryKey, HorizonDepthUpper, Texture, TotalFragments, HZDepth, HZDepthCorrected)
+AWC.percents <- full_join(all.frags, AWC.percents)
+# Use equations 1 and 2 from Mongolia ESD AWC code to calculate a sum of AWC for each plot
+AWC.percents <- mutate(AWC.percents, AWCTC = AWCEst * HZDepth * (1-(TotalFragments/100)))
+AWC.final <- aggregate(AWC.percents$AWCTC, by=list(PrimaryKey=AWC.percents$PrimaryKey), FUN=sum)
+names(AWC.final)[names(AWC.final)=="x"] <- "AWC"
+write.table(AWC.final, "AWC.final.csv")
+
+
+###### ESTIMATING PARTICLE SIZE CLASSES FOR SOIL PITS
+# Keep desired variables
+particle.size.calc <- soil.data.table %>%
+  select(PrimaryKey, HorizonDepthUpper, HorizonDepthLower, PercentClay,
+                             SandEst, TotalFragments) %>%
+  left_join(depth.restrict)
+# Check for missing data that will interfere with calculations
+# Fill in if known/can be estimated, otherwise omit
+missingdatacheck <- particle.size.calc[rowSums(is.na(particle.size.calc)) > 0, ]
+particle.size.calc <- na.omit(particle.size.calc)
+# Calculate horizon thickness
+particle.size.calc <- mutate(particle.size.calc, HorizonThickness = HorizonDepthLower - HorizonDepthUpper)
+# Multiply clay, sand, rock by horizon thickness
+particle.size.calc <- mutate(particle.size.calc, ClayMult = PercentClay * HorizonThickness,
+                             SandMult = SandEst * HorizonThickness,
+                             FragMult = TotalFragments * HorizonThickness)
+# Sum these values
+particle.size.calc <- particle.size.calc %>%
+  group_by(PrimaryKey) %>%
+  mutate(WeightedClay = (sum(ClayMult))/Depth,
+         WeightedSand = (sum(SandMult))/Depth,
+         WeightedFrags = (sum(FragMult))/Depth) 
+# Round up to whole number
+particle.size.calc[12:14] <- round(particle.size.calc[12:14], 0)
+# Subset to important variables, and collapse...we want just one value per plot
+particle.size.calc <- select(particle.size.calc, PrimaryKey, Depth, WeightedClay:WeightedFrags)
+particle.size.calc <- distinct(particle.size.calc)
+# Assign to particle size classes
+particle.size.calc <- particle.size.calc %>%
+  mutate(PSC = ifelse(WeightedFrags > 34 & WeightedSand > 44 & WeightedClay < 21, "sandy-skeletal",
+                      ifelse(WeightedFrags > 34 & WeightedClay > 34, "clayey-skeletal",
+                             ifelse(WeightedFrags > 34 & WeightedClay < 35, "loamy-skeletal",
+                                    ifelse(WeightedFrags < 35 & Depth < 51 & WeightedSand > 44 & WeightedClay < 21, "sandy",
+                                           ifelse(WeightedFrags < 35 & Depth < 51 & WeightedClay > 34, "clayey",
+                                                  ifelse(WeightedFrags < 35 & Depth < 51 & WeightedClay < 35, "loamy",
+                                                         ifelse(WeightedFrags < 35 & Depth > 50 & WeightedSand > 40 & WeightedClay < 21, "sandy",
+                                                                ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay > 34 & WeightedClay < 60, "fine",
+                                                                       ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay > 59, "very-fine",
+                                                                              ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay < 35 & WeightedClay > 17 & WeightedSand < 15, "fine-silty",
+                                                                                     ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay < 35 & WeightedClay > 17 & WeightedSand > 14, "fine-loamy",
+                                                                                            ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay < 18 & WeightedSand > 15, "coarse-loamy",
+                                                                                                   ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay < 18 & WeightedSand < 15, "coarse-silty", NA))))))))))))))
+# Are any plots missing an assignment (classified to NA)? If so, why?
+missingdatacheck <- filter(particle.size.calc, is.na(PSC))
+# Just save selected variables
+pscs <- select(particle.size.calc, PrimaryKey, PSC)
+# Write to csv
+write.csv(pscs, "pscs.csv")
+
+
+###### JOIN SOILS VARIABLES TOGETHER
 # Table will have one row per soil pit
 soil.variables.joined <- soil.standards %>%
   left_join(surface.clay) %>%
@@ -300,6 +429,8 @@ soil.variables.joined <- soil.standards %>%
   left_join(max.frags) %>%
   left_join(max.clay) %>%
   left_join(depth.restrict) %>%
-  left_join(change.eff)
+  left_join(change.eff) %>%
+  left_join(AWC.final) %>%
+  left_join(pscs)
 # Save table to csv
 write.csv(soil.variables.joined, "soil.variables.joined.csv")

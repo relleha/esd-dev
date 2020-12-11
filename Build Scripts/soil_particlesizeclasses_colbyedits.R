@@ -1,7 +1,7 @@
 # Code to sort core methods soil pits by particle class size
 # Adapted from the NRCS Keys to Soil Taxonomy
 
-setwd("C:\\Users\\ahell\\Desktop\\RGdNNM\\Analysis\\esd-dev\\Tables")
+setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 library(tidyverse)
 
 

@@ -56,6 +56,8 @@ tdat.study.PK <- tdat.study.plots["PrimaryKey"]
 tdat.study.PK$geometry <- NULL
 # Merge LMF and TerrADat PrimaryKeys
 study.PK <-rbind(lmf.study.PK, tdat.study.PK)
+# Save to csv
+write.csv(study.PK, "study.PK.csv")
 
 
 ###### READ IN SITE DATA
@@ -185,15 +187,36 @@ site.data.table <- left_join(site.data.table, pdir.study)
 # Load in min temps (calculated in arcmap from USGS Geospatial Gateway raster)
 mintemps <- read.csv("mintemps.csv")
 site.data.table <- left_join(site.data.table, mintemps)
+# Load in treatment data (generated in ArcMap from treatment polygon)
+# Read in treatment data
+library(lubridate)
+treats <- read.csv("treats.csv")
+treats$EstablishD <- format(as.Date(treats$EstablishD, format = "%m/%d/%Y"), "%Y")
+treats$EstablishD <- as.numeric(treats$EstablishD)
+treats$TreatType <- as.character(treats$TreatType)
+treats <- treats %>%
+  select(-FID) %>%
+  mutate(TimeSince = EstablishD - TreatDate) %>%
+  select(-EstablishD, -LinkedId) 
+# Join to table
+site.data.table <- left_join(site.data.table, treats)
+# Add broader treatment type categories
+unique(site.data.table$TreatType)
+site.data.table <- mutate(site.data.table, TreatCat = ifelse(TreatType == "ShaveSeed" | TreatType == "DiscSeed" | TreatType == "DiscSeed " | TreatType == "Disc Seed" |
+                                             TreatType == "DiscSeed Brushhog", "MS",
+                                           ifelse(TreatType == "Brushhog " | TreatType == "Disc Brushhog" | TreatType == "Disc", "M",
+                                                  ifelse(TreatType == "ThinBurn" | TreatType == "DrillSeed Burn", "F",
+                                                         ifelse(TreatType == "Teb", "C", "N")))))
 # Convert aspects to northness/eastness
 # Make sure aspect is a numeric data type
 str(site.data.table$Aspect)
 site.data.table$Aspect <- as.numeric(site.data.table$Aspect)
 site.data.table <- site.data.table %>%
   mutate(Northness = cos(Aspect), Eastness = sin(Aspect)) 
-
 # Find missing data and revise as needed
 missingdatacheck <- site.data.table[rowSums(is.na(site.data.table)) > 0, ]
+# Some precipitation and slope/aspect values are missing from the original plot data
+# These individual values were calculated from a PRISM precipitation raster and 10 m DEM in ArcMap
 # site.data.table[364, "Aspect"] <- 194
 # site.data.table[364, "Slope_Shape"] <- "LL"
 # site.data.table[40, "AvgPrecip"] <- 234

@@ -1,6 +1,6 @@
 # This script will pull data from the LPI method for AIM and LMF plots and
 # convert species to user specified functional groups
-# It will also pull in gaps and soil stability
+# It will also pull in gap, soil stability, and species richness data
 # This script should be run after definestudyarea.R and relies on definitions established within that script
 
 # Set working directory
@@ -11,7 +11,51 @@ setwd("C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables")
 library(tidyverse)
 
 
-# Needs terradactyl functions: gather_lpi.R, species.R, pct_cover.R, gather_gap.R, gather.heights.R
+# Needs terradactyl functions: gather_lpi.R, species.R, pct_cover.R, gather_gap.R, gather.heights.R, species_inventory.R
+
+
+###### SPECIES RICHNESS
+sprich.tdat <- gather_species_inventory_terradat(source.dsn)
+sprich.lmf <- gather_species_lmf(source.dsn, file_type = "gdb")
+# Reduce variables
+sprich.tdat <- select(sprich.tdat, PrimaryKey, Species)
+sprich.lmf <- select(sprich.lmf, PrimaryKey, Species)
+# Join tables
+sprich <- rbind(sprich.tdat, sprich.lmf)
+# Subset to study area
+sprich <- subset(sprich, sprich$PrimaryKey %in% study.PK$PrimaryKey)
+# Add 'presence' column
+sprich$Presence <- 1
+# Count how many times each species occurs
+sprich.count <- sprich %>%
+  group_by(Species) %>%
+  summarize(Count = sum(Presence))
+# Keep species with count > 2
+# Save to csv and use to assign functional groups to every species present in study area
+sprich.count <- filter(sprich.count, Count > 1)
+write.csv(sprich.count, "sprich.count.csv")
+# Write to csv so functional groups can be assigned to every species present in study area
+# Save to new csv, sprich.gencodes.csv
+# Change species codes to functional groups
+sprich.gencodes <- read.csv("sprich.gencodes.csv")
+sprich.gencodes <- select(sprich.gencodes, -X)
+# Join with gencodes 
+sprich.fg <- left_join(sprich.count, sprich.gencodes)
+# Join species richness presence data and functional group codes 
+sprich <- left_join(sprich, sprich.fg)
+sprich <- select(sprich, -Species, -Count)
+# Check for missing data - add functional groups as needed or remove unwanted codes (unknowns or genus level)
+missingdatacheck <- sprich.fg[rowSums(is.na(sprich.fg)) > 0, ]
+# Remove duplicates 
+sprich <- distinct(sprich)
+# Reformat as wide table
+sprich.wide <- spread(sprich, Group, Presence, fill = 0.1)
+# Save to csv
+write.csv(sprich.wide, "sprich.wide.csv")
+# Note: this table could be joined to the analysis table and used in ordination and clustering if desired
+# As is, this table is kept separately and used as a reference when building modal concepts
+# For this dataset, ordination/clustering worked better when based just on foliar cover but it is worth including and testing
+
 
 ###### GATHER LPI DATA
 # Gather AIM LPI Data
@@ -22,6 +66,8 @@ lmf.lpi.tall <- gather_lpi(source.dsn, file_type="gdb", source = "LMF")
 lpi.tall <- dplyr::full_join(tdat.lpi.tall, lmf.lpi.tall)
 # Subset lpi.tall to the study area via PrimaryKeys
 lpi.tall.study <- subset(lpi.tall, lpi.tall$PrimaryKey %in% study.PK$PrimaryKey)
+# Save to csv
+write.csv(lpi.tall.study, "lpi.tall.study.csv")
 # Read in species file from csv document
 # In NM, this document is used to populate DIMA databases for AIM data collection and 
 # provides the proper plant codes based on the USDA PLANTS database, as well as classification
@@ -41,7 +87,7 @@ lpi.foliar.species <- subset(lpi.foliar.species, nchar(as.character(lpi.foliar.s
 unique(lpi.foliar.species$indicator)
 lpi.foliar.species <- select(lpi.foliar.species, PrimaryKey, Species = indicator, percent)
 # Read in functional group csv
-# This was developed manually by opening the lpi.foliar.species.csv and assigning each species to its desired funcitonal group
+# This will be the same csv developed to classify species richness to functional groups
 fgroup.codes.genera <- read.csv("fgroup.codes.genera.csv")
 # Merge functional group codes with foliar data
 fgroups.foliar <- merge(lpi.foliar.species, fgroup.codes.genera, by = "Species", all = TRUE)
@@ -66,7 +112,17 @@ fgroups.foliar.wide <- mutate_if(fgroups.foliar.wide, is.numeric, ~replace(., is
 write.csv(fgroups.foliar.wide, "fgroups.foliar.wide.csv")
 
 
+###### TOTAL FOLIAR COVER
+total.foliar <- pct_cover_total_foliar(lpi.tall.study, tall = TRUE, by_line = FALSE)
+# Spread to wide table
+total.foliar.wide <- spread(total.foliar, indicator, percent)
+# Save to csv
+write.csv(total.foliar.wide, "total.foliar.wide.csv")
+
+
 ###### GATHER ADDITIONAL LPI INDICATORS
+# It looks like there are functions built into terradactyl that I originally missed 
+# to pull some of these indicators out...this could be rewritten to use these functions
 lpi.betweenplant <- pct_cover(lpi.tall.study, tall = TRUE, by_line = FALSE, hit = "any", code)
 lpi.betweenplant <- subset(lpi.betweenplant, nchar(as.character(lpi.betweenplant$indicator)) < 3)
 unique(lpi.betweenplant$indicator)
@@ -128,6 +184,7 @@ gap.wide <- gap.wide %>%
 # Write csv
 write.csv(gap.wide, "gap.wide.csv")
 
+
 ###### VEGETATION HEIGHTS
 # Bring in AIM vegetation heights and classify as woody and herbaceous
 tdat.height <- gather_height_terradat(source.dsn)
@@ -160,6 +217,7 @@ wide.heights <- mean.heights %>%
 # Write to csv
 write.csv(wide.heights, "wide.heights.csv")
 
+
 ###### GATHER SOIL STABILITY
 tdat.soilstab <- gather_soil_stability_terradat(source.dsn)
 lmf.soilstab <- gather_soil_stability_lmf(source.dsn, file_type = "gdb")
@@ -187,6 +245,7 @@ write.csv(ss.wide, "ss.wide.csv")
 ###### JOIN ALL COVER INDICATORS INTO SINGLE TABLE
 cover.indicators <- fgroups.foliar.wide %>%
   left_join(lpi.indicators.wide) %>%
+  left_join(total.foliar.wide) %>%
   left_join(gap.wide) %>%
   left_join(wide.heights) %>%
   left_join(ss.wide)
