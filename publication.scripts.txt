@@ -3,3 +3,4 @@ definestudyareaF.R
 soilbuildF.R
 coverbuildF.R
 analysistablebuildF.R
+definingmodalconcepts.R

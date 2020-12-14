@@ -10,9 +10,8 @@ setwd("C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables")
 # Install/load
 library(tidyverse)
 
-
-# Needs terradactyl functions: gather_lpi.R, species.R, pct_cover.R, gather_gap.R, gather.heights.R, species_inventory.R
-
+# Needs terradactyl functions: gather_lpi.R, species.R, pct_cover.R, gather_gap.R, gather.height.R, 
+# species_inventory.R, cover.indicators.R, gather_soilstability.R
 
 ###### SPECIES RICHNESS
 sprich.tdat <- gather_species_inventory_terradat(source.dsn)
@@ -41,15 +40,17 @@ sprich.gencodes <- read.csv("sprich.gencodes.csv")
 sprich.gencodes <- select(sprich.gencodes, -X)
 # Join with gencodes 
 sprich.fg <- left_join(sprich.count, sprich.gencodes)
+# Remove NAs
+sprich.fg <- na.omit(sprich.fg)
 # Join species richness presence data and functional group codes 
 sprich <- left_join(sprich, sprich.fg)
 sprich <- select(sprich, -Species, -Count)
 # Check for missing data - add functional groups as needed or remove unwanted codes (unknowns or genus level)
-missingdatacheck <- sprich.fg[rowSums(is.na(sprich.fg)) > 0, ]
+missingdatacheck <- sprich[rowSums(is.na(sprich)) > 0, ]
 # Remove duplicates 
 sprich <- distinct(sprich)
 # Reformat as wide table
-sprich.wide <- spread(sprich, Group, Presence, fill = 0.1)
+sprich.wide <- spread(sprich, Group, Presence, fill = 1)
 # Save to csv
 write.csv(sprich.wide, "sprich.wide.csv")
 # Note: this table could be joined to the analysis table and used in ordination and clustering if desired
@@ -72,7 +73,7 @@ write.csv(lpi.tall.study, "lpi.tall.study.csv")
 # In NM, this document is used to populate DIMA databases for AIM data collection and 
 # provides the proper plant codes based on the USDA PLANTS database, as well as classification
 # of noxious plant species as defined by state BLM botanists
-species_file <- "C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables\\NM_BLM_SpeciesList.csv"
+species_file <- "C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables\\NM_BLM_SpeciesList.csv"
 # Gather species
 gather.species <- gather_species(species_file, species_growth_habit_code = "GrowthHabitSub",
                                  growth_habit_file = species_file, growth_habit_code = "GrowthHabitCode")
@@ -86,17 +87,13 @@ lpi.foliar.species <- lpi.pct.cover
 lpi.foliar.species <- subset(lpi.foliar.species, nchar(as.character(lpi.foliar.species$indicator)) >3)
 unique(lpi.foliar.species$indicator)
 lpi.foliar.species <- select(lpi.foliar.species, PrimaryKey, Species = indicator, percent)
-# Read in functional group csv
-# This will be the same csv developed to classify species richness to functional groups
-fgroup.codes.genera <- read.csv("fgroup.codes.genera.csv")
 # Merge functional group codes with foliar data
-fgroups.foliar <- merge(lpi.foliar.species, fgroup.codes.genera, by = "Species", all = TRUE)
-# Reduces species/groups from 259 to 102
+fgroups.foliar <- merge(lpi.foliar.species, sprich.gencodes, by = "Species", all = TRUE)
 # Keep only rows where percent > 0
 fgroups.foliar <- filter(fgroups.foliar, percent > 0)
 # Do all species have a functional group assigned?
 missingdatacheck <- fgroups.foliar[rowSums(is.na(fgroups.foliar)) > 0, ]
-# Values with NA, with this functional group schema, should be removed (they are unknown species)
+# Values with NA, with this functional group schema, should be removed (they are unknown species/genus level codes)
 fgroups.foliar <- na.omit(fgroups.foliar)
 # Get rid of species column
 fgroups.foliar <- dplyr::select(fgroups.foliar, -Species)
@@ -146,6 +143,11 @@ gap.lmf <- gather_gap(source.dsn, file_type = "gdb", source = "LMF", point_file 
 # Subset to study area
 gap.tdat <- subset(gap.tdat, gap.tdat$PrimaryKey %in% tdat.study.PK$PrimaryKey)
 gap.lmf <- subset(gap.lmf, gap.lmf$PrimaryKey %in% lmf.study.PK$PrimaryKey)
+# Get line length
+tdat.lengths <- gap.tdat %>%
+  select(PrimaryKey, LineLengthAmount) %>%
+  mutate(LineLengthAmount = (LineLengthAmount * 100)) %>%
+  distinct()
 # Summarize data with two gap classes
 # 1 = gaps < 100 cm
 # 2 = gaps > 100 cm

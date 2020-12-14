@@ -11,7 +11,7 @@ setwd("C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables")
 library(devtools)
 library(tidyverse)
 library(sf)
-
+library(plyr)
 
 ###### GATHER SOIL DATA
 #  Read in tblSoilPitHorizons from TerrADat
@@ -32,6 +32,8 @@ horizons <- tdat.soils.study %>%
 horizons <- plyr::ddply(horizons, .(PrimaryKey), mutate, HorizonNumber = seq_along(HorizonDepthUpper))
 # Join with main table
 tdat.soils.study <- left_join(tdat.soils.study, horizons)
+# Remote plyr package as it masks other functions and it is not used again
+detach("package:plyr", unload=TRUE)
 # Look for any PercentClay values that don't fall within the bounds of the assigned texture class
 tdat.soils.study <- mutate(tdat.soils.study, ClayQC = ifelse(Texture=="COS" | Texture=="FS" | Texture=="S" | Texture=="VFS" & PercentClay < 11, "Yes",
                                                              ifelse(Texture=="LCOS" | Texture=="LFS" | Texture=="LS" | Texture=="LVFS" & PercentClay > 9 & PercentClay < 16, "Yes",
@@ -89,21 +91,7 @@ lmf.soils.study <- ddply(lmf.soils.study, 'PrimaryKey', function(x) {x[order(x$H
 # Add a column to approximate horizon depth upper (missing from LMF soils)
 lmf.soils.study <- lmf.soils.study %>%
   mutate(HorizonDepthUpper = ifelse(HorizonNumber == 1, 0, NA))
-# Manually edit for horizons lower than 0
-# This should be automated but how? Need to figure out how to use value from the preceding horizon to create the beginning of the next
-lmf.soils.study[2, "HorizonDepthUpper"] <- 15
-lmf.soils.study[5, "HorizonDepthUpper"] <- 8
-lmf.soils.study[6, "HorizonDepthUpper"] <- 36
-lmf.soils.study[8, "HorizonDepthUpper"] <- 5
-lmf.soils.study[9, "HorizonDepthUpper"] <- 20
-lmf.soils.study[11, "HorizonDepthUpper"] <- 10
-lmf.soils.study[13, "HorizonDepthUpper"] <- 8
-lmf.soils.study[14, "HorizonDepthUpper"] <- 36
-lmf.soils.study[16, "HorizonDepthUpper"] <- 10
-lmf.soils.study[18, "HorizonDepthUpper"] <- 13
-lmf.soils.study[20, "HorizonDepthUpper"] <- 5
-lmf.soils.study[21, "HorizonDepthUpper"] <- 25
-lmf.soils.study[23, "HorizonDepthUpper"] <- 5
+lmf.soils.study <- mutate(lmf.soils.study, HorizonDepthUpper = ifelse(is.na(HorizonDepthUpper), HorizonDepthLower, HorizonDepthUpper))
 # Add fields to the LMF soils table for missing variables to match tdat.soils.study, in order to use rbind function 
 lmf.soils.study$PercentClay <- NA
 lmf.soils.study$TotalFragments <- NA
@@ -117,11 +105,11 @@ lmf.soils.study <- mutate(lmf.soils.study, TotalFragmentsEst=ifelse(TextureModif
                                                                                   ifelse(TextureModifier=="NONE", 0, NA)))))
 
 
+lmf.soils.study <- select(lmf.soils.study, -TextureModifier)
 tdat.soils.study$TotalFragmentsEst <- NA
 # Do variables match?
 names(tdat.soils.study)
 names(lmf.soils.study)
-lmf.soils.study <- select(lmf.soils.study, -TextureModifier)
 # Merge tables vertically
 soil.data.table <- rbind(tdat.soils.study, lmf.soils.study)
 
@@ -163,7 +151,7 @@ length(unique(soil.data.table$PrimaryKey))
 # Change PrimaryKey to factor
 soil.data.table$PrimaryKey <- as.factor(soil.data.table$PrimaryKey)
 # Save output
-write.csv("soil.data.table.csv")
+write.csv(soil.data.table, "soil.data.table.csv")
 
 ###### ADD ADDITIONAL SOIL COVARIATES AND DERIVATIVE VARIABLES
 # Create standard depths for soil pits 
@@ -175,7 +163,9 @@ soil.standards <- mutate(soil.data.table, OrdinalEffervescence = ifelse(Effer ==
                                                                                              ifelse(Effer == "VE", 5, NA))))))
 # Create numeric texture classes
 Texture <- unique(soil.standards$Texture)
-n <- c(1:17, "NA")
+# Create numeric vector (check to see how many soil textures there are)
+view(Texture)
+n <- c(1:13, "NA")
 texturekey <- data.frame(Texture, n)
 soil.standards <- left_join(soil.standards, texturekey)
 # Create an integer vector for use in ifelse

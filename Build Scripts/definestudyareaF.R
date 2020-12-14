@@ -16,7 +16,7 @@ library(sf)
 source.dsn <-"D:\\GIS\\TerrADat_070119.gdb"
 
 # Load study area via shapefile 
-study.area.dsn <- "D:\\GIS\\StudyAreaShape.shp"
+study.area.dsn <- "D:\\GIS\\MonumentShape.shp"
 study.area <- sf::st_read(study.area.dsn)
 
 # Visualize study area
@@ -178,11 +178,16 @@ tdat.plotinfotbl.study <- left_join(tdat.plotinfotbl.study, mlras, by = "Primary
 names(tdat.plotinfotbl.study)
 names(lmf.plotinfotbl.study)
 site.data.table <- rbind(tdat.plotinfotbl.study, lmf.plotinfotbl.study)
+# Find missing data and revise as needed
+missingdatacheck <- site.data.table[rowSums(is.na(site.data.table)) > 0, ]
+# Manually add missing values where possible (e.g. calculated aspect in ArcMap to enter for plot that was missing aspect)
+site.data.table[205, "Aspect"] <- 194
+site.data.table[205, "Slope_Shape"] <- "LL"
 
 # Join any other variables that were derived external to TerrADat (e.g. in ArcMap)
 # To simplify, combine into a single csv file so one join adds all variables
 # Load in PDIR (csv calculated in ArcMap)
-pdir.study <- read.csv("PDIR_73119.csv")
+pdir.study <- read.csv("PDIR.csv")
 site.data.table <- left_join(site.data.table, pdir.study)
 # Load in min temps (calculated in arcmap from USGS Geospatial Gateway raster)
 mintemps <- read.csv("mintemps.csv")
@@ -207,21 +212,24 @@ site.data.table <- mutate(site.data.table, TreatCat = ifelse(TreatType == "Shave
                                            ifelse(TreatType == "Brushhog " | TreatType == "Disc Brushhog" | TreatType == "Disc", "M",
                                                   ifelse(TreatType == "ThinBurn" | TreatType == "DrillSeed Burn", "F",
                                                          ifelse(TreatType == "Teb", "C", "N")))))
+# Replace NA with "N" if no treatment
+site.data.table <- site.data.table %>%
+  mutate(TreatType = ifelse(is.na(TreatType), "N", TreatType),
+         TreatDate = ifelse(is.na(TreatDate), "N", TreatDate),
+         TimeSince = ifelse(is.na(TimeSince), "N", TimeSince),
+         TreatCat = ifelse(is.na(TreatCat), "N", TreatCat))
 # Convert aspects to northness/eastness
 # Make sure aspect is a numeric data type
 str(site.data.table$Aspect)
 site.data.table$Aspect <- as.numeric(site.data.table$Aspect)
 site.data.table <- site.data.table %>%
   mutate(Northness = cos(Aspect), Eastness = sin(Aspect)) 
+
 # Find missing data and revise as needed
 missingdatacheck <- site.data.table[rowSums(is.na(site.data.table)) > 0, ]
-# Some precipitation and slope/aspect values are missing from the original plot data
-# These individual values were calculated from a PRISM precipitation raster and 10 m DEM in ArcMap
-# site.data.table[364, "Aspect"] <- 194
-# site.data.table[364, "Slope_Shape"] <- "LL"
-# site.data.table[40, "AvgPrecip"] <- 234
-# site.data.table[54, "AvgPrecip"] <- 244
-# site.data.table[66, "AvgPrecip"] <- 281
+# Another plot missing Aspect. This didn't show in the first data check because the NA was entered as 
+# character type "N/A" and switched to NA when the Aspect column was converted to numeric data type
+site.data.table[188, "Aspect"] <- 174
 
 # Write to csv
 write.csv (site.data.table, "site.data.table.csv")

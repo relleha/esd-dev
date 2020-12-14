@@ -39,14 +39,27 @@ na_count <- data.frame(na_count)
 na_count <- arrange(na_count, descending = TRUE)
 # Replace NAs where possible
 
-# Use "N" to indicate no treatment in treatment columns
-names(analysis.table)
-analysis.table[, 158:161][is.na(analysis.table[, 158:161])] <- "N"
+# Two plots, WINTER-146 and STONE-291, don't have species richness or LPI data associated with them
+# Or, for some reason terradactyl can't pull the data associated with them
+# Half of the LMF don't have soil pits attached to them
+# Also, the targeted pre-treatment points don't have soil pits
+# Guadalupe Bowl 04 is missing texture at H1
+
 
 # Currently, the standardized soil depth values have NAs when the soil pit is less than 60 cm in depth
 # One could add a numeric value that would not be possible (e.g. 99) to reduce NAs
 # This obviously will affect any numeric analyses and needs to be noted
-analysis.table[, 17:33][is.na(analysis.table[, 17:33])] <- 99
+# Make sure column numbers are correct
+names(analysis.table)
+analysis.table[, 22:38][is.na(analysis.table[, 22:38])] <- 99
+
+# Check for NAs after modifications
+# Count columns with a lot of NAs
+na_count <-sapply(analysis.table, function(y) sum(length(which(is.na(y)))))
+na_count <- data.frame(na_count)
+na_count <- arrange(na_count, descending = TRUE)
 
 # Save as csv
 write.csv(analysis.table, "analysis.table.csv")
+
+

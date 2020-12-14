@@ -77,30 +77,21 @@ par(mfrow=c(1,1))
 
 
 # Fuzzy clustering
-# Going with 5 as indicated by diagnostics, because we don't know soil series
-veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.2, maxit = 1000)
+# Start with number of clusters indicated by cluster metrics (k)
+# Adjust fuzziness/crispness with membership exponent approaching 2 for fuzzier classification
+veg.fanny <- fanny(fg.foliar.dist, k = 16, memb.exp = 1.2, maxit = 1000, keep.diss = TRUE)
 # Display's Dunn's partition coefficient (low coeff = very fuzzy, near 1 = crisp)
 veg.fanny$coeff
 # Build a dataframe of membership values
 fanny.mems <- as.data.frame(veg.fanny$membership)
 fanny.mems <- fanny.mems %>%
   mutate_if(is.numeric, round, digits = 3)
-# May be better to rename clusters later...matching analysis table and topmems works when clusters are not renamed
-# fanny.mems <- rename(fanny.mems, V1 = V1, V2 = V12, V3 = V4, V4 = V16, V5 = V14, V6 = V10, V7 = V7,
-#V8 = V11, V9 = V6, V10 = V2, V11 = V13, V12 = V9, V13 = V15, V14 = V8,
-#V15 = V3, V16 = V5)
-# Ordination
+# Ordination of clusters
 clusplot(veg.fanny, lines = 0, labels = 3, plotchar = FALSE, col.text = "black", cex.text = 0.9)
-
-
 # Or, with ordiplot
 colors <- c("darkseagreen4", "palevioletred1", "steelblue2", "darkseagreen1",  "lightskyblue1",
             "indianred3", "tan3", "royalblue3", "snow4", "tan4", "indianred4",
             "darkseagreen3", "pink1", "orchid3", "royalblue4", "orchid4")
-# Plot colors
-plot(1:16, 1:16, col= colors, pch= 19, cex=3, xlab="", ylab="")
-
-axis(1, seq(0,16,1))
 # Ordinate
 ordiplot(vegPCA, main = "Fuzzy Clusters - Plant Abundance")
 stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.12, 
@@ -109,20 +100,9 @@ ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
 # Vectors
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 plot(fit, p.max = 0.05, col = "blue")
-fit
-env <- dplyr::select(analysis.table, Elevation, AvgPrecip, TempMin, PH_30cm, BD_5cm,
-                     Depth)
-inds <- dplyr::select(analysis.table, L, TL, WL, SS_NC, SS_C, SS_T, Gap1, Gap2, S)
-fit <- envfit(vegPCA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
-plot(fit, p.max = 0.05, col = "blue", cex = 1.2)
-fit
-legend("topright", legend = paste("Cluster", 1:6),
-       col = colors, pt.bg = colors, bty = "n", pch = 21)
 
 
-
-
-# Assign plots by top membership value
+# Assign plots to clusters by top membership value
 topmems <- fanny.mems %>%
   mutate(ID = rownames(fanny.mems)) %>%
   gather(Cluster, MemVal, V1:V16) %>%
@@ -136,12 +116,34 @@ topmems$ID <- as.numeric(topmems$ID)
 analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
 analysis.table$ID <- as.numeric(analysis.table$ID)
 topmems<- inner_join(topmems, analysis.table)
-
+# This process relies on the ID column, created from row numbers, to link plots to clustering results
+# Unfortunately, no uniquely identifying information carries through the tables derived from clustering results
+# However, you can look at the plot (clusplot results) and see plot numbers and cluster boundaries
+# It's important to crossreference the ID column in topmems and clusplot plot to make sure that the monitoring plots
+# clearly within the same clusplot boundaries have been assigned to the same cluster
+# Also, filter by a very distinct species to be sure that those plots have been clustered together
 # QC, make sure id's linked properly between topmems and analysis.table
-temp <- topmems %>%
-  filter(Cluster == "V7") %>%
-  select(ID:PrimaryKey, Pinus.edulis) 
+
+clustercheck <- topmems %>%
+  filter(Cluster == "V4") %>%
+  select(ID:PrimaryKey, Abies:Yucca) 
 temp <- filter(topmems, Pinus.edulis > 10)
+
+
+# Testing some other methods
+head(veg.fanny$clustering)
+
+
+
+
+
+
+
+
+
+
+
+
 # Revise cluster number
 # Turn back into factors with V
 names(topmems)
