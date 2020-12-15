@@ -17,9 +17,6 @@ analysis.table <- site.data.table %>%
   left_join(soil.variables.joined) %>%
   left_join(cover.indicators)
 
-# Give each row an ID column (rownumber)
-analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
-
 # Run some data checks/QC on analysis table
 analysis.table <- distinct(analysis.table)
 

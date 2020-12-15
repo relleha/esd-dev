@@ -19,6 +19,8 @@ na_count <- data.frame(na_count)
 na_count <- arrange(na_count, descending = TRUE)
 # Replace NAs or omit rows with NA values
 analysis.table <- na.omit(analysis.table)
+# Give each row an ID column (rownumber)
+analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
 
 # Build vegetation bray-curtis matrix
 # Percent bare soil and proportion of large canopy gaps are included
@@ -49,7 +51,7 @@ colSums(fg.foliar)
 # Convert to a bray-curtis dissimilarity matrix
 fg.foliar.dist <- vegdist(fg.foliar, method = "bray", binary = FALSE)
 # Run a PCoA on functional groups and structural indicators
-vegPCA <- cmdscale(fg.foliar.dist, k = 2, eig = TRUE)
+vegPCA <- cmdscale(fg.foliar.dist, k = 2)
 # View ordination
 ordiplot(vegPCA, type = "text")
 # Look at functional group correlation with ordination axes and plot over ordination
@@ -96,6 +98,7 @@ colors <- c("darkseagreen4", "palevioletred1", "steelblue2", "darkseagreen1",  "
 ordiplot(vegPCA, main = "Fuzzy Clusters - Plant Abundance")
 stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.12, 
       col.segments = colors)
+ordihull(vegPCA, veg.fanny$clustering, col = "gray")
 ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
 # Vectors
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
@@ -125,9 +128,9 @@ topmems<- inner_join(topmems, analysis.table)
 # QC, make sure id's linked properly between topmems and analysis.table
 
 clustercheck <- topmems %>%
-  filter(Cluster == "V4") %>%
+  filter(Cluster == "V12") %>%
   select(ID:PrimaryKey, Abies:Yucca) 
-temp <- filter(topmems, Pinus.edulis > 10)
+clustercheck <- filter(topmems, Pinus.edulis > 10)
 
 
 # Testing some other methods
@@ -255,7 +258,7 @@ high.mem.sums <- high.mem.sums %>%
   inner_join(high.mems.min) %>%
   inner_join(high.mems.max) %>%
   filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0)
-write.csv(high.mem.sums, "high.mem.nomixedcon.sums.csv")
+write.csv(high.mem.sums, "high.mem.sums.csv")
 
 # Test soil range
 temp2 <- high.mem.sums %>%

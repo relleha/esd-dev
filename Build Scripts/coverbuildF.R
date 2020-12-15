@@ -118,22 +118,39 @@ write.csv(total.foliar.wide, "total.foliar.wide.csv")
 
 
 ###### GATHER ADDITIONAL LPI INDICATORS
-# It looks like there are functions built into terradactyl that I originally missed 
-# to pull some of these indicators out...this could be rewritten to use these functions
-lpi.betweenplant <- pct_cover(lpi.tall.study, tall = TRUE, by_line = FALSE, hit = "any", code)
-lpi.betweenplant <- subset(lpi.betweenplant, nchar(as.character(lpi.betweenplant$indicator)) < 3)
-unique(lpi.betweenplant$indicator)
-lpi.betweenplant <- lpi.betweenplant %>%
-  group_by(PrimaryKey, indicator) %>%
-  summarise(Mean = mean(percent))
-# Filter for desired indicators
-lpi.betweenplant <- filter(lpi.betweenplant, indicator == "L" | indicator == "S" | indicator == "WL" |
-                             indicator == "R" | indicator == "CB" | indicator == "BR" | indicator == "GR" |
-                             indicator == "D" | indicator == "BY" | indicator == "HL")
+# Pull percent bare soil for each plot from LPI 
+bare.soil <- pct_cover_bare_soil(lpi.tall.study, tall = TRUE, by_line = FALSE)
 # Create wide table
-lpi.indicators.wide <- spread(lpi.betweenplant, indicator, Mean)
+bare.soil <- spread(bare.soil, indicator, percent)
+
+# Pull percent litter from LPI
+litter <- pct_cover_litter(lpi.tall.study, tall = TRUE, by_line = FALSE)
+# Create wide table
+litter <- spread(litter, indicator, percent)
+# LMF herbaceous litter is labeled as HL, AIM is labeled as L
+# Combine variables
+litter <- litter %>%
+  mutate(L = ifelse(L == 0, HL, L)) %>% 
+  select(-HL)
+
+# Other ground cover variables
+groundcover <- pct_cover_all_ground(lpi.tall.study, tall = TRUE, by_line = FALSE)
+# Spread to wide table 
+groundcover <- spread(groundcover, indicator, percent)
+# Choose indicators to keep
+# Don't pull bare soil from this table; this S indicator is providing a value for bare soil whether or not 
+# plant cover was present
+# LMF uses code RF for rock fragments; AIM uses R; combine
+groundcover <- select(groundcover, PrimaryKey, BR, R, RF, BY, CB, GR, ST)
+groundcover <- groundcover %>%
+  mutate(R = ifelse(R == 0, RF, R)) %>%
+  select(-RF)
+# Join cover indicators
+lpi.indicators <- bare.soil %>%
+  left_join(litter) %>%
+  left_join(groundcover)
 # Save to csv
-write.csv(lpi.indicators.wide, "lpi.indicators.wide.csv")
+write.csv(lpi.indicators.wide, "lpi.indicators.csv")
 
 
 ###### PULL IN GAP DATA
@@ -143,8 +160,12 @@ gap.lmf <- gather_gap(source.dsn, file_type = "gdb", source = "LMF", point_file 
 # Subset to study area
 gap.tdat <- subset(gap.tdat, gap.tdat$PrimaryKey %in% tdat.study.PK$PrimaryKey)
 gap.lmf <- subset(gap.lmf, gap.lmf$PrimaryKey %in% lmf.study.PK$PrimaryKey)
-# Get line length
+# Get line lengths
 tdat.lengths <- gap.tdat %>%
+  select(PrimaryKey, LineLengthAmount) %>%
+  mutate(LineLengthAmount = (LineLengthAmount * 100)) %>%
+  distinct()
+lmf.lengths <- gap.lmf %>%
   select(PrimaryKey, LineLengthAmount) %>%
   mutate(LineLengthAmount = (LineLengthAmount * 100)) %>%
   distinct()
@@ -169,7 +190,7 @@ gap.100.lmf <- gap.lmf %>%
   na.omit() %>%
   group_by(PrimaryKey, LineKey, Class) %>%
   summarise(Sum = sum(Gap)) %>%
-  left_join(tdat.lengths) %>%
+  left_join(lmf.lengths) %>%
   mutate(LinePercent = (Sum/LineLengthAmount)*100) %>%
   ungroup()
 lmf.gap.sums <- gap.100.lmf %>%
@@ -246,7 +267,7 @@ write.csv(ss.wide, "ss.wide.csv")
 
 ###### JOIN ALL COVER INDICATORS INTO SINGLE TABLE
 cover.indicators <- fgroups.foliar.wide %>%
-  left_join(lpi.indicators.wide) %>%
+  left_join(lpi.indicators) %>%
   left_join(total.foliar.wide) %>%
   left_join(gap.wide) %>%
   left_join(wide.heights) %>%
@@ -254,4 +275,5 @@ cover.indicators <- fgroups.foliar.wide %>%
 # Save to csv
 write.csv(cover.indicators, "cover.indicators.csv")
   
+
 
