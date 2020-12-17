@@ -56,6 +56,9 @@ na_count <-sapply(analysis.table, function(y) sum(length(which(is.na(y)))))
 na_count <- data.frame(na_count)
 na_count <- arrange(na_count, descending = TRUE)
 
+# Omit remainings NAs
+analysis.table <- na.omit(analysis.table)
+
 # Save as csv
 write.csv(analysis.table, "analysis.table.csv")
 

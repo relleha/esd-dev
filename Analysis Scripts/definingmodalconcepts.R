@@ -21,6 +21,10 @@ na_count <- arrange(na_count, descending = TRUE)
 analysis.table <- na.omit(analysis.table)
 # Give each row an ID column (rownumber)
 analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
+analysis.table$ID <- as.numeric(analysis.table$ID)
+
+temp <- select(analysis.table, ID, PrimaryKey, PlotID, S, Gap1, Gap2)
+str(temp)
 
 # Build vegetation bray-curtis matrix
 # Percent bare soil and proportion of large canopy gaps are included
@@ -132,48 +136,6 @@ clustercheck <- topmems %>%
   select(ID:PrimaryKey, Abies:Yucca) 
 clustercheck <- filter(topmems, Pinus.edulis > 10)
 
-
-# Testing some other methods
-head(veg.fanny$clustering)
-
-
-
-
-
-
-
-
-
-
-
-
-# Revise cluster number
-# Turn back into factors with V
-names(topmems)
-names(topmems)[names(topmems)=="Cluster"] <- "OldCluster"
-topmems <- mutate(topmems, Cluster = ifelse(OldCluster == "V1", 1,
-                                            ifelse(OldCluster == "V2", 10,
-                                                   ifelse(OldCluster == "V3", 15, 
-                                                          ifelse(OldCluster == "V4", 3, 
-                                                                 ifelse(OldCluster == "V5", 16,
-                                                                        ifelse(OldCluster == "V6", 9,
-                                                                               ifelse(OldCluster == "V7", 7,
-                                                                                      ifelse(OldCluster == "V8", 14,
-                                                                                             ifelse(OldCluster == "V9", 12,
-                                                                                                    ifelse(OldCluster == "V10", 6,
-                                                                                                           ifelse(OldCluster == "V11", 8, 
-                                                                                                                  ifelse(OldCluster == "V12", 2, 
-                                                                                                                         ifelse(OldCluster == "V13", 11,
-                                                                                                                                ifelse(OldCluster == "V14",5,
-                                                                                                                                       ifelse(OldCluster == "V15", 13, 4))))))))))))))))
-
-
-
-
-
-
-
-write.csv(topmems, "topmems.gen.csv")
 
 
 high.mems <- filter(topmems, MemVal > 0.5)
