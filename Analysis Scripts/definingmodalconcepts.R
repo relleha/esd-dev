@@ -11,14 +11,16 @@ library(cluster)
 analysis.table <- read.csv("analysis.table.csv")
 analysis.table <- select(analysis.table, -X)
 
+# NAs now omitted in "build analysis table"
 # Analyses can't handle NA values
 # If there are columns that have produced a lot of NAs that aren't desired for this part of the analysis, get rid of them
 # An then omit NA values
-na_count <-sapply(analysis.table, function(y) sum(length(which(is.na(y)))))
-na_count <- data.frame(na_count)
-na_count <- arrange(na_count, descending = TRUE)
+# na_count <-sapply(analysis.table, function(y) sum(length(which(is.na(y)))))
+# na_count <- data.frame(na_count)
+# na_count <- arrange(na_count, descending = TRUE)
 # Replace NAs or omit rows with NA values
-analysis.table <- na.omit(analysis.table)
+# analysis.table <- na.omit(analysis.table)
+names(analysis.table)
 # Give each row an ID column (rownumber)
 analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
 analysis.table$ID <- as.numeric(analysis.table$ID)
@@ -120,8 +122,6 @@ topmems <- fanny.mems %>%
   arrange(Cluster, MemVal)
 str(analysis.table)
 topmems$ID <- as.numeric(topmems$ID)
-analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
-analysis.table$ID <- as.numeric(analysis.table$ID)
 topmems<- inner_join(topmems, analysis.table)
 # This process relies on the ID column, created from row numbers, to link plots to clustering results
 # Unfortunately, no uniquely identifying information carries through the tables derived from clustering results
@@ -131,18 +131,21 @@ topmems<- inner_join(topmems, analysis.table)
 # Also, filter by a very distinct species to be sure that those plots have been clustered together
 # QC, make sure id's linked properly between topmems and analysis.table
 
+# Here, checking cluster 3 as the envfit vectors indicate that V3 should coincide with high cover of PIED
 clustercheck <- topmems %>%
-  filter(Cluster == "V12") %>%
-  select(ID:PrimaryKey, Abies:Yucca) 
-clustercheck <- filter(topmems, Pinus.edulis > 10)
+  filter(Cluster == "V3") %>%
+  select(ID:PrimaryKey, Pinus.edulis) 
 
+# Save to csv
+write.csv(topmems, "topmems.csv")
 
-
-high.mems <- filter(topmems, MemVal > 0.5)
-low.mems <- filter(topmems, MemVal < 0.5)
+####################
+high.mems <- filter(topmems, MemVal > 0.6)
+#
+low.mems <- filter(topmems, MemVal < 0.6)
 write.csv(high.mems, "highmems.gen.noobvs.csv")
 write.csv(low.mems, "lowmems.gen.csv")
-# 139 are high (65%)
+# 138 are high (65%)
 # 74 low (35%)
 
 
