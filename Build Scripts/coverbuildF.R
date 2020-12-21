@@ -10,6 +10,9 @@ setwd("C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables")
 # Install/load
 library(tidyverse)
 
+# Set source.dsn
+source.dsn <-"D:\\GIS\\TerrADat_070119.gdb"
+
 # Needs terradactyl functions: gather_lpi.R, species.R, pct_cover.R, gather_gap.R, gather.height.R, 
 # species_inventory.R, cover.indicators.R, gather_soilstability.R
 
@@ -29,7 +32,7 @@ sprich$Presence <- 1
 sprich.count <- sprich %>%
   group_by(Species) %>%
   summarize(Count = sum(Presence))
-# Keep species with count > 2
+# Keep species with count > 1
 # Save to csv and use to assign functional groups to every species present in study area
 sprich.count <- filter(sprich.count, Count > 1)
 write.csv(sprich.count, "sprich.count.csv")
@@ -50,7 +53,7 @@ missingdatacheck <- sprich[rowSums(is.na(sprich)) > 0, ]
 # Remove duplicates 
 sprich <- distinct(sprich)
 # Reformat as wide table
-sprich.wide <- spread(sprich, Group, Presence, fill = 1)
+sprich.wide <- spread(sprich, Group, Presence, fill = 0)
 # Save to csv
 write.csv(sprich.wide, "sprich.wide.csv")
 # Note: this table could be joined to the analysis table and used in ordination and clustering if desired
