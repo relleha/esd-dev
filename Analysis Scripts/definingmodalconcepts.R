@@ -220,6 +220,28 @@ high.freq <- sprich.high %>%
 write.csv(high.freq, "high.freq.csv")
 
 
+
+###### FUZZY SET ORDINATION
+# Fuzzy set ordination can help determine whether an environmental variable is influential in 
+# constraining vegetation community composition and produces a correlation between actual 
+# values of environmental variables and values predicted based on vegetation
+library(fso)
+# FSO on elevation
+elev.fso <- fso(analysis.table$Elevation, fg.foliar.dist, permute = 1000)
+plot(elev.fso, xlab = "Elevation", ylab = "Apparent Elevation")
+# FSO on soil horizon of maximum effervescence 
+eff.fso <- fso(analysis.table$HZUpperMaxEff, fg.foliar.dist)
+plot(eff.fso, xlab = "Value", ylab = "Apparent")
+# The following will run FSO on multiple variables
+# The correlations of each are displayed with summary() and a correlation matrix of the derived fuzzy sets
+# They can be plotted by name
+vars.fso <- fso(~ analysis.table$Elevation + analysis.table$AvgPrecip + analysis.table$Slope + 
+                  analysis.table$TempMin + analysis.table$Depth +
+                  analysis.table$MaxEff + analysis.table$HZUpperMaxEff, fg.foliar.dist)
+summary(vars.fso)
+plot(vars.fso, "analysis.table$Elevation")
+
+
 ###### SUMMARIZE ABIOTIC VARIABLES ACROSS HIGH MEMBERSHIP PLOTS
 names(high.mems)
 high.abiotics <- high.mems %>%
@@ -236,66 +258,17 @@ high.abiotics <- high.mems %>%
             MaxR = max(R)) 
 
 
-###### LOOKING MORE CLOSELY AT TREATED PLOTS
-# Filter treated plots
-treated <- filter(topmems, TreatCat != "N")
-# 79 treated plots
-treated.high <- filter(high.mems, TreatCat != "N")
-# 53 of the treated plots have high membership values (26 do not; 33%)
-# How many treated plots in each cluster?
-table(high.mems$Cluster)
-table(treated.high$Cluster)
-# Treatment plot
-treated <- mutate(treated, TreatName = ifelse(TreatCat == "C", "Chemical",
-                                              ifelse(TreatCat == "F", "Fire",
-                                                     ifelse(TreatCat == "M", "Mechanical", "Mechanical/Seeded"))))
+###### RENAME CLUSTERS
+# If desired, rename/reorder clusters so that similar groups follow numerically
 
 
-ggplot(treated, aes(fill = as.factor(Cluster), x = TreatCat, y = as.factor(Cluster))) + geom_bar(position = "fill", stat = "identity") +
-  scale_fill_manual(values = c("olivedrab3", "cyan",  "greenyellow", "royalblue4", "green3", "royalblue2",
-                               "peru", "aquamarine3", "magenta2", "yellow3", "gray48", "black", "yellow" )) + 
-  labs(title = "Vegetation clusters within treatments", x = "Treatment Type", y = "Proportion of Treatment", fill = "Vegetation Cluster") +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),  
-        axis.title.x = element_text(face = "bold"), axis.title.y = element_text(face = "bold"),
-        legend.title = element_text(size = 10, face = "bold"), legend.text = element_text(size = 10))
-
-
-
-
-
-
-###### LOOK AT INDICATOR SPECIES WITHIN CLUSTERS
-indval <- indval(fg.foliar, topmems$Cluster)
-summary(indval)
-
-
-
-# Ordination plots of highmems, treatments, etc. as factors
-library(BiodiversityR)
-
-oplot <- ordiplot(vegPCA, type = "none")
-ordisymbol(oplot, analysis.table, factor = "TreatCat", legend.x = "topright", rainbow.colors = TRUE, cex = 0.9, bg = "gray")
-ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
-oplot <- ordiplot(vegPCA, type = "none")
-analysis.table$MLRA <- as.factor(analysis.table$MLRA)
-oplot <- ordiplot(vegPCA, type = "none")
-ordisymbol(oplot, analysis.table, factor = "MLRA", legend.x = "topright", rainbow.colors = TRUE, cex = 0.9, bg = "gray")
-ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
-
-
-
-# FSO
-library(fso)
-elev.fso <- fso(analysis.table$Elevation, fg.foliar.dist, permute = 1000)
-plot(elev.fso, xlab = "Elevation", ylab = "Apparent Elevation")
-fso <- fso(analysis.table$HZUpperMaxEff, fg.foliar.dist)
-plot(fso, xlab = "Value", ylab = "Apparent")
-
-vars.fso <- fso(~ analysis.table$Elevation + analysis.table$AvgPrecip + analysis.table$Slope + analysis.table$TempMin +
-                  analysis.table$Depth +
-                  analysis.table$MaxEff + analysis.table$HZUpperMaxEff, fg.foliar.dist)
-summary(vars.fso)
-
-
-
+###### ASSIGNING FUZZY PLOTS
+# The modal concepts now need to be verified by looking at plot pictures and the summary statistics
+# Fuzzy plots will be reviewed on an individual basis, in an excel table of lowmems, where functional group 
+# foliar covers can be compared to modal concept summaries
+# Plot pictures will be very helpful as well 
+# They should be assigned to existing modal concepts or new modal concepts underrepresented by the monitoring
+# data as needed
+# The file with final assignments can then be imported back into R as a csv, as well as used in JMP for 
+# partition analysis with the vegetation communities as the response variable
 
