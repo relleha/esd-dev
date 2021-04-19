@@ -1,0 +1,936 @@
+"","SiteGroup","Cluster","Species","MeanCover","MinCover","MaxCover","SDCover"
+"1","1: Gorge Rim",1,"Artemisia.tridentata",28,18.7,37.3,13.2
+"2","1: Gorge Rim",1,"Bouteloua.B",18.7,15.3,22,4.7
+"3","1: Gorge Rim",1,"Elymus.B",6,0,12,8.5
+"4","1: Gorge Rim",1,"Elymus.R",12,0.7,23.3,16
+"5","1: Gorge Rim",1,"Gap2",17.9,12.1,23.8,8.3
+"6","1: Gorge Rim",1,"Gutierrezia",2.7,2,3.3,0.9
+"7","1: Gorge Rim",1,"Pleuraphis.B",7,0.7,13.3,9
+"8","1: Gorge Rim",1,"S",19,9.3,28.7,13.7
+"9","1: Gorge Rim",1,"SLN",10.7,9.3,12,1.9
+"10","1: Gorge Rim",2,"Artemisia.tridentata",47.3,47.3,47.3,NA
+"11","1: Gorge Rim",2,"Bouteloua.B",12,12,12,NA
+"12","1: Gorge Rim",2,"Echinocereus",0.7,0.7,0.7,NA
+"13","1: Gorge Rim",2,"Elymus.R",2,2,2,NA
+"14","1: Gorge Rim",2,"Ericameria",4.7,4.7,4.7,NA
+"15","1: Gorge Rim",2,"Gap2",27.1,27.1,27.1,NA
+"16","1: Gorge Rim",2,"Opuntia",1.3,1.3,1.3,NA
+"17","1: Gorge Rim",2,"Pinus.edulis",1.3,1.3,1.3,NA
+"18","1: Gorge Rim",2,"Pleuraphis.B",3.3,3.3,3.3,NA
+"19","1: Gorge Rim",2,"S",18,18,18,NA
+"20","1: Gorge Rim",2,"Sphaeralcea",2,2,2,NA
+"21","1: Gorge Rim",3,"Aristida.B",0.4,0,3.3,1.2
+"22","1: Gorge Rim",3,"Artemisia.tridentata",23.3,17.3,36,5.7
+"23","1: Gorge Rim",3,"Atriplex",0.1,0,0.7,0.2
+"24","1: Gorge Rim",3,"Bouteloua.B",7.2,0,18.7,6
+"25","1: Gorge Rim",3,"Chamaesyce",0.1,0,0.7,0.2
+"26","1: Gorge Rim",3,"Elymus.B",1.2,0,3.3,1.2
+"27","1: Gorge Rim",3,"Elymus.R",2.4,0,14.7,5.1
+"28","1: Gorge Rim",3,"Eriogonum",0.2,0,1.3,0.5
+"29","1: Gorge Rim",3,"Gap2",25.7,12.8,50.7,12.2
+"30","1: Gorge Rim",3,"Gutierrezia",7.6,0,18,6.2
+"31","1: Gorge Rim",3,"Hesperostipa.B",0.2,0,1.3,0.5
+"32","1: Gorge Rim",3,"Lepidium",0.1,0,0.7,0.2
+"33","1: Gorge Rim",3,"Muhlenbergia.B",0.2,0,1.3,0.5
+"34","1: Gorge Rim",3,"Opuntia",0.4,0,1.3,0.6
+"35","1: Gorge Rim",3,"Pleuraphis.B",1.9,0,6,2.3
+"36","1: Gorge Rim",3,"S",44.8,38.7,52.7,4.2
+"37","1: Gorge Rim",3,"SLN",0.3,0,2.7,0.9
+"38","1: Gorge Rim",15,"Agropyron.B",26.7,26.7,26.7,NA
+"39","1: Gorge Rim",15,"Artemisia.tridentata",6,6,6,NA
+"40","1: Gorge Rim",15,"Bouteloua.B",6,6,6,NA
+"41","1: Gorge Rim",15,"Elymus.R",5.3,5.3,5.3,NA
+"42","1: Gorge Rim",15,"Ericameria",0.7,0.7,0.7,NA
+"43","1: Gorge Rim",15,"Gap2",39.7,39.7,39.7,NA
+"44","1: Gorge Rim",15,"S",34,34,34,NA
+"45","10: Volcanic Cones",6,"Achnatherum.B",0.3,0,2,0.7
+"46","10: Volcanic Cones",6,"Artemisia.tridentata",0.9,0,6.7,2.2
+"47","10: Volcanic Cones",6,"Bouteloua.B",2.1,0,5.3,2
+"48","10: Volcanic Cones",6,"Cercocarpus",0.4,0,2,0.7
+"49","10: Volcanic Cones",6,"Cymopterus",0.1,0,0.7,0.2
+"50","10: Volcanic Cones",6,"Elymus.B",0.2,0,2,0.6
+"51","10: Volcanic Cones",6,"Elymus.R",0.3,0,2.7,0.8
+"52","10: Volcanic Cones",6,"Ericameria",0.1,0,0.7,0.2
+"53","10: Volcanic Cones",6,"Eriogonum",0.1,0,0.7,0.2
+"54","10: Volcanic Cones",6,"Festuca.B",0.3,0,2,0.7
+"55","10: Volcanic Cones",6,"Gap2",33.7,14.9,50.9,11.9
+"56","10: Volcanic Cones",6,"Gutierrezia",0.1,0,0.7,0.2
+"57","10: Volcanic Cones",6,"Hesperostipa.B",0.2,0,1.3,0.4
+"58","10: Volcanic Cones",6,"Hymenoxys",0.1,0,1.3,0.4
+"59","10: Volcanic Cones",6,"Juniperus.monosperma",1.1,0,10.7,3.1
+"60","10: Volcanic Cones",6,"Juniperus.scopulorum",6.2,0,28,10.4
+"61","10: Volcanic Cones",6,"Koeleria.B",0.8,0,4,1.3
+"62","10: Volcanic Cones",6,"Lupinus",0.1,0,0.7,0.2
+"63","10: Volcanic Cones",6,"Opuntia",0.1,0,0.7,0.3
+"64","10: Volcanic Cones",6,"Penstemon",0.1,0,0.7,0.2
+"65","10: Volcanic Cones",6,"Physaria",0.1,0,0.7,0.2
+"66","10: Volcanic Cones",6,"Pinus.edulis",43.7,30.7,56,9.9
+"67","10: Volcanic Cones",6,"Pinus.ponderosa",0.3,0,4,1.2
+"68","10: Volcanic Cones",6,"Piptatheropsis.B",1.1,0,12.7,3.7
+"69","10: Volcanic Cones",6,"Pleuraphis.B",0.1,0,1.3,0.4
+"70","10: Volcanic Cones",6,"Quercus",1,0,12,3.5
+"71","10: Volcanic Cones",6,"S",12.3,2,17.3,4.7
+"72","10: Volcanic Cones",6,"SLN",0.1,0,0.7,0.2
+"73","10: Volcanic Cones",6,"Sporobolus.B",1.6,0,8.7,2.9
+"74","10: Volcanic Cones",6,"Symphoricarpos",0.2,0,2,0.6
+"75","10: Volcanic Cones",7,"Achnatherum.B",0.4,0,1.3,0.8
+"76","10: Volcanic Cones",7,"Antennaria",0.4,0,1.3,0.8
+"77","10: Volcanic Cones",7,"Artemisia.F",0.2,0,0.7,0.4
+"78","10: Volcanic Cones",7,"Artemisia.tridentata",1.6,0,4.7,2.7
+"79","10: Volcanic Cones",7,"Bouteloua.B",2.2,0,3.3,1.9
+"80","10: Volcanic Cones",7,"Cercocarpus",2.4,0,7.3,4.2
+"81","10: Volcanic Cones",7,"Clematis",0.2,0,0.7,0.4
+"82","10: Volcanic Cones",7,"Elymus.R",0.2,0,0.7,0.4
+"83","10: Volcanic Cones",7,"Eriogonum",0.4,0,1.3,0.8
+"84","10: Volcanic Cones",7,"Festuca.B",0.9,0,2.7,1.5
+"85","10: Volcanic Cones",7,"Gap2",34.1,13.9,48.3,18
+"86","10: Volcanic Cones",7,"Gutierrezia",0.7,0,1.3,0.7
+"87","10: Volcanic Cones",7,"Hesperostipa.B",1.6,0,4,2.1
+"88","10: Volcanic Cones",7,"Heterotheca",0.4,0,1.3,0.8
+"89","10: Volcanic Cones",7,"Juniperus.monosperma",4,0,7.3,3.7
+"90","10: Volcanic Cones",7,"Juniperus.scopulorum",7.6,0,22.7,13.1
+"91","10: Volcanic Cones",7,"Lupinus",0.4,0,1.3,0.8
+"92","10: Volcanic Cones",7,"Nox",0.2,0,0.7,0.4
+"93","10: Volcanic Cones",7,"Penstemon",0.7,0,1.3,0.7
+"94","10: Volcanic Cones",7,"Pinus.edulis",9.8,0,28,15.8
+"95","10: Volcanic Cones",7,"Poa.B",2.2,0,5.3,2.8
+"96","10: Volcanic Cones",7,"Pseudotsuga",14.2,0,42.7,24.6
+"97","10: Volcanic Cones",7,"Ribes",0.7,0,1.3,0.7
+"98","10: Volcanic Cones",7,"S",12.2,2,21.3,9.7
+"99","10: Volcanic Cones",17,"Abies",0.3,0,0.7,0.5
+"100","10: Volcanic Cones",17,"Achnatherum.B",1,0,2,1.4
+"101","10: Volcanic Cones",17,"Amelanchier",1,0,2,1.4
+"102","10: Volcanic Cones",17,"Artemisia.F",0.3,0,0.7,0.5
+"103","10: Volcanic Cones",17,"Artemisia.tridentata",0.3,0,0.7,0.5
+"104","10: Volcanic Cones",17,"Cercocarpus",0.3,0,0.7,0.5
+"105","10: Volcanic Cones",17,"Elymus.B",1,0,2,1.4
+"106","10: Volcanic Cones",17,"Elymus.R",0.3,0,0.7,0.5
+"107","10: Volcanic Cones",17,"Festuca.B",11,0,22,15.6
+"108","10: Volcanic Cones",17,"Gap2",15,4.7,25.3,14.6
+"109","10: Volcanic Cones",17,"Juniperus.monosperma",2.7,0,5.3,3.8
+"110","10: Volcanic Cones",17,"Poa.B",0.3,0,0.7,0.5
+"111","10: Volcanic Cones",17,"Quercus",35.3,30,40.7,7.5
+"112","10: Volcanic Cones",17,"Rosa",0.3,0,0.7,0.5
+"113","10: Volcanic Cones",17,"S",5.3,2,8.7,4.7
+"114","10: Volcanic Cones",17,"Sedge",15.7,0,31.3,22.2
+"115","10: Volcanic Cones",17,"Solidago",0.3,0,0.7,0.5
+"116","10: Volcanic Cones",17,"Sporobolus.B",2.7,0.7,4.7,2.8
+"117","10: Volcanic Cones",17,"Symphoricarpos",0.3,0,0.7,0.5
+"118","10: Volcanic Cones",17,"Thermopsis",0.7,0,1.3,0.9
+"119","10: Volcanic Cones",19,"Achnatherum.B",1.3,1.3,1.3,NA
+"120","10: Volcanic Cones",19,"Artemisia.tridentata",12,12,12,NA
+"121","10: Volcanic Cones",19,"Bouteloua.B",4,4,4,NA
+"122","10: Volcanic Cones",19,"Elymus.B",1.3,1.3,1.3,NA
+"123","10: Volcanic Cones",19,"Elymus.R",3.3,3.3,3.3,NA
+"124","10: Volcanic Cones",19,"Gap2",47.7,47.7,47.7,NA
+"125","10: Volcanic Cones",19,"Gutierrezia",2.7,2.7,2.7,NA
+"126","10: Volcanic Cones",19,"Juniperus.scopulorum",0.7,0.7,0.7,NA
+"127","10: Volcanic Cones",19,"Pinus.edulis",2.7,2.7,2.7,NA
+"128","10: Volcanic Cones",19,"Pinus.ponderosa",4,4,4,NA
+"129","10: Volcanic Cones",19,"S",42,42,42,NA
+"130","2: Mesic Alkaline Plains",1,"Artemisia.tridentata",22.7,16.7,30,5
+"131","2: Mesic Alkaline Plains",1,"Atriplex",0.1,0,0.7,0.3
+"132","2: Mesic Alkaline Plains",1,"Bouteloua.B",26.3,16.7,39.3,9.3
+"133","2: Mesic Alkaline Plains",1,"Chrysothamnus",0.5,0,2.7,1.2
+"134","2: Mesic Alkaline Plains",1,"Elymus.B",4.5,2,8.7,2.8
+"135","2: Mesic Alkaline Plains",1,"Elymus.R",0.4,0,2,0.9
+"136","2: Mesic Alkaline Plains",1,"Gap2",16.7,4,29.8,9.6
+"137","2: Mesic Alkaline Plains",1,"Gutierrezia",9.9,2,33.3,13.2
+"138","2: Mesic Alkaline Plains",1,"Kraschenninikovia.",0.1,0,0.7,0.3
+"139","2: Mesic Alkaline Plains",1,"Opuntia",0.4,0,1.3,0.6
+"140","2: Mesic Alkaline Plains",1,"Pinus.edulis",0.1,0,0.7,0.3
+"141","2: Mesic Alkaline Plains",1,"S",22.7,16,28,4.4
+"142","2: Mesic Alkaline Plains",2,"Achnatherum.B",0.3,0,1.3,0.7
+"143","2: Mesic Alkaline Plains",2,"Artemisia.tridentata",35.5,26,53.3,12.9
+"144","2: Mesic Alkaline Plains",2,"Bouteloua.B",6.7,0.7,17.3,7.4
+"145","2: Mesic Alkaline Plains",2,"Cercocarpus",0.5,0,2,1
+"146","2: Mesic Alkaline Plains",2,"Elymus.B",0.3,0,0.7,0.4
+"147","2: Mesic Alkaline Plains",2,"Elymus.R",3.3,0,9.3,4.3
+"148","2: Mesic Alkaline Plains",2,"Ericameria",0.2,0,0.7,0.3
+"149","2: Mesic Alkaline Plains",2,"Gap2",27.4,17.1,34.4,8.2
+"150","2: Mesic Alkaline Plains",2,"Gutierrezia",0.7,0,1.3,0.8
+"151","2: Mesic Alkaline Plains",2,"Hesperostipa.B",4,0,16,8
+"152","2: Mesic Alkaline Plains",2,"Juniperus.monosperma",1.3,0,5.3,2.7
+"153","2: Mesic Alkaline Plains",2,"Juniperus.scopulorum",0.3,0,1.3,0.7
+"154","2: Mesic Alkaline Plains",2,"Phacelia",0.2,0,0.7,0.3
+"155","2: Mesic Alkaline Plains",2,"Physaria",0.2,0,0.7,0.3
+"156","2: Mesic Alkaline Plains",2,"Pinus.edulis",3.3,0,7.3,3
+"157","2: Mesic Alkaline Plains",2,"S",27.7,17.3,37.3,8.5
+"158","2: Mesic Alkaline Plains",2,"SLN",0.5,0,2,1
+"159","2: Mesic Alkaline Plains",2,"Yucca",0.2,0,0.7,0.3
+"160","2: Mesic Alkaline Plains",3,"Achnatherum.B",0.1,0,0.7,0.3
+"161","2: Mesic Alkaline Plains",3,"Agropyron.B",0.6,0,3.3,1.4
+"162","2: Mesic Alkaline Plains",3,"Artemisia.tridentata",23.4,18.7,31.3,5.4
+"163","2: Mesic Alkaline Plains",3,"Atriplex",2.4,0,14.7,6
+"164","2: Mesic Alkaline Plains",3,"Bouteloua.B",5.8,0,13.3,5.2
+"165","2: Mesic Alkaline Plains",3,"Chrysothamnus",1.6,0,5.3,2.3
+"166","2: Mesic Alkaline Plains",3,"Elymus.B",1.3,0,2.7,1.5
+"167","2: Mesic Alkaline Plains",3,"Elymus.R",2.4,0,10,4.1
+"168","2: Mesic Alkaline Plains",3,"Ericameria",0.2,0,1.3,0.5
+"169","2: Mesic Alkaline Plains",3,"Gap2",30.7,5.3,46.9,14
+"170","2: Mesic Alkaline Plains",3,"Gutierrezia",3.1,0,9.3,4.8
+"171","2: Mesic Alkaline Plains",3,"Muhlenbergia.B",0.1,0,0.7,0.3
+"172","2: Mesic Alkaline Plains",3,"Opuntia",0.2,0,0.7,0.3
+"173","2: Mesic Alkaline Plains",3,"Oxytropis",0.2,0,1.3,0.5
+"174","2: Mesic Alkaline Plains",3,"Phacelia",0.1,0,0.7,0.3
+"175","2: Mesic Alkaline Plains",3,"Pinus.edulis",0.1,0,0.7,0.3
+"176","2: Mesic Alkaline Plains",3,"S",37.3,33.3,40.7,2.5
+"177","2: Mesic Alkaline Plains",3,"SLN",0.3,0,0.7,0.4
+"178","2: Mesic Alkaline Plains",3,"Sphaeralcea",0.1,0,0.7,0.3
+"179","2: Mesic Alkaline Plains",3,"Sporobolus.B",0.4,0,2.7,1.1
+"180","2: Mesic Alkaline Plains",8,"Artemisia.tridentata",18.7,18.7,18.7,NA
+"181","2: Mesic Alkaline Plains",8,"Bouteloua.B",14.7,14.7,14.7,NA
+"182","2: Mesic Alkaline Plains",8,"Elymus.R",18,18,18,NA
+"183","2: Mesic Alkaline Plains",8,"Gap2",9.1,9.1,9.1,NA
+"184","2: Mesic Alkaline Plains",8,"S",34.7,34.7,34.7,NA
+"185","2: Mesic Alkaline Plains",8,"SLN",5.3,5.3,5.3,NA
+"186","2: Mesic Alkaline Plains",10,"Agropyron.B",0.4,0,1.3,0.8
+"187","2: Mesic Alkaline Plains",10,"Artemisia.tridentata",8,4,10.7,3.5
+"188","2: Mesic Alkaline Plains",10,"Bouteloua.B",10,2.7,24,12.1
+"189","2: Mesic Alkaline Plains",10,"Chrysothamnus",0.4,0,1.3,0.8
+"190","2: Mesic Alkaline Plains",10,"Elymus.B",1.8,0,5.3,3.1
+"191","2: Mesic Alkaline Plains",10,"Elymus.R",25.1,20.7,32,6
+"192","2: Mesic Alkaline Plains",10,"Gap2",23.1,10.1,33.6,11.9
+"193","2: Mesic Alkaline Plains",10,"Gutierrezia",14.4,0,27.3,13.7
+"194","2: Mesic Alkaline Plains",10,"Phlox",0.7,0,2,1.2
+"195","2: Mesic Alkaline Plains",10,"S",27.1,26,28.7,1.4
+"196","2: Mesic Alkaline Plains",10,"Sphaeralcea",0.2,0,0.7,0.4
+"197","2: Mesic Alkaline Plains",13,"Artemisia.tridentata",7.6,0.6,14.7,9.9
+"198","2: Mesic Alkaline Plains",13,"Atriplex",1.2,0,2.5,1.8
+"199","2: Mesic Alkaline Plains",13,"Bouteloua.B",54.3,51.2,57.3,4.3
+"200","2: Mesic Alkaline Plains",13,"Elymus.B",8.6,2.5,14.7,8.6
+"201","2: Mesic Alkaline Plains",13,"Elymus.R",2.3,0,4.7,3.3
+"202","2: Mesic Alkaline Plains",13,"Gap2",4.8,0,9.7,6.9
+"203","2: Mesic Alkaline Plains",13,"Gutierrezia",2.5,0,5,3.5
+"204","2: Mesic Alkaline Plains",13,"Nox",0.3,0,0.6,0.4
+"205","2: Mesic Alkaline Plains",13,"S",11.6,10,13.1,2.2
+"206","2: Mesic Alkaline Plains",13,"SLN",0.3,0,0.7,0.5
+"207","2: Mesic Alkaline Plains",13,"Sporobolus.B",0.3,0,0.6,0.4
+"208","2: Mesic Alkaline Plains",14,"Artemisia.frigida",0.7,0,1.3,0.9
+"209","2: Mesic Alkaline Plains",14,"Artemisia.tridentata",8.7,4.7,12.7,5.7
+"210","2: Mesic Alkaline Plains",14,"Bouteloua.B",32.3,31.3,33.3,1.4
+"211","2: Mesic Alkaline Plains",14,"Chrysothamnus",0.3,0,0.7,0.5
+"212","2: Mesic Alkaline Plains",14,"Elymus.B",14.7,2.7,26.7,17
+"213","2: Mesic Alkaline Plains",14,"Elymus.R",0.7,0,1.3,0.9
+"214","2: Mesic Alkaline Plains",14,"Gap2",6.1,5.3,6.8,1.1
+"215","2: Mesic Alkaline Plains",14,"Gutierrezia",13.3,10.7,16,3.8
+"216","2: Mesic Alkaline Plains",14,"Kraschenninikovia.",2.7,0,5.3,3.8
+"217","2: Mesic Alkaline Plains",14,"Muhlenbergia.B",6,0,12,8.5
+"218","2: Mesic Alkaline Plains",14,"S",15.7,10.7,20.7,7.1
+"219","2: Mesic Alkaline Plains",14,"Sphaeralcea",0.7,0,1.3,0.9
+"220","2: Mesic Alkaline Plains",15,"Achnatherum.B",0.9,0,2.7,1.5
+"221","2: Mesic Alkaline Plains",15,"Agropyron.B",1.8,0,5.3,3.1
+"222","2: Mesic Alkaline Plains",15,"Artemisia.frigida",6.2,0,18.7,10.8
+"223","2: Mesic Alkaline Plains",15,"Artemisia.tridentata",1.8,0,4,2
+"224","2: Mesic Alkaline Plains",15,"Bouteloua.B",15.1,10,20.7,5.3
+"225","2: Mesic Alkaline Plains",15,"Chrysothamnus",0.2,0,0.7,0.4
+"226","2: Mesic Alkaline Plains",15,"Elymus.B",9.8,6.7,12.7,3
+"227","2: Mesic Alkaline Plains",15,"Elymus.R",4.4,0,8.7,4.3
+"228","2: Mesic Alkaline Plains",15,"Ericameria",0.2,0,0.7,0.4
+"229","2: Mesic Alkaline Plains",15,"Gap2",17.3,12.7,20.1,4
+"230","2: Mesic Alkaline Plains",15,"Gutierrezia",4.2,2,8,3.3
+"231","2: Mesic Alkaline Plains",15,"Kraschenninikovia.",0.9,0,2.7,1.5
+"232","2: Mesic Alkaline Plains",15,"Nox",0.2,0,0.7,0.4
+"233","2: Mesic Alkaline Plains",15,"S",36.4,31.3,40.7,4.7
+"234","2: Mesic Alkaline Plains",15,"SLN",2,0,4.7,2.4
+"235","2: Mesic Alkaline Plains",15,"Sphaeralcea",0.9,0.7,1.3,0.4
+"236","2: Mesic Alkaline Plains",16,"Agropyron.B",1.7,0,3.3,2.4
+"237","2: Mesic Alkaline Plains",16,"Artemisia.frigida",3.7,0,7.3,5.2
+"238","2: Mesic Alkaline Plains",16,"Artemisia.tridentata",5,3.3,6.7,2.4
+"239","2: Mesic Alkaline Plains",16,"Bouteloua.B",9.7,2.7,16.7,9.9
+"240","2: Mesic Alkaline Plains",16,"Elymus.B",0.3,0,0.7,0.5
+"241","2: Mesic Alkaline Plains",16,"Elymus.R",8,5.3,10.7,3.8
+"242","2: Mesic Alkaline Plains",16,"Gap2",38.5,36.5,40.5,2.8
+"243","2: Mesic Alkaline Plains",16,"Gutierrezia",7.7,2,13.3,8
+"244","2: Mesic Alkaline Plains",16,"Nox",0.3,0,0.7,0.5
+"245","2: Mesic Alkaline Plains",16,"S",46.3,30,62.7,23.1
+"246","2: Mesic Alkaline Plains",16,"SLN",1.3,0,2.7,1.9
+"247","3: Frigid Alkaline Plains",4,"Aristida.B",0,0,0.7,0.2
+"248","3: Frigid Alkaline Plains",4,"Artemisia.arbuscula",0.2,0,3.3,0.8
+"249","3: Frigid Alkaline Plains",4,"Artemisia.frigida",2.5,0,22,5.7
+"250","3: Frigid Alkaline Plains",4,"Artemisia.tridentata",0.5,0,8.7,2.2
+"251","3: Frigid Alkaline Plains",4,"Atriplex",0.1,0,0.7,0.2
+"252","3: Frigid Alkaline Plains",4,"Bouteloua.B",17,4.7,30.7,6.5
+"253","3: Frigid Alkaline Plains",4,"Chrysothamnus",3.2,0,16.7,5.1
+"254","3: Frigid Alkaline Plains",4,"Elymus.B",7.8,0,33.3,7.9
+"255","3: Frigid Alkaline Plains",4,"Elymus.R",2.5,0,14.7,5
+"256","3: Frigid Alkaline Plains",4,"Ericameria",0.1,0,1.3,0.3
+"257","3: Frigid Alkaline Plains",4,"Gap2",11,4,23.3,4.9
+"258","3: Frigid Alkaline Plains",4,"Gutierrezia",1.8,0,8,2.1
+"259","3: Frigid Alkaline Plains",4,"Kraschenninikovia.",15.1,5.3,26.7,6.4
+"260","3: Frigid Alkaline Plains",4,"Muhlenbergia.B",1.8,0,7.3,2.1
+"261","3: Frigid Alkaline Plains",4,"Nox",0.8,0,12.7,3.2
+"262","3: Frigid Alkaline Plains",4,"Opuntia",0,0,0.7,0.2
+"263","3: Frigid Alkaline Plains",4,"Physaria",0,0,0.7,0.2
+"264","3: Frigid Alkaline Plains",4,"Piptatheropsis.B",0.1,0,0.7,0.3
+"265","3: Frigid Alkaline Plains",4,"S",21.8,8,32,6.1
+"266","3: Frigid Alkaline Plains",4,"SLN",0.3,0,2.7,0.8
+"267","3: Frigid Alkaline Plains",4,"Sphaeralcea",0.1,0,2,0.5
+"268","3: Frigid Alkaline Plains",4,"Sporobolus.B",0.3,0,2.7,0.7
+"269","3: Frigid Alkaline Plains",5,"Achnatherum.B",0.1,0,1.3,0.4
+"270","3: Frigid Alkaline Plains",5,"Agropyron.B",0.2,0,2.7,0.6
+"271","3: Frigid Alkaline Plains",5,"Artemisia.frigida",4.2,0,23.3,6.3
+"272","3: Frigid Alkaline Plains",5,"Artemisia.tridentata",0,0,0.7,0.2
+"273","3: Frigid Alkaline Plains",5,"Atriplex",0.6,0,5.3,1.6
+"274","3: Frigid Alkaline Plains",5,"Bouteloua.B",6.2,0,18,4.3
+"275","3: Frigid Alkaline Plains",5,"Chrysothamnus",2.8,0,11.3,4.1
+"276","3: Frigid Alkaline Plains",5,"Elymus.B",5,0,20.7,5.1
+"277","3: Frigid Alkaline Plains",5,"Elymus.R",2.6,0,38,9.2
+"278","3: Frigid Alkaline Plains",5,"Gap2",18.1,4.9,36.3,8.6
+"279","3: Frigid Alkaline Plains",5,"Gutierrezia",2.9,0,12,3.5
+"280","3: Frigid Alkaline Plains",5,"Kraschenninikovia.",20,6,47.3,10.5
+"281","3: Frigid Alkaline Plains",5,"Lepidium",0,0,0.7,0.2
+"282","3: Frigid Alkaline Plains",5,"Muhlenbergia.B",1.7,0,7.3,2.6
+"283","3: Frigid Alkaline Plains",5,"Nox",0.1,0,0.7,0.2
+"284","3: Frigid Alkaline Plains",5,"Opuntia",0,0,0.7,0.2
+"285","3: Frigid Alkaline Plains",5,"Piptatheropsis.B",0.2,0,4,1
+"286","3: Frigid Alkaline Plains",5,"S",36.3,24.7,44.7,5.4
+"287","3: Frigid Alkaline Plains",5,"SLN",0.3,0,1.3,0.5
+"288","3: Frigid Alkaline Plains",5,"Sphaeralcea",0.2,0,1.3,0.4
+"289","3: Frigid Alkaline Plains",5,"Sporobolus.B",0.2,0,3.3,0.8
+"290","3: Frigid Alkaline Plains",5,"Tetradymia",0.1,0,1.3,0.3
+"291","3: Frigid Alkaline Plains",8,"Artemisia.F",1.7,0,5,2.9
+"292","3: Frigid Alkaline Plains",8,"Artemisia.tridentata",3.8,0,11.3,6.5
+"293","3: Frigid Alkaline Plains",8,"Bouteloua.B",27.6,24.8,32.7,4.4
+"294","3: Frigid Alkaline Plains",8,"Chrysothamnus",2,0,6,3.5
+"295","3: Frigid Alkaline Plains",8,"Elymus.B",2,1.3,2.7,0.7
+"296","3: Frigid Alkaline Plains",8,"Elymus.R",16.7,13.3,22,4.6
+"297","3: Frigid Alkaline Plains",8,"Gap2",8.5,0,17.7,8.9
+"298","3: Frigid Alkaline Plains",8,"Juniperus.scopulorum",1.3,0,4,2.3
+"299","3: Frigid Alkaline Plains",8,"Kraschenninikovia.",2,0,6,3.5
+"300","3: Frigid Alkaline Plains",8,"Muhlenbergia.B",1.8,0,5.3,3.1
+"301","3: Frigid Alkaline Plains",8,"Opuntia",0.3,0,1,0.6
+"302","3: Frigid Alkaline Plains",8,"S",20.6,16.7,23.3,3.5
+"303","3: Frigid Alkaline Plains",8,"SLN",0.2,0,0.7,0.4
+"304","3: Frigid Alkaline Plains",8,"Sphaeralcea",0.7,0,2,1.1
+"305","3: Frigid Alkaline Plains",10,"Artemisia.tridentata",17.1,11.3,24.7,6.8
+"306","3: Frigid Alkaline Plains",10,"Bouteloua.B",8.9,4.7,11.3,3.7
+"307","3: Frigid Alkaline Plains",10,"Chrysothamnus",0.2,0,0.7,0.4
+"308","3: Frigid Alkaline Plains",10,"Elymus.B",1.1,0,2.7,1.4
+"309","3: Frigid Alkaline Plains",10,"Elymus.R",28.4,18,41.3,11.9
+"310","3: Frigid Alkaline Plains",10,"Ericameria",0.4,0,1.3,0.8
+"311","3: Frigid Alkaline Plains",10,"Erigeron",0.2,0,0.7,0.4
+"312","3: Frigid Alkaline Plains",10,"Gap2",38,33.2,40.8,4.2
+"313","3: Frigid Alkaline Plains",10,"Gutierrezia",0.9,0,2,1
+"314","3: Frigid Alkaline Plains",10,"Opuntia",0.2,0,0.7,0.4
+"315","3: Frigid Alkaline Plains",10,"S",32.7,29.3,36,3.3
+"316","3: Frigid Alkaline Plains",10,"SLN",2,0,4.7,2.4
+"317","3: Frigid Alkaline Plains",10,"Sphaeralcea",0.2,0,0.7,0.4
+"318","3: Frigid Alkaline Plains",10,"Sporobolus.B",0.2,0,0.7,0.4
+"319","3: Frigid Alkaline Plains",11,"Achnatherum.B",2,2,2,NA
+"320","3: Frigid Alkaline Plains",11,"Agropyron.B",10,10,10,NA
+"321","3: Frigid Alkaline Plains",11,"Artemisia.tridentata",9.3,9.3,9.3,NA
+"322","3: Frigid Alkaline Plains",11,"Bouteloua.B",4,4,4,NA
+"323","3: Frigid Alkaline Plains",11,"Elymus.R",12.7,12.7,12.7,NA
+"324","3: Frigid Alkaline Plains",11,"Gap2",65.9,65.9,65.9,NA
+"325","3: Frigid Alkaline Plains",11,"Nox",2,2,2,NA
+"326","3: Frigid Alkaline Plains",11,"S",44.7,44.7,44.7,NA
+"327","3: Frigid Alkaline Plains",11,"SLN",0.7,0.7,0.7,NA
+"328","3: Frigid Alkaline Plains",11,"Sporobolus.B",0.7,0.7,0.7,NA
+"329","3: Frigid Alkaline Plains",13,"Artemisia.tridentata",0.3,0,0.7,0.5
+"330","3: Frigid Alkaline Plains",13,"Atriplex",1.3,0,2.7,1.9
+"331","3: Frigid Alkaline Plains",13,"Bouteloua.B",52.3,40,64.7,17.4
+"332","3: Frigid Alkaline Plains",13,"Chrysothamnus",3,0,6,4.2
+"333","3: Frigid Alkaline Plains",13,"Elymus.B",3.7,0,7.3,5.2
+"334","3: Frigid Alkaline Plains",13,"Elymus.R",5.7,0,11.3,8
+"335","3: Frigid Alkaline Plains",13,"Gap2",8.5,4.1,12.8,6.1
+"336","3: Frigid Alkaline Plains",13,"Gutierrezia",2.7,0.7,4.7,2.8
+"337","3: Frigid Alkaline Plains",13,"Kraschenninikovia.",1,0,2,1.4
+"338","3: Frigid Alkaline Plains",13,"Muhlenbergia.B",5.7,0,11.3,8
+"339","3: Frigid Alkaline Plains",13,"Nox",4,0,8,5.7
+"340","3: Frigid Alkaline Plains",13,"S",10.3,10,10.7,0.5
+"341","3: Frigid Alkaline Plains",13,"SLN",0.7,0,1.3,0.9
+"342","3: Frigid Alkaline Plains",13,"Sphaeralcea",1,0,2,1.4
+"343","3: Frigid Alkaline Plains",13,"Yucca",2,0,4,2.8
+"344","3: Frigid Alkaline Plains",14,"Artemisia.frigida",1.3,0,5.3,2.7
+"345","3: Frigid Alkaline Plains",14,"Artemisia.tridentata",1.8,0,4,1.7
+"346","3: Frigid Alkaline Plains",14,"Atriplex",1.2,0,2.7,1.4
+"347","3: Frigid Alkaline Plains",14,"Bouteloua.B",26.2,0,37.3,17.6
+"348","3: Frigid Alkaline Plains",14,"Chrysothamnus",0.8,0,3.3,1.7
+"349","3: Frigid Alkaline Plains",14,"Elymus.B",2.8,0,8,3.6
+"350","3: Frigid Alkaline Plains",14,"Elymus.R",1.5,0,5.3,2.6
+"351","3: Frigid Alkaline Plains",14,"Ericameria",0.5,0,2,1
+"352","3: Frigid Alkaline Plains",14,"Eriogonum",0.2,0,0.7,0.3
+"353","3: Frigid Alkaline Plains",14,"Gap2",13.8,0,36.3,15.7
+"354","3: Frigid Alkaline Plains",14,"Gutierrezia",9.5,4,14,4.3
+"355","3: Frigid Alkaline Plains",14,"Kraschenninikovia.",0.3,0,0.7,0.4
+"356","3: Frigid Alkaline Plains",14,"Nox",2.3,0,9.3,4.7
+"357","3: Frigid Alkaline Plains",14,"Piptatheropsis.B",4.7,0,18.7,9.3
+"358","3: Frigid Alkaline Plains",14,"Psathyrostachus.B",5,0,20,10
+"359","3: Frigid Alkaline Plains",14,"S",29.3,22,38,6.9
+"360","3: Frigid Alkaline Plains",14,"SLN",0.2,0,0.7,0.3
+"361","3: Frigid Alkaline Plains",15,"Artemisia.tridentata",4.3,0,14.7,6.3
+"362","3: Frigid Alkaline Plains",15,"Bouteloua.B",16.8,2.7,28.7,10.2
+"363","3: Frigid Alkaline Plains",15,"Chrysothamnus",1.7,0,8.7,3.9
+"364","3: Frigid Alkaline Plains",15,"Elymus.B",2.3,0,6.7,2.8
+"365","3: Frigid Alkaline Plains",15,"Elymus.R",0.3,0,1.3,0.6
+"366","3: Frigid Alkaline Plains",15,"Ericameria",0.5,0,2.7,1.2
+"367","3: Frigid Alkaline Plains",15,"Gap2",33.8,21.8,50.1,10.6
+"368","3: Frigid Alkaline Plains",15,"Gutierrezia",7.6,0,20.7,9.7
+"369","3: Frigid Alkaline Plains",15,"Kraschenninikovia.",1.3,0,4,1.9
+"370","3: Frigid Alkaline Plains",15,"Muhlenbergia.B",0.1,0,0.7,0.3
+"371","3: Frigid Alkaline Plains",15,"Nox",6.3,0,28,12.2
+"372","3: Frigid Alkaline Plains",15,"Opuntia",0.1,0,0.7,0.3
+"373","3: Frigid Alkaline Plains",15,"S",28.8,17.3,36.7,9.3
+"374","3: Frigid Alkaline Plains",16,"Artemisia.frigida",2.4,0,6,3.2
+"375","3: Frigid Alkaline Plains",16,"Artemisia.tridentata",4.2,0,12.7,7.3
+"376","3: Frigid Alkaline Plains",16,"Atriplex",7.8,0,15.3,7.7
+"377","3: Frigid Alkaline Plains",16,"Bouteloua.B",5.3,2,7.3,2.9
+"378","3: Frigid Alkaline Plains",16,"Elymus.B",4.4,0,12.7,7.1
+"379","3: Frigid Alkaline Plains",16,"Elymus.R",5.3,1.3,8,3.5
+"380","3: Frigid Alkaline Plains",16,"Gap2",40.3,33.7,52.3,10.4
+"381","3: Frigid Alkaline Plains",16,"Gutierrezia",4.2,0.7,10.7,5.6
+"382","3: Frigid Alkaline Plains",16,"Kraschenninikovia.",1.3,0,2,1.2
+"383","3: Frigid Alkaline Plains",16,"Nox",0.2,0,0.7,0.4
+"384","3: Frigid Alkaline Plains",16,"S",49.8,34,64.7,15.4
+"385","3: Frigid Alkaline Plains",16,"SLN",0.4,0,0.7,0.4
+"386","3: Frigid Alkaline Plains",16,"Sphaeralcea",0.2,0,0.7,0.4
+"387","3: Frigid Alkaline Plains",18,"Achnatherum.B",2,2,2,NA
+"388","3: Frigid Alkaline Plains",18,"Aristida.B",0.7,0.7,0.7,NA
+"389","3: Frigid Alkaline Plains",18,"Artemisia.nova",27.3,27.3,27.3,NA
+"390","3: Frigid Alkaline Plains",18,"Elymus.R",2,2,2,NA
+"391","3: Frigid Alkaline Plains",18,"Gap2",19.6,19.6,19.6,NA
+"392","3: Frigid Alkaline Plains",18,"Gutierrezia",4.7,4.7,4.7,NA
+"393","3: Frigid Alkaline Plains",18,"Hymenoxys",1.3,1.3,1.3,NA
+"394","3: Frigid Alkaline Plains",18,"Penstemon",0.7,0.7,0.7,NA
+"395","3: Frigid Alkaline Plains",18,"S",30.7,30.7,30.7,NA
+"396","3: Frigid Alkaline Plains",20,"Achnatherum.B",3.6,0,6,3.2
+"397","3: Frigid Alkaline Plains",20,"Aristida.B",1.8,0,4,2
+"398","3: Frigid Alkaline Plains",20,"Artemisia.frigida",0.7,0,2,1.2
+"399","3: Frigid Alkaline Plains",20,"Artemisia.nova",8,0,24,13.9
+"400","3: Frigid Alkaline Plains",20,"Artemisia.tridentata",4,0,12,6.9
+"401","3: Frigid Alkaline Plains",20,"Bouteloua.B",20.9,4,33.3,15.2
+"402","3: Frigid Alkaline Plains",20,"Chrysothamnus",2.4,0,4.7,2.3
+"403","3: Frigid Alkaline Plains",20,"Elymus.B",0.9,0.7,1.3,0.4
+"404","3: Frigid Alkaline Plains",20,"Elymus.R",0.9,0,2.7,1.5
+"405","3: Frigid Alkaline Plains",20,"Eriogonum",2.9,0,6,3
+"406","3: Frigid Alkaline Plains",20,"Gap2",25.9,23.8,28.8,2.6
+"407","3: Frigid Alkaline Plains",20,"Gutierrezia",1.8,0,3.3,1.7
+"408","3: Frigid Alkaline Plains",20,"Hesperostipa.B",0.2,0,0.7,0.4
+"409","3: Frigid Alkaline Plains",20,"Heterotheca",0.2,0,0.7,0.4
+"410","3: Frigid Alkaline Plains",20,"Hymenoxys",0.4,0,1.3,0.8
+"411","3: Frigid Alkaline Plains",20,"Kraschenninikovia.",2.7,0,4,2.3
+"412","3: Frigid Alkaline Plains",20,"Ribes",0.2,0,0.7,0.4
+"413","3: Frigid Alkaline Plains",20,"S",12,5.3,21.3,8.3
+"414","3: Frigid Alkaline Plains",20,"Schoenocrambe",0.2,0,0.7,0.4
+"415","3: Frigid Alkaline Plains",20,"SLN",0.2,0,0.7,0.4
+"416","3: Frigid Alkaline Plains",20,"Tetradymia",0.9,0,1.3,0.8
+"417","3: Frigid Alkaline Plains",20,"Yucca",1.1,0,3.3,1.9
+"418","4: Fan Remnant",1,"Artemisia.frigida",14.7,14.7,14.7,NA
+"419","4: Fan Remnant",1,"Artemisia.tridentata",25.3,25.3,25.3,NA
+"420","4: Fan Remnant",1,"Bouteloua.B",35.3,35.3,35.3,NA
+"421","4: Fan Remnant",1,"Elymus.B",0.7,0.7,0.7,NA
+"422","4: Fan Remnant",1,"Elymus.R",4.7,4.7,4.7,NA
+"423","4: Fan Remnant",1,"Ericameria",2,2,2,NA
+"424","4: Fan Remnant",1,"Gap2",10.2,10.2,10.2,NA
+"425","4: Fan Remnant",1,"Gutierrezia",1.3,1.3,1.3,NA
+"426","4: Fan Remnant",1,"Linum",4,4,4,NA
+"427","4: Fan Remnant",1,"Nox",0.7,0.7,0.7,NA
+"428","4: Fan Remnant",1,"Pinus.edulis",0.7,0.7,0.7,NA
+"429","4: Fan Remnant",1,"S",25.3,25.3,25.3,NA
+"430","4: Fan Remnant",8,"Artemisia.frigida",4.7,2.7,6.7,2.8
+"431","4: Fan Remnant",8,"Artemisia.tridentata",0.3,0,0.7,0.5
+"432","4: Fan Remnant",8,"Bouteloua.B",25,18,32,9.9
+"433","4: Fan Remnant",8,"Chrysothamnus",0.7,0,1.3,0.9
+"434","4: Fan Remnant",8,"Elymus.B",3.7,1.3,6,3.3
+"435","4: Fan Remnant",8,"Elymus.R",33.3,31.3,35.3,2.8
+"436","4: Fan Remnant",8,"Ericameria",1.7,0,3.3,2.4
+"437","4: Fan Remnant",8,"Gap2",10.1,9.3,10.9,1.1
+"438","4: Fan Remnant",8,"Gutierrezia",2.7,0.7,4.7,2.8
+"439","4: Fan Remnant",8,"Hesperostipa.B",0.3,0,0.7,0.5
+"440","4: Fan Remnant",8,"Hymenoxys",0.7,0,1.3,0.9
+"441","4: Fan Remnant",8,"Juniperus.monosperma",0.7,0,1.3,0.9
+"442","4: Fan Remnant",8,"Kraschenninikovia.",0.7,0,1.3,0.9
+"443","4: Fan Remnant",8,"S",15.3,14.7,16,0.9
+"444","4: Fan Remnant",8,"SLN",0.3,0,0.7,0.5
+"445","4: Fan Remnant",10,"Bouteloua.B",4,4,4,NA
+"446","4: Fan Remnant",10,"Chrysothamnus",6.7,6.7,6.7,NA
+"447","4: Fan Remnant",10,"Elymus.R",23.3,23.3,23.3,NA
+"448","4: Fan Remnant",10,"Ericameria",0.7,0.7,0.7,NA
+"449","4: Fan Remnant",10,"Gap2",18.7,18.7,18.7,NA
+"450","4: Fan Remnant",10,"Gutierrezia",11.3,11.3,11.3,NA
+"451","4: Fan Remnant",10,"Kraschenninikovia.",1.3,1.3,1.3,NA
+"452","4: Fan Remnant",10,"Nox",7.3,7.3,7.3,NA
+"453","4: Fan Remnant",10,"S",30.7,30.7,30.7,NA
+"454","4: Fan Remnant",10,"SLN",0.7,0.7,0.7,NA
+"455","4: Fan Remnant",12,"Antennaria",0.3,0,1.3,0.6
+"456","4: Fan Remnant",12,"Artemisia.frigida",0.8,0,4.7,1.9
+"457","4: Fan Remnant",12,"Artemisia.nova",36.1,20.7,62,15
+"458","4: Fan Remnant",12,"Bouteloua.B",12.4,2.7,24.7,9.8
+"459","4: Fan Remnant",12,"Chrysothamnus",1,0,4,1.7
+"460","4: Fan Remnant",12,"Elymus.B",5.4,1.3,16.7,5.7
+"461","4: Fan Remnant",12,"Elymus.R",3.3,0.7,8.7,3.3
+"462","4: Fan Remnant",12,"Ericameria",0.2,0,0.7,0.3
+"463","4: Fan Remnant",12,"Eriogonum",0.6,0,2,0.8
+"464","4: Fan Remnant",12,"Gap2",7.4,4.2,19.2,5.8
+"465","4: Fan Remnant",12,"Gutierrezia",1,0,3.3,1.2
+"466","4: Fan Remnant",12,"Hymenoxys",0.6,0,2.7,1.1
+"467","4: Fan Remnant",12,"Koeleria.B",2.2,0,10,4
+"468","4: Fan Remnant",12,"Linum",0.1,0,0.7,0.3
+"469","4: Fan Remnant",12,"Penstemon",1.4,0,4.7,1.8
+"470","4: Fan Remnant",12,"Physaria",0.1,0,0.7,0.3
+"471","4: Fan Remnant",12,"Poa.B",0.8,0,4.7,1.9
+"472","4: Fan Remnant",12,"S",12.8,5.3,16.7,4.9
+"473","4: Fan Remnant",12,"Sedge",9.7,0,32.7,12.9
+"474","4: Fan Remnant",12,"Sporobolus.B",0.1,0,0.7,0.3
+"475","4: Fan Remnant",12,"Symphoricarpos",0.1,0,0.7,0.3
+"476","4: Fan Remnant",12,"Tetradymia",0.1,0,0.7,0.3
+"477","4: Fan Remnant",12,"Yucca",0.2,0,0.7,0.3
+"478","4: Fan Remnant",13,"Artemisia.tridentata",1.3,0,2.7,1.9
+"479","4: Fan Remnant",13,"Bouteloua.B",25,6.7,43.3,25.9
+"480","4: Fan Remnant",13,"Chrysothamnus",1,0.7,1.3,0.5
+"481","4: Fan Remnant",13,"Elymus.B",4,0,8,5.7
+"482","4: Fan Remnant",13,"Elymus.R",8,2.7,13.3,7.5
+"483","4: Fan Remnant",13,"Ericameria",0.3,0,0.7,0.5
+"484","4: Fan Remnant",13,"Gap2",7.9,0,15.8,11.2
+"485","4: Fan Remnant",13,"Gutierrezia",14.3,12,16.7,3.3
+"486","4: Fan Remnant",13,"Hesperostipa.B",11.7,0,23.3,16.5
+"487","4: Fan Remnant",13,"Opuntia",0.3,0,0.7,0.5
+"488","4: Fan Remnant",13,"Pinus.edulis",0.7,0,1.3,0.9
+"489","4: Fan Remnant",13,"S",18.7,15.3,22,4.7
+"490","4: Fan Remnant",13,"Yucca",0.7,0,1.3,0.9
+"491","4: Fan Remnant",14,"Artemisia.frigida",5.7,5.3,6,0.5
+"492","4: Fan Remnant",14,"Artemisia.tridentata",0.7,0,1.3,0.9
+"493","4: Fan Remnant",14,"Bouteloua.B",33,26.7,39.3,9
+"494","4: Fan Remnant",14,"Chrysothamnus",1,0,2,1.4
+"495","4: Fan Remnant",14,"Elymus.B",3.3,0,6.7,4.7
+"496","4: Fan Remnant",14,"Elymus.R",2,0,4,2.8
+"497","4: Fan Remnant",14,"Ericameria",1.3,1.3,1.3,0
+"498","4: Fan Remnant",14,"Eriogonum",1,0,2,1.4
+"499","4: Fan Remnant",14,"Gap2",10.6,10.3,11,0.5
+"500","4: Fan Remnant",14,"Gutierrezia",9.7,7.3,12,3.3
+"501","4: Fan Remnant",14,"Juniperus.monosperma",0.7,0,1.3,0.9
+"502","4: Fan Remnant",14,"Nox",0.3,0,0.7,0.5
+"503","4: Fan Remnant",14,"Rhus",0.7,0,1.3,0.9
+"504","4: Fan Remnant",14,"S",26.3,22.7,30,5.2
+"505","4: Fan Remnant",14,"SLN",0.3,0,0.7,0.5
+"506","4: Fan Remnant",16,"Artemisia.filifolia",0.7,0.7,0.7,NA
+"507","4: Fan Remnant",16,"Artemisia.frigida",11.3,11.3,11.3,NA
+"508","4: Fan Remnant",16,"Bouteloua.B",14,14,14,NA
+"509","4: Fan Remnant",16,"Elymus.B",4.7,4.7,4.7,NA
+"510","4: Fan Remnant",16,"Elymus.R",0.7,0.7,0.7,NA
+"511","4: Fan Remnant",16,"Ericameria",2,2,2,NA
+"512","4: Fan Remnant",16,"Eriogonum",0.7,0.7,0.7,NA
+"513","4: Fan Remnant",16,"Gap2",12.3,12.3,12.3,NA
+"514","4: Fan Remnant",16,"Gutierrezia",14,14,14,NA
+"515","4: Fan Remnant",16,"Kraschenninikovia.",0.7,0.7,0.7,NA
+"516","4: Fan Remnant",16,"S",30.7,30.7,30.7,NA
+"517","4: Fan Remnant",16,"SLN",6,6,6,NA
+"518","4: Fan Remnant",18,"Artemisia.frigida",1.3,0,3.3,1.8
+"519","4: Fan Remnant",18,"Artemisia.nova",13.3,1.3,35.3,19.1
+"520","4: Fan Remnant",18,"Bouteloua.B",8.9,3.3,16,6.5
+"521","4: Fan Remnant",18,"Chrysothamnus",0.7,0,2,1.2
+"522","4: Fan Remnant",18,"Elymus.B",1.8,0.7,2.7,1
+"523","4: Fan Remnant",18,"Elymus.R",12,0.7,23.3,11.3
+"524","4: Fan Remnant",18,"Ericameria",0.2,0,0.7,0.4
+"525","4: Fan Remnant",18,"Eriogonum",0.9,0,2,1
+"526","4: Fan Remnant",18,"Gap2",26.1,10.6,38.5,14.2
+"527","4: Fan Remnant",18,"Gutierrezia",2.4,2,3.3,0.8
+"528","4: Fan Remnant",18,"Hymenoxys",0.2,0,0.7,0.4
+"529","4: Fan Remnant",18,"Koeleria.B",0.2,0,0.7,0.4
+"530","4: Fan Remnant",18,"Muhlenbergia.B",1.8,0,5.3,3.1
+"531","4: Fan Remnant",18,"Nox",0.2,0,0.7,0.4
+"532","4: Fan Remnant",18,"Piptatheropsis.B",0.2,0,0.7,0.4
+"533","4: Fan Remnant",18,"Potentilla",1.6,0,4.7,2.7
+"534","4: Fan Remnant",18,"S",32.4,25.3,38.7,6.7
+"535","4: Fan Remnant",18,"Sedge",3.1,0,6,3
+"536","4: Fan Remnant",18,"SLN",0.9,0,2.7,1.5
+"537","4: Fan Remnant",18,"Sphaeralcea",0.2,0,0.7,0.4
+"538","4: Fan Remnant",20,"Atriplex",0.7,0.7,0.7,NA
+"539","4: Fan Remnant",20,"Bouteloua.B",6.7,6.7,6.7,NA
+"540","4: Fan Remnant",20,"Elymus.B",3.3,3.3,3.3,NA
+"541","4: Fan Remnant",20,"Elymus.R",8.7,8.7,8.7,NA
+"542","4: Fan Remnant",20,"Ericameria",2.7,2.7,2.7,NA
+"543","4: Fan Remnant",20,"Gap2",63.5,63.5,63.5,NA
+"544","4: Fan Remnant",20,"Gutierrezia",5.3,5.3,5.3,NA
+"545","4: Fan Remnant",20,"Kraschenninikovia.",2,2,2,NA
+"546","4: Fan Remnant",20,"Muhlenbergia.B",4,4,4,NA
+"547","4: Fan Remnant",20,"Nox",2.7,2.7,2.7,NA
+"548","4: Fan Remnant",20,"Opuntia",0.7,0.7,0.7,NA
+"549","4: Fan Remnant",20,"S",46.7,46.7,46.7,NA
+"550","4: Fan Remnant",20,"SLN",12,12,12,NA
+"551","4: Fan Remnant",20,"Yucca",0.7,0.7,0.7,NA
+"552","5: Mesic Loamy Plains",8,"Agropyron.B",0.3,0,0.7,0.5
+"553","5: Mesic Loamy Plains",8,"Androsace",0.3,0,0.7,0.5
+"554","5: Mesic Loamy Plains",8,"Artemisia.tridentata",19.3,18.7,20,0.9
+"555","5: Mesic Loamy Plains",8,"Bouteloua.B",45.7,34,57.3,16.5
+"556","5: Mesic Loamy Plains",8,"Elymus.B",0.7,0.7,0.7,0
+"557","5: Mesic Loamy Plains",8,"Elymus.R",37,34,40,4.2
+"558","5: Mesic Loamy Plains",8,"Gap2",13.6,9.4,17.7,5.8
+"559","5: Mesic Loamy Plains",8,"Machaeranthera",3.7,0,7.3,5.2
+"560","5: Mesic Loamy Plains",8,"Muhlenbergia.B",0.3,0,0.7,0.5
+"561","5: Mesic Loamy Plains",8,"Phlox",0.3,0,0.7,0.5
+"562","5: Mesic Loamy Plains",8,"Physaria",2.3,0,4.7,3.3
+"563","5: Mesic Loamy Plains",8,"S",13,7.3,18.7,8
+"564","5: Mesic Loamy Plains",8,"SLN",1,0.7,1.3,0.5
+"565","5: Mesic Loamy Plains",9,"Artemisia.tridentata",3.1,0,7.3,3.4
+"566","5: Mesic Loamy Plains",9,"Bouteloua.B",4.7,2,8.7,2.9
+"567","5: Mesic Loamy Plains",9,"Elymus.B",1.7,0,3.3,1.2
+"568","5: Mesic Loamy Plains",9,"Elymus.R",56.3,34.7,68.7,13.7
+"569","5: Mesic Loamy Plains",9,"Gap2",30.5,4.6,66.3,29.5
+"570","5: Mesic Loamy Plains",9,"Gutierrezia",0.7,0,2.7,1.2
+"571","5: Mesic Loamy Plains",9,"Nox",1.2,0,3.3,1.4
+"572","5: Mesic Loamy Plains",9,"Opuntia",0.1,0,0.7,0.3
+"573","5: Mesic Loamy Plains",9,"S",17.2,13.3,22.7,3.8
+"574","5: Mesic Loamy Plains",9,"SLN",4.7,0,18.7,7.9
+"575","5: Mesic Loamy Plains",9,"Sphaeralcea",0.3,0,1.3,0.6
+"576","5: Mesic Loamy Plains",9,"Sporobolus.B",0.1,0,0.7,0.3
+"577","5: Mesic Loamy Plains",10,"Achnatherum.B",1.8,0,6.7,3.1
+"578","5: Mesic Loamy Plains",10,"Agropyron.B",1.2,0,5.3,2
+"579","5: Mesic Loamy Plains",10,"Artemisia.frigida",0.5,0,2,0.8
+"580","5: Mesic Loamy Plains",10,"Artemisia.tridentata",7.2,0,30.7,10.9
+"581","5: Mesic Loamy Plains",10,"Atriplex",0.2,0,0.7,0.3
+"582","5: Mesic Loamy Plains",10,"Bouteloua.B",4.8,0,12,4.6
+"583","5: Mesic Loamy Plains",10,"Chrysothamnus",0.1,0,0.7,0.3
+"584","5: Mesic Loamy Plains",10,"Elymus.B",1.8,0,8,2.8
+"585","5: Mesic Loamy Plains",10,"Elymus.R",26.2,11.3,38.7,9.6
+"586","5: Mesic Loamy Plains",10,"Ericameria",0.7,0,3.3,1.2
+"587","5: Mesic Loamy Plains",10,"Gap2",24.1,7.3,41.2,11.9
+"588","5: Mesic Loamy Plains",10,"Gutierrezia",2.1,0,6,2.7
+"589","5: Mesic Loamy Plains",10,"Hesperostipa.B",0.6,0,4,1.5
+"590","5: Mesic Loamy Plains",10,"Linum",0.1,0,0.7,0.3
+"591","5: Mesic Loamy Plains",10,"Muhlenbergia.B",0.1,0,0.7,0.3
+"592","5: Mesic Loamy Plains",10,"Nox",2.4,0,15.3,5.7
+"593","5: Mesic Loamy Plains",10,"Pinus.edulis",0.2,0,1.3,0.5
+"594","5: Mesic Loamy Plains",10,"S",27.8,20.7,32,4
+"595","5: Mesic Loamy Plains",10,"SLN",0.6,0,2.7,1
+"596","5: Mesic Loamy Plains",10,"Sporobolus.B",0.1,0,0.7,0.3
+"597","5: Mesic Loamy Plains",10,"Tetradymia",0.2,0,1.3,0.5
+"598","5: Mesic Loamy Plains",11,"Achnatherum.B",0.2,0,0.7,0.4
+"599","5: Mesic Loamy Plains",11,"Agropyron.B",5.6,0,16.7,9.6
+"600","5: Mesic Loamy Plains",11,"Artemisia.frigida",1.8,0,5.3,3.1
+"601","5: Mesic Loamy Plains",11,"Artemisia.tridentata",3.1,0.7,8,4.2
+"602","5: Mesic Loamy Plains",11,"Bouteloua.B",2.7,2,3.3,0.7
+"603","5: Mesic Loamy Plains",11,"Chrysothamnus",1.1,0,3.3,1.9
+"604","5: Mesic Loamy Plains",11,"Elymus.B",6.4,0,16.7,9
+"605","5: Mesic Loamy Plains",11,"Elymus.R",19.6,17.3,22.7,2.8
+"606","5: Mesic Loamy Plains",11,"Gap2",53.9,48.6,56.8,4.6
+"607","5: Mesic Loamy Plains",11,"Gutierrezia",4.9,0.7,10.7,5.2
+"608","5: Mesic Loamy Plains",11,"Nox",3.3,0,9.3,5.2
+"609","5: Mesic Loamy Plains",11,"S",24.4,17.3,31.3,7
+"610","5: Mesic Loamy Plains",11,"SLN",0.2,0,0.7,0.4
+"611","5: Mesic Loamy Plains",11,"Sphaeralcea",0.7,0,1.3,0.7
+"612","5: Mesic Loamy Plains",13,"Artemisia.tridentata",5.3,0,10.7,7.5
+"613","5: Mesic Loamy Plains",13,"Bouteloua.B",55,48.7,61.3,9
+"614","5: Mesic Loamy Plains",13,"Elymus.B",0.7,0,1.3,0.9
+"615","5: Mesic Loamy Plains",13,"Elymus.R",4,0,8,5.7
+"616","5: Mesic Loamy Plains",13,"Ericameria",9.7,0,19.3,13.7
+"617","5: Mesic Loamy Plains",13,"Gap2",5.7,5.6,5.7,0.1
+"618","5: Mesic Loamy Plains",13,"Muhlenbergia.B",0.7,0,1.3,0.9
+"619","5: Mesic Loamy Plains",13,"S",12,12,12,0
+"620","5: Mesic Loamy Plains",13,"Sporobolus.B",0.7,0,1.3,0.9
+"621","5: Mesic Loamy Plains",15,"Agropyron.B",3.2,0,12,5.9
+"622","5: Mesic Loamy Plains",15,"Artemisia.tridentata",6.2,2.7,14.7,5.7
+"623","5: Mesic Loamy Plains",15,"Bouteloua.B",15,10.7,18.7,3.7
+"624","5: Mesic Loamy Plains",15,"Elymus.B",6.7,0,14,7
+"625","5: Mesic Loamy Plains",15,"Elymus.R",6.3,0.7,11.3,4.4
+"626","5: Mesic Loamy Plains",15,"Ericameria",0.2,0,0.7,0.3
+"627","5: Mesic Loamy Plains",15,"Gap2",20.2,11.6,28.7,7.3
+"628","5: Mesic Loamy Plains",15,"Gutierrezia",3.5,0,5.3,2.4
+"629","5: Mesic Loamy Plains",15,"Nox",5.8,0,19.3,9.2
+"630","5: Mesic Loamy Plains",15,"S",23.5,18.7,30.7,5.9
+"631","5: Mesic Loamy Plains",15,"SLN",3.7,0,14,6.9
+"632","5: Mesic Loamy Plains",15,"Sphaeralcea",0.3,0,0.7,0.4
+"633","5: Mesic Loamy Plains",16,"Agropyron.B",10.7,10.7,10.7,NA
+"634","5: Mesic Loamy Plains",16,"Artemisia.frigida",12,12,12,NA
+"635","5: Mesic Loamy Plains",16,"Artemisia.tridentata",2,2,2,NA
+"636","5: Mesic Loamy Plains",16,"Bouteloua.B",2,2,2,NA
+"637","5: Mesic Loamy Plains",16,"Gap2",30.6,30.6,30.6,NA
+"638","5: Mesic Loamy Plains",16,"Gutierrezia",2,2,2,NA
+"639","5: Mesic Loamy Plains",16,"Kraschenninikovia.",1.3,1.3,1.3,NA
+"640","5: Mesic Loamy Plains",16,"S",64.7,64.7,64.7,NA
+"641","6: Frigid Loamy Plains",8,"Aristida.B",0.3,0,0.7,0.5
+"642","6: Frigid Loamy Plains",8,"Artemisia.F",3.3,0,6.7,4.7
+"643","6: Frigid Loamy Plains",8,"Artemisia.tridentata",0.7,0,1.3,0.9
+"644","6: Frigid Loamy Plains",8,"Atriplex",4,0,8,5.7
+"645","6: Frigid Loamy Plains",8,"Bouteloua.B",28,24.7,31.3,4.7
+"646","6: Frigid Loamy Plains",8,"Elymus.B",1.3,0,2.7,1.9
+"647","6: Frigid Loamy Plains",8,"Elymus.R",27,22,32,7.1
+"648","6: Frigid Loamy Plains",8,"Gap2",3.8,0,7.5,5.3
+"649","6: Frigid Loamy Plains",8,"Gutierrezia",3.7,0.7,6.7,4.2
+"650","6: Frigid Loamy Plains",8,"Muhlenbergia.B",0.7,0,1.3,0.9
+"651","6: Frigid Loamy Plains",8,"S",18,10,26,11.3
+"652","6: Frigid Loamy Plains",8,"SLN",3.3,0,6.7,4.7
+"653","6: Frigid Loamy Plains",9,"Artemisia.tridentata",15.3,15.3,15.3,NA
+"654","6: Frigid Loamy Plains",9,"Bouteloua.B",3.3,3.3,3.3,NA
+"655","6: Frigid Loamy Plains",9,"Chamaesyce",1.3,1.3,1.3,NA
+"656","6: Frigid Loamy Plains",9,"Elymus.R",54.7,54.7,54.7,NA
+"657","6: Frigid Loamy Plains",9,"Gap2",2.2,2.2,2.2,NA
+"658","6: Frigid Loamy Plains",9,"Nox",1.3,1.3,1.3,NA
+"659","6: Frigid Loamy Plains",9,"S",16.7,16.7,16.7,NA
+"660","6: Frigid Loamy Plains",9,"SLN",14.7,14.7,14.7,NA
+"661","6: Frigid Loamy Plains",10,"Artemisia.tridentata",0.7,0.7,0.7,NA
+"662","6: Frigid Loamy Plains",10,"Bouteloua.B",11.3,11.3,11.3,NA
+"663","6: Frigid Loamy Plains",10,"Elymus.R",28,28,28,NA
+"664","6: Frigid Loamy Plains",10,"Gap2",19.5,19.5,19.5,NA
+"665","6: Frigid Loamy Plains",10,"Gutierrezia",0.7,0.7,0.7,NA
+"666","6: Frigid Loamy Plains",10,"S",36,36,36,NA
+"667","6: Frigid Loamy Plains",10,"SLN",4,4,4,NA
+"668","6: Frigid Loamy Plains",11,"Achnatherum.B",0.4,0,0.7,0.4
+"669","6: Frigid Loamy Plains",11,"Agropyron.B",1.8,0,4.7,2.5
+"670","6: Frigid Loamy Plains",11,"Artemisia.frigida",0.2,0,0.7,0.4
+"671","6: Frigid Loamy Plains",11,"Artemisia.tridentata",1.8,0,5.3,3.1
+"672","6: Frigid Loamy Plains",11,"Atriplex",0.7,0,2,1.2
+"673","6: Frigid Loamy Plains",11,"Bouteloua.B",3.6,0,5.3,3.1
+"674","6: Frigid Loamy Plains",11,"Elymus.B",1.1,0,2.7,1.4
+"675","6: Frigid Loamy Plains",11,"Elymus.R",17.6,12.7,26,7.3
+"676","6: Frigid Loamy Plains",11,"Gap2",55.1,49.2,62.3,6.7
+"677","6: Frigid Loamy Plains",11,"Gutierrezia",0.2,0,0.7,0.4
+"678","6: Frigid Loamy Plains",11,"Kraschenninikovia.",0.2,0,0.7,0.4
+"679","6: Frigid Loamy Plains",11,"Machaeranthera",0.2,0,0.7,0.4
+"680","6: Frigid Loamy Plains",11,"Nox",13.6,8,18,5.1
+"681","6: Frigid Loamy Plains",11,"Psathyrostachus.B",2.9,0,8.7,5
+"682","6: Frigid Loamy Plains",11,"S",30.7,24,43.3,11
+"683","6: Frigid Loamy Plains",11,"SLN",1.6,0,4.7,2.7
+"684","6: Frigid Loamy Plains",11,"Sporobolus.B",1.1,0,3.3,1.9
+"685","6: Frigid Loamy Plains",14,"Artemisia.tridentata",12,7.3,16.7,6.6
+"686","6: Frigid Loamy Plains",14,"Atriplex",1.7,0,3.3,2.4
+"687","6: Frigid Loamy Plains",14,"Bouteloua.B",23.3,21.3,25.3,2.8
+"688","6: Frigid Loamy Plains",14,"Chrysothamnus",6.7,0,13.3,9.4
+"689","6: Frigid Loamy Plains",14,"Elymus.B",6,0.7,11.3,7.5
+"690","6: Frigid Loamy Plains",14,"Elymus.R",2.7,0,5.3,3.8
+"691","6: Frigid Loamy Plains",14,"Gap2",7.3,0,14.7,10.4
+"692","6: Frigid Loamy Plains",14,"Gutierrezia",8.7,4,13.3,6.6
+"693","6: Frigid Loamy Plains",14,"Hesperostipa.B",0.7,0,1.3,0.9
+"694","6: Frigid Loamy Plains",14,"Kraschenninikovia.",0.3,0,0.7,0.5
+"695","6: Frigid Loamy Plains",14,"S",16.3,11.3,21.3,7.1
+"696","6: Frigid Loamy Plains",14,"SLN",0.3,0,0.7,0.5
+"697","6: Frigid Loamy Plains",14,"Sphaeralcea",0.3,0,0.7,0.5
+"698","6: Frigid Loamy Plains",15,"Artemisia.tridentata",2,2,2,NA
+"699","6: Frigid Loamy Plains",15,"Atriplex",0.7,0.7,0.7,NA
+"700","6: Frigid Loamy Plains",15,"Bouteloua.B",20,20,20,NA
+"701","6: Frigid Loamy Plains",15,"Elymus.R",5.3,5.3,5.3,NA
+"702","6: Frigid Loamy Plains",15,"Gap2",19.2,19.2,19.2,NA
+"703","6: Frigid Loamy Plains",15,"Gutierrezia",2,2,2,NA
+"704","6: Frigid Loamy Plains",15,"Nox",1.3,1.3,1.3,NA
+"705","6: Frigid Loamy Plains",15,"S",28,28,28,NA
+"706","6: Frigid Loamy Plains",15,"SLN",0.7,0.7,0.7,NA
+"707","6: Frigid Loamy Plains",15,"Sphaeralcea",1.3,1.3,1.3,NA
+"708","6: Frigid Loamy Plains",16,"Achnatherum.B",0.2,0,0.7,0.4
+"709","6: Frigid Loamy Plains",16,"Agropyron.B",11.3,0,33.3,19.1
+"710","6: Frigid Loamy Plains",16,"Artemisia.tridentata",4.7,2,8,3.1
+"711","6: Frigid Loamy Plains",16,"Atriplex",5.1,0,15.3,8.9
+"712","6: Frigid Loamy Plains",16,"Bouteloua.B",7.1,0.7,15.3,7.5
+"713","6: Frigid Loamy Plains",16,"Elymus.B",0.9,0,2,1
+"714","6: Frigid Loamy Plains",16,"Elymus.R",7.3,0.7,15.3,7.4
+"715","6: Frigid Loamy Plains",16,"Ericameria",4.2,0,10,5.2
+"716","6: Frigid Loamy Plains",16,"Gap2",39.4,28,56.6,15.1
+"717","6: Frigid Loamy Plains",16,"Gutierrezia",1.1,0.7,2,0.8
+"718","6: Frigid Loamy Plains",16,"Kraschenninikovia.",0.2,0,0.7,0.4
+"719","6: Frigid Loamy Plains",16,"Muhlenbergia.B",0.7,0,2,1.2
+"720","6: Frigid Loamy Plains",16,"S",50.2,38.7,60.7,11
+"721","6: Frigid Loamy Plains",16,"SLN",0.9,0,2.7,1.5
+"722","6: Frigid Loamy Plains",16,"Sphaeralcea",0.7,0,1.3,0.7
+"723","7: Alluvial Fan",2,"Achnatherum.B",0.1,0,0.7,0.3
+"724","7: Alluvial Fan",2,"Agropyron.B",2.7,0,16,6.5
+"725","7: Alluvial Fan",2,"Artemisia.tridentata",30.9,20,55.3,13.8
+"726","7: Alluvial Fan",2,"Bouteloua.B",6.1,0.7,12,4.8
+"727","7: Alluvial Fan",2,"Elymus.B",1,0,4.7,1.8
+"728","7: Alluvial Fan",2,"Elymus.R",0.6,0,2,0.9
+"729","7: Alluvial Fan",2,"Ericameria",0.1,0,0.7,0.3
+"730","7: Alluvial Fan",2,"Gap2",37.3,26.1,50.9,8.3
+"731","7: Alluvial Fan",2,"Gutierrezia",0.8,0,2.7,1.1
+"732","7: Alluvial Fan",2,"Juniperus.monosperma",1.4,0,8,3.2
+"733","7: Alluvial Fan",2,"Juniperus.scopulorum",1.8,0,10.7,4.4
+"734","7: Alluvial Fan",2,"Opuntia",0.4,0,2,0.8
+"735","7: Alluvial Fan",2,"Pinus.edulis",8.3,0,20.7,9.7
+"736","7: Alluvial Fan",2,"S",23.9,14,32,7
+"737","7: Alluvial Fan",2,"SLN",1.7,0,10,4.1
+"738","7: Alluvial Fan",3,"Artemisia.tridentata",30,30,30,NA
+"739","7: Alluvial Fan",3,"Bouteloua.B",1.3,1.3,1.3,NA
+"740","7: Alluvial Fan",3,"Elymus.B",2,2,2,NA
+"741","7: Alluvial Fan",3,"Elymus.R",6.7,6.7,6.7,NA
+"742","7: Alluvial Fan",3,"Gap2",43.9,43.9,43.9,NA
+"743","7: Alluvial Fan",3,"Gutierrezia",0.7,0.7,0.7,NA
+"744","7: Alluvial Fan",3,"Opuntia",0.7,0.7,0.7,NA
+"745","7: Alluvial Fan",3,"Pinus.edulis",2,2,2,NA
+"746","7: Alluvial Fan",3,"S",37.3,37.3,37.3,NA
+"747","7: Alluvial Fan",3,"SLN",3.3,3.3,3.3,NA
+"748","7: Alluvial Fan",7,"Artemisia.tridentata",0.3,0,0.7,0.5
+"749","7: Alluvial Fan",7,"Bouteloua.B",11,8,14,4.2
+"750","7: Alluvial Fan",7,"Bouteloua.R",1.7,0,3.3,2.4
+"751","7: Alluvial Fan",7,"Elymus.B",1.3,0,2.7,1.9
+"752","7: Alluvial Fan",7,"Elymus.R",1,0,2,1.4
+"753","7: Alluvial Fan",7,"Gap2",46.1,42.1,50.1,5.6
+"754","7: Alluvial Fan",7,"Juniperus.monosperma",5.7,0.7,10.7,7.1
+"755","7: Alluvial Fan",7,"Koeleria.B",3.7,2,5.3,2.4
+"756","7: Alluvial Fan",7,"Opuntia",2.3,0.7,4,2.4
+"757","7: Alluvial Fan",7,"Pinus.edulis",12.7,0,25.3,17.9
+"758","7: Alluvial Fan",7,"Pleuraphis.B",0.3,0,0.7,0.5
+"759","7: Alluvial Fan",7,"S",7.3,3.3,11.3,5.7
+"760","7: Alluvial Fan",7,"Sedge",0.3,0,0.7,0.5
+"761","7: Alluvial Fan",7,"SLN",0.3,0,0.7,0.5
+"762","7: Alluvial Fan",11,"Achnatherum.B",1.3,1.3,1.3,NA
+"763","7: Alluvial Fan",11,"Artemisia.tridentata",1.3,1.3,1.3,NA
+"764","7: Alluvial Fan",11,"Bouteloua.B",5.3,5.3,5.3,NA
+"765","7: Alluvial Fan",11,"Elymus.B",0.7,0.7,0.7,NA
+"766","7: Alluvial Fan",11,"Elymus.R",8.7,8.7,8.7,NA
+"767","7: Alluvial Fan",11,"Gap2",76.7,76.7,76.7,NA
+"768","7: Alluvial Fan",11,"Gutierrezia",0.7,0.7,0.7,NA
+"769","7: Alluvial Fan",11,"Machaeranthera",2.7,2.7,2.7,NA
+"770","7: Alluvial Fan",11,"Nox",10,10,10,NA
+"771","7: Alluvial Fan",11,"S",22,22,22,NA
+"772","7: Alluvial Fan",14,"Agropyron.B",15.3,0,30.7,21.7
+"773","7: Alluvial Fan",14,"Artemisia.tridentata",4,2,6,2.8
+"774","7: Alluvial Fan",14,"Bouteloua.B",28.3,20.7,36,10.8
+"775","7: Alluvial Fan",14,"Elymus.B",0.3,0,0.7,0.5
+"776","7: Alluvial Fan",14,"Gap2",4.8,4.1,5.6,1.1
+"777","7: Alluvial Fan",14,"Gutierrezia",4,2.7,5.3,1.9
+"778","7: Alluvial Fan",14,"S",29.3,26,32.7,4.7
+"779","7: Alluvial Fan",14,"SLN",5,0,10,7.1
+"780","8: Shallow Footslopes",6,"Achnatherum.B",0.7,0.7,0.7,NA
+"781","8: Shallow Footslopes",6,"Bouteloua.B",4,4,4,NA
+"782","8: Shallow Footslopes",6,"Elymus.B",1.3,1.3,1.3,NA
+"783","8: Shallow Footslopes",6,"Gap2",41.7,41.7,41.7,NA
+"784","8: Shallow Footslopes",6,"Juniperus.monosperma",1.3,1.3,1.3,NA
+"785","8: Shallow Footslopes",6,"Pinus.edulis",36,36,36,NA
+"786","8: Shallow Footslopes",6,"Piptatheropsis.B",3.3,3.3,3.3,NA
+"787","8: Shallow Footslopes",6,"S",12.7,12.7,12.7,NA
+"788","8: Shallow Footslopes",7,"Achnatherum.B",0.7,0,2,0.8
+"789","8: Shallow Footslopes",7,"Artemisia.tridentata",0.1,0,0.7,0.3
+"790","8: Shallow Footslopes",7,"Bouteloua.B",10.4,5.3,24,6.9
+"791","8: Shallow Footslopes",7,"Cercocarpus",0.1,0,0.7,0.3
+"792","8: Shallow Footslopes",7,"Elymus.B",1.3,0,4,1.6
+"793","8: Shallow Footslopes",7,"Elymus.R",0.6,0,3.3,1.4
+"794","8: Shallow Footslopes",7,"Eriogonum",0.3,0,1.3,0.6
+"795","8: Shallow Footslopes",7,"Gap2",44.3,26.2,57.8,13
+"796","8: Shallow Footslopes",7,"Hymenopappus",0.1,0,0.7,0.3
+"797","8: Shallow Footslopes",7,"Hymenoxys",0.2,0,1.3,0.5
+"798","8: Shallow Footslopes",7,"Juniperus.monosperma",6,0,18,8
+"799","8: Shallow Footslopes",7,"Juniperus.scopulorum",7,0,21.3,10.4
+"800","8: Shallow Footslopes",7,"Koeleria.B",1.3,0,4.7,1.7
+"801","8: Shallow Footslopes",7,"Opuntia",0.3,0,1.3,0.6
+"802","8: Shallow Footslopes",7,"Penstemon",0.2,0,1.3,0.5
+"803","8: Shallow Footslopes",7,"Physaria",0.1,0,0.7,0.3
+"804","8: Shallow Footslopes",7,"Pinus.edulis",15,4,26,8.8
+"805","8: Shallow Footslopes",7,"Pleuraphis.B",0.6,0,3.3,1.4
+"806","8: Shallow Footslopes",7,"Poa.B",0.1,0,0.7,0.3
+"807","8: Shallow Footslopes",7,"S",10.3,2.7,19.3,7.2
+"808","8: Shallow Footslopes",7,"SLN",0.7,0,3.3,1.3
+"809","8: Shallow Footslopes",7,"Yucca",0.1,0,0.7,0.3
+"810","8: Shallow Footslopes",14,"Artemisia.frigida",4,4,4,NA
+"811","8: Shallow Footslopes",14,"Bouteloua.B",26.7,26.7,26.7,NA
+"812","8: Shallow Footslopes",14,"Elymus.B",1.3,1.3,1.3,NA
+"813","8: Shallow Footslopes",14,"Elymus.R",2.7,2.7,2.7,NA
+"814","8: Shallow Footslopes",14,"Gap2",8.9,8.9,8.9,NA
+"815","8: Shallow Footslopes",14,"Gutierrezia",10.7,10.7,10.7,NA
+"816","8: Shallow Footslopes",14,"Pinus.edulis",3.3,3.3,3.3,NA
+"817","8: Shallow Footslopes",14,"S",24,24,24,NA
+"818","8: Shallow Footslopes",14,"SLN",0.7,0.7,0.7,NA
+"819","8: Shallow Footslopes",15,"Achnatherum.B",2.7,2.7,2.7,NA
+"820","8: Shallow Footslopes",15,"Artemisia.F",0.7,0.7,0.7,NA
+"821","8: Shallow Footslopes",15,"Artemisia.frigida",4.7,4.7,4.7,NA
+"822","8: Shallow Footslopes",15,"Artemisia.tridentata",7.3,7.3,7.3,NA
+"823","8: Shallow Footslopes",15,"Bouteloua.B",5.3,5.3,5.3,NA
+"824","8: Shallow Footslopes",15,"Elymus.B",12.7,12.7,12.7,NA
+"825","8: Shallow Footslopes",15,"Elymus.R",6,6,6,NA
+"826","8: Shallow Footslopes",15,"Gap2",14.3,14.3,14.3,NA
+"827","8: Shallow Footslopes",15,"Gutierrezia",1.3,1.3,1.3,NA
+"828","8: Shallow Footslopes",15,"Hesperostipa.B",6,6,6,NA
+"829","8: Shallow Footslopes",15,"Kraschenninikovia.",3.3,3.3,3.3,NA
+"830","8: Shallow Footslopes",15,"Linum",0.7,0.7,0.7,NA
+"831","8: Shallow Footslopes",15,"Nox",12,12,12,NA
+"832","8: Shallow Footslopes",15,"S",19.3,19.3,19.3,NA
+"833","8: Shallow Footslopes",15,"SLN",1.3,1.3,1.3,NA
+"834","8: Shallow Footslopes",15,"Sphaeralcea",1.3,1.3,1.3,NA
+"835","8: Shallow Footslopes",15,"Sporobolus.B",2.7,2.7,2.7,NA
+"836","8: Shallow Footslopes",19,"Achnatherum.B",1.3,0,4,1.9
+"837","8: Shallow Footslopes",19,"Artemisia.tridentata",1.5,0,5.3,2.6
+"838","8: Shallow Footslopes",19,"Atriplex",1.2,0,4.7,2.3
+"839","8: Shallow Footslopes",19,"Blepharoneuron.B",1,0,4,2
+"840","8: Shallow Footslopes",19,"Bouteloua.B",18.2,7.3,28.7,9.2
+"841","8: Shallow Footslopes",19,"Elymus.B",8.3,5.3,15.3,4.7
+"842","8: Shallow Footslopes",19,"Elymus.R",5.2,0,18.7,9
+"843","8: Shallow Footslopes",19,"Ericameria",0.8,0,2,1
+"844","8: Shallow Footslopes",19,"Eriogonum",0.2,0,0.7,0.3
+"845","8: Shallow Footslopes",19,"Festuca.B",2.7,0,9.3,4.5
+"846","8: Shallow Footslopes",19,"Gap2",26.1,15.3,40.5,11.5
+"847","8: Shallow Footslopes",19,"Gutierrezia",1.5,0,2.7,1.4
+"848","8: Shallow Footslopes",19,"Hesperostipa.B",0.2,0,0.7,0.3
+"849","8: Shallow Footslopes",19,"Heterotheca",0.3,0,1.3,0.7
+"850","8: Shallow Footslopes",19,"Hymenoxys",0.3,0,1.3,0.7
+"851","8: Shallow Footslopes",19,"Juniperus.monosperma",1.3,0,5.3,2.7
+"852","8: Shallow Footslopes",19,"Koeleria.B",1.3,0,4,1.9
+"853","8: Shallow Footslopes",19,"Nox",3.2,0,12.7,6.3
+"854","8: Shallow Footslopes",19,"Penstemon",0.8,0,3.3,1.7
+"855","8: Shallow Footslopes",19,"Pinus.edulis",2.5,0,4,1.8
+"856","8: Shallow Footslopes",19,"Ribes",0.3,0,0.7,0.4
+"857","8: Shallow Footslopes",19,"S",10.5,6.7,14.7,3.3
+"858","8: Shallow Footslopes",19,"Sedge",0.5,0,2,1
+"859","8: Shallow Footslopes",19,"SLN",2.3,0,4.7,2.3
+"860","8: Shallow Footslopes",19,"Sporobolus.B",5.3,0,18.7,8.9
+"861","9: Deep Footslopes",1,"Artemisia.tridentata",24.7,24.7,24.7,NA
+"862","9: Deep Footslopes",1,"Bouteloua.B",26,26,26,NA
+"863","9: Deep Footslopes",1,"Elymus.B",0.7,0.7,0.7,NA
+"864","9: Deep Footslopes",1,"Elymus.R",12,12,12,NA
+"865","9: Deep Footslopes",1,"Gap2",11.9,11.9,11.9,NA
+"866","9: Deep Footslopes",1,"Gutierrezia",2,2,2,NA
+"867","9: Deep Footslopes",1,"Muhlenbergia.B",0.7,0.7,0.7,NA
+"868","9: Deep Footslopes",1,"S",20.7,20.7,20.7,NA
+"869","9: Deep Footslopes",2,"Achnatherum.B",1.2,0,2.7,1.1
+"870","9: Deep Footslopes",2,"Artemisia.tridentata",29.3,24.7,32,3.3
+"871","9: Deep Footslopes",2,"Bouteloua.B",9.2,6,13.3,3.1
+"872","9: Deep Footslopes",2,"Chrysothamnus",1.5,0,6,3
+"873","9: Deep Footslopes",2,"Elymus.B",1.8,0,4,1.8
+"874","9: Deep Footslopes",2,"Elymus.R",1,0,4,2
+"875","9: Deep Footslopes",2,"Eriogonum",0.2,0,0.7,0.3
+"876","9: Deep Footslopes",2,"Gap2",28.2,16.6,35.4,8.8
+"877","9: Deep Footslopes",2,"Hesperostipa.B",0.5,0,2,1
+"878","9: Deep Footslopes",2,"Hymenoxys",0.8,0,2,1
+"879","9: Deep Footslopes",2,"Juniperus.scopulorum",1,0,4,2
+"880","9: Deep Footslopes",2,"Koeleria.B",1,0,4,2
+"881","9: Deep Footslopes",2,"Pinus.edulis",9.8,0,17.3,7.8
+"882","9: Deep Footslopes",2,"Poa.B",3.3,0,13.3,6.7
+"883","9: Deep Footslopes",2,"S",17.5,14,22.7,4
+"884","9: Deep Footslopes",6,"Artemisia.tridentata",2.3,0,4.7,3.3
+"885","9: Deep Footslopes",6,"Bouteloua.B",3.7,2,5.3,2.4
+"886","9: Deep Footslopes",6,"Elymus.B",0.7,0.7,0.7,0
+"887","9: Deep Footslopes",6,"Eriogonum",0.7,0,1.3,0.9
+"888","9: Deep Footslopes",6,"Gap2",33.8,25.4,42.1,11.8
+"889","9: Deep Footslopes",6,"Gutierrezia",0.3,0,0.7,0.5
+"890","9: Deep Footslopes",6,"Juniperus.monosperma",4.7,0.7,8.7,5.7
+"891","9: Deep Footslopes",6,"Opuntia",0.3,0,0.7,0.5
+"892","9: Deep Footslopes",6,"Pinus.edulis",47,45.3,48.7,2.4
+"893","9: Deep Footslopes",6,"Poa.B",1,0,2,1.4
+"894","9: Deep Footslopes",6,"S",9.7,8,11.3,2.4
+"895","9: Deep Footslopes",6,"Yucca",0.7,0,1.3,0.9
+"896","9: Deep Footslopes",8,"Achnatherum.B",0.4,0,1.3,0.8
+"897","9: Deep Footslopes",8,"Artemisia.frigida",0.2,0,0.7,0.4
+"898","9: Deep Footslopes",8,"Artemisia.tridentata",16,5.3,22.7,9.3
+"899","9: Deep Footslopes",8,"Bouteloua.B",33.3,28.7,36,4.1
+"900","9: Deep Footslopes",8,"Elymus.B",1.3,0,2.7,1.3
+"901","9: Deep Footslopes",8,"Elymus.R",33.1,30,36.7,3.4
+"902","9: Deep Footslopes",8,"Erigeron",0.9,0,2,1
+"903","9: Deep Footslopes",8,"Gap2",12.3,9.1,17.2,4.3
+"904","9: Deep Footslopes",8,"Gutierrezia",4,2.7,4.7,1.2
+"905","9: Deep Footslopes",8,"Hymenoxys",0.2,0,0.7,0.4
+"906","9: Deep Footslopes",8,"Machaeranthera",0.2,0,0.7,0.4
+"907","9: Deep Footslopes",8,"Physaria",0.2,0,0.7,0.4
+"908","9: Deep Footslopes",8,"Poa.B",1.6,0,4.7,2.7
+"909","9: Deep Footslopes",8,"S",17.3,10.7,24,6.7
+"910","9: Deep Footslopes",8,"SLN",0.2,0,0.7,0.4
+"911","9: Deep Footslopes",8,"Sporobolus.B",1.1,0,2.7,1.4
+"912","9: Deep Footslopes",10,"Artemisia.frigida",0.7,0.7,0.7,NA
+"913","9: Deep Footslopes",10,"Artemisia.tridentata",23.3,23.3,23.3,NA
+"914","9: Deep Footslopes",10,"Astragalus",1.3,1.3,1.3,NA
+"915","9: Deep Footslopes",10,"Bouteloua.B",9.3,9.3,9.3,NA
+"916","9: Deep Footslopes",10,"Chrysothamnus",6,6,6,NA
+"917","9: Deep Footslopes",10,"Elymus.B",0.7,0.7,0.7,NA
+"918","9: Deep Footslopes",10,"Elymus.R",20.7,20.7,20.7,NA
+"919","9: Deep Footslopes",10,"Gap2",25.5,25.5,25.5,NA
+"920","9: Deep Footslopes",10,"Hymenoxys",1.3,1.3,1.3,NA
+"921","9: Deep Footslopes",10,"Machaeranthera",0.7,0.7,0.7,NA
+"922","9: Deep Footslopes",10,"Physaria",0.7,0.7,0.7,NA
+"923","9: Deep Footslopes",10,"S",25.3,25.3,25.3,NA
+"924","9: Deep Footslopes",19,"Achnatherum.B",17.3,17.3,17.3,NA
+"925","9: Deep Footslopes",19,"Atriplex",0.7,0.7,0.7,NA
+"926","9: Deep Footslopes",19,"Cercocarpus",0.7,0.7,0.7,NA
+"927","9: Deep Footslopes",19,"Elymus.B",12.7,12.7,12.7,NA
+"928","9: Deep Footslopes",19,"Elymus.R",1.3,1.3,1.3,NA
+"929","9: Deep Footslopes",19,"Ericameria",26.7,26.7,26.7,NA
+"930","9: Deep Footslopes",19,"Gap2",40.2,40.2,40.2,NA
+"931","9: Deep Footslopes",19,"Nox",0.7,0.7,0.7,NA
+"932","9: Deep Footslopes",19,"S",22,22,22,NA
+"933","9: Deep Footslopes",19,"SLN",1.3,1.3,1.3,NA
+"934","9: Deep Footslopes",19,"Sporobolus.B",4,4,4,NA
+"935","9: Deep Footslopes",19,"Yucca",0.7,0.7,0.7,NA
