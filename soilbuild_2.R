@@ -153,8 +153,11 @@ soil.data.table$PrimaryKey <- as.factor(soil.data.table$PrimaryKey)
 # Save output
 write.csv(soil.data.table, "soil.data.table.csv")
 
-###### ADD ADDITIONAL SOIL COVARIATES AND DERIVATIVE VARIABLES
-# Create standard depths for soil pits 
+
+
+
+
+###### ADD ADDITIONAL SOIL COVARIATES AND DERIVATIVES
 # First, convert effervescence classes to ordinal values
 soil.standards <- mutate(soil.data.table, OrdinalEffervescence = ifelse(Effer == "NE", 1,
                                                                         ifelse(Effer == "VS", 2,

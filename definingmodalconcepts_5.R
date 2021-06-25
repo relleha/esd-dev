@@ -2,7 +2,7 @@
 # modal concepts using fuzzy cluster analysis and ordination. 
 
 # Set working directory and load packages
-setwd("C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables")
+setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 library(tidyverse)
 library(vegan)
 library(cluster)
@@ -131,8 +131,8 @@ topmems<- inner_join(topmems, analysis.table)
 
 # Here, checking cluster 3 as the envfit vectors indicate that V3 should coincide with high cover of PIED
 clustercheck <- topmems %>%
-  filter(Cluster == "V3") %>%
-  select(ID:PrimaryKey, Pinus.edulis) 
+  filter(Cluster == "V10") %>%
+  select(ID:PrimaryKey, Kraschenninikovia.) 
 
 # Save to csv, once validated
 write.csv(topmems, "topmems.csv")
