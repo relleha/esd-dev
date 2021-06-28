@@ -102,7 +102,7 @@ colors <- c("darkseagreen4", "palevioletred1", "steelblue2", "darkseagreen1",  "
 ordiplot(vegPCA, main = "Fuzzy Clusters - Plant Abundance")
 stars(veg.fanny$membership, locatio = vegPCA, draw.segm = TRUE, add = TRUE, scale = FALSE, len = 0.12, 
       col.segments = colors)
-ordihull(vegPCA, veg.fanny$clustering, col = "gray")
+ordihull(vegPCA, veg.fanny$clustering, col = "black")
 ordispider(vegPCA, veg.fanny$clustering, col = "gray", label = T)
 # Vectors
 fit <- envfit(vegPCA, fg.foliar, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
