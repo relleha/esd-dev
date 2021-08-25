@@ -104,4 +104,56 @@ esconcepts <- filter(esconcepts, ESConcept != "NA")
 ggplot(esconcepts, aes(x = Eff15, y = ESConcept, fill = ESConcept)) +
   geom_density_ridges()
 
-x <- filter(esconcepts, ESConcept == "Gravelly Slopes")
+x <- filter(esconcepts, ESConcept == "Swale")
+# Remove plots in black sage
+esconcepts <- filter(esconcepts, ClusterGroup != "Black Sage")
+# Save csv
+write.csv(esconcepts, "esconcepts82521.csv")
+
+
+# Make summary tables
+esconcept.means <- esconcepts %>%
+  select(Abies:Yucca, S, Gap2, ESConcept, Cluster) %>%
+  gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(ESConcept, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(mean))
+
+esconcept.mins <- esconcepts %>%
+  select(Abies:Yucca, S, Gap2, ESConcept, Cluster) %>%
+  gather(Species, MinCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(ESConcept, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(min)) 
+  
+
+esconcept.maxs <- esconcepts %>%
+  select(Abies:Yucca, S, Gap2, ESConcept, Cluster) %>%
+  gather(Species, MaxCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(ESConcept, Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(max))
+
+# Join summary tables
+esconcept.summary <- esconcept.mins %>%
+  inner_join(esconcept.means) %>%
+  inner_join(esconcept.maxs) %>%
+  filter(MeanCover > 0 | MinCover > 0 | MaxCover > 0) %>%
+  mutate_if(is.numeric, round, digits = 2)
+
+# Write to csv
+write.csv(esconcept.summary, "esconcept.summary.82521.csv")
+
+# Pull species richness in
+sprich <- read.csv("sprich.csv")
+sprich.codes <- read.csv("sprich.codes.csv")
+
+sprich <- left_join(sprich, sprich.codes)
+sprich <- select(sprich, -X)
+
+concepts <- select(esconcepts, PrimaryKey, ESConcept, Cluster)
+
+sprich <- left_join(sprich, concepts)
+sprich <- filter(sprich, !is.na(ESConcept))
+# Write to csv
+write.csv(sprich, "sprich.esconcepts.82521.csv")

@@ -1,0 +1,403 @@
+ESConcept,Cluster,Species,MinCover,MeanCover,MaxCover
+Gravelly Slopes,1,Artemisia.tridentata,20,25,30
+Gravelly Slopes,1,Atriplex,0,0.33,0.67
+Gravelly Slopes,1,Bouteloua.B,27.33,33.33,39.33
+Gravelly Slopes,1,Elymus.B,2,2,2
+Gravelly Slopes,1,Elymus.R,0,1,2
+Gravelly Slopes,1,Gap2,4.04,12.7,21.36
+Gravelly Slopes,1,Gutierrezia,3.33,18.33,33.33
+Gravelly Slopes,1,Kraschenninikovia.,0,0.33,0.67
+Gravelly Slopes,1,Opuntia,0,0.67,1.33
+Gravelly Slopes,1,S,16,19.67,23.33
+Gravelly Slopes,2,Achnatherum.B,0,0.44,1.33
+Gravelly Slopes,2,Artemisia.tridentata,26,36.67,47.33
+Gravelly Slopes,2,Bouteloua.B,3.33,6.89,12
+Gravelly Slopes,2,Cercocarpus,0,0.67,2
+Gravelly Slopes,2,Echinocereus,0,0.22,0.67
+Gravelly Slopes,2,Elymus.B,0,0.22,0.67
+Gravelly Slopes,2,Elymus.R,0,3.78,9.33
+Gravelly Slopes,2,Ericameria,0,1.56,4.67
+Gravelly Slopes,2,Gap2,17.07,22.92,27.09
+Gravelly Slopes,2,Gutierrezia,0,0.44,1.33
+Gravelly Slopes,2,Hesperostipa.B,0,5.33,16
+Gravelly Slopes,2,Juniperus.monosperma,0,1.78,5.33
+Gravelly Slopes,2,Juniperus.scopulorum,0,0.44,1.33
+Gravelly Slopes,2,Opuntia,0,0.44,1.33
+Gravelly Slopes,2,Physaria,0,0.22,0.67
+Gravelly Slopes,2,Pinus.edulis,1.33,2.44,3.33
+Gravelly Slopes,2,Pleuraphis.B,0,1.11,3.33
+Gravelly Slopes,2,S,17.33,20.22,25.33
+Gravelly Slopes,2,Sphaeralcea,0,0.67,2
+Gravelly Slopes,2,Yucca,0,0.22,0.67
+Gravelly Slopes,3,Agropyron.B,0,0.83,3.33
+Gravelly Slopes,3,Artemisia.tridentata,18.67,21,22.67
+Gravelly Slopes,3,Bouteloua.B,0,5.17,10
+Gravelly Slopes,3,Chrysothamnus,0,1.33,5.33
+Gravelly Slopes,3,Elymus.B,0,1.67,2.67
+Gravelly Slopes,3,Ericameria,0,0.33,1.33
+Gravelly Slopes,3,Gap2,30.73,36.24,46.91
+Gravelly Slopes,3,Gutierrezia,0,5.33,9.33
+Gravelly Slopes,3,Muhlenbergia.B,0,0.17,0.67
+Gravelly Slopes,3,Opuntia,0,0.17,0.67
+Gravelly Slopes,3,Pleuraphis.B,0,0.33,1.33
+Gravelly Slopes,3,S,36,38.5,42.67
+Gravelly Slopes,3,SLN,0,0.83,2.67
+Gravelly Slopes,14,Artemisia.tridentata,4.67,4.67,4.67
+Gravelly Slopes,14,Bouteloua.B,33.33,33.33,33.33
+Gravelly Slopes,14,Elymus.B,2.67,2.67,2.67
+Gravelly Slopes,14,Gap2,6.82,6.82,6.82
+Gravelly Slopes,14,Gutierrezia,16,16,16
+Gravelly Slopes,14,Kraschenninikovia.,5.33,5.33,5.33
+Gravelly Slopes,14,Muhlenbergia.B,12,12,12
+Gravelly Slopes,14,S,20.67,20.67,20.67
+Gravelly Slopes,14,Sphaeralcea,1.33,1.33,1.33
+Limy Bench,4,Aristida.B,0,0.06,0.67
+Limy Bench,4,Artemisia.arbuscula,0,0.3,3.33
+Limy Bench,4,Artemisia.frigida,0,1.52,7.33
+Limy Bench,4,Atriplex,0,0.06,0.67
+Limy Bench,4,Bouteloua.B,4.67,17.76,30.67
+Limy Bench,4,Chrysothamnus,0,2.79,16.67
+Limy Bench,4,Elymus.B,0,6.73,14.67
+Limy Bench,4,Elymus.R,0,3.7,14.67
+Limy Bench,4,Ericameria,0,0.12,1.33
+Limy Bench,4,Gap2,4.04,12.36,23.27
+Limy Bench,4,Gutierrezia,0,2.24,8
+Limy Bench,4,Kraschenninikovia.,5.33,14.18,24.67
+Limy Bench,4,Muhlenbergia.B,0,1.94,7.33
+Limy Bench,4,Nox,0,1.15,12.67
+Limy Bench,4,Opuntia,0,0.06,0.67
+Limy Bench,4,Physaria,0,0.06,0.67
+Limy Bench,4,Piptatheropsis.B,0,0.12,0.67
+Limy Bench,4,S,12.67,22.61,32
+Limy Bench,4,SLN,0,0.24,2.67
+Limy Bench,4,Sporobolus.B,0,0.18,1.33
+Limy Bench,5,Achnatherum.B,0,0.04,0.67
+Limy Bench,5,Agropyron.B,0,0.18,2.67
+Limy Bench,5,Artemisia.frigida,0,4.71,23.33
+Limy Bench,5,Artemisia.tridentata,0,0.04,0.67
+Limy Bench,5,Atriplex,0,0.67,5.33
+Limy Bench,5,Bouteloua.B,0,6.09,18
+Limy Bench,5,Chrysothamnus,0,2.71,11.33
+Limy Bench,5,Elymus.B,0,4.84,20.67
+Limy Bench,5,Elymus.R,0,2.89,38
+Limy Bench,5,Gap2,4.92,18.04,36.35
+Limy Bench,5,Gutierrezia,0,3.16,12
+Limy Bench,5,Kraschenninikovia.,6,20.18,47.33
+Limy Bench,5,Muhlenbergia.B,0,1.91,7.33
+Limy Bench,5,Nox,0,0.09,0.67
+Limy Bench,5,Opuntia,0,0.04,0.67
+Limy Bench,5,Piptatheropsis.B,0,0.27,4
+Limy Bench,5,S,27.33,36.98,44.67
+Limy Bench,5,SLN,0,0.31,1.33
+Limy Bench,5,Sphaeralcea,0,0.22,1.33
+Limy Bench,5,Sporobolus.B,0,0.27,3.33
+Limy Bench,5,Tetradymia,0,0.09,1.33
+Limy Bench,13,Bouteloua.B,40,40,40
+Limy Bench,13,Chrysothamnus,6,6,6
+Limy Bench,13,Elymus.B,7.33,7.33,7.33
+Limy Bench,13,Elymus.R,11.33,11.33,11.33
+Limy Bench,13,Gap2,12.79,12.79,12.79
+Limy Bench,13,Gutierrezia,4.67,4.67,4.67
+Limy Bench,13,Kraschenninikovia.,2,2,2
+Limy Bench,13,S,10.67,10.67,10.67
+Limy Bench,13,Yucca,4,4,4
+Limy Bench,15,Artemisia.tridentata,0,3,6
+Limy Bench,15,Bouteloua.B,2.67,8.33,14
+Limy Bench,15,Elymus.B,0,3.33,6.67
+Limy Bench,15,Gap2,27.96,39.01,50.07
+Limy Bench,15,Gutierrezia,2,11.33,20.67
+Limy Bench,15,Kraschenninikovia.,0,2,4
+Limy Bench,15,Muhlenbergia.B,0,0.33,0.67
+Limy Bench,15,Nox,0.67,14.33,28
+Limy Bench,15,S,17.33,26.33,35.33
+Loamy,1,Artemisia.tridentata,37.33,37.33,37.33
+Loamy,1,Bouteloua.B,22,22,22
+Loamy,1,Elymus.B,12,12,12
+Loamy,1,Elymus.R,23.33,23.33,23.33
+Loamy,1,Gap2,12.1,12.1,12.1
+Loamy,1,Gutierrezia,3.33,3.33,3.33
+Loamy,1,Pleuraphis.B,0.67,0.67,0.67
+Loamy,1,S,9.33,9.33,9.33
+Loamy,1,SLN,9.33,9.33,9.33
+Loamy,2,Artemisia.tridentata,53.33,53.33,53.33
+Loamy,2,Bouteloua.B,0.67,0.67,0.67
+Loamy,2,Elymus.R,0.67,0.67,0.67
+Loamy,2,Gap2,34.44,34.44,34.44
+Loamy,2,Phacelia,0.67,0.67,0.67
+Loamy,2,S,37.33,37.33,37.33
+Loamy,2,SLN,2,2,2
+Loamy,3,Artemisia.tridentata,18.67,25.6,36
+Loamy,3,Atriplex,0,3.07,14.67
+Loamy,3,Bouteloua.B,0,6.4,18.67
+Loamy,3,Chrysothamnus,0,0.67,3.33
+Loamy,3,Elymus.B,0,0.8,2.67
+Loamy,3,Elymus.R,0,4.27,14.67
+Loamy,3,Gap2,5.32,22.66,38.45
+Loamy,3,Gutierrezia,0,3.73,9.33
+Loamy,3,Lepidium,0,0.13,0.67
+Loamy,3,Muhlenbergia.B,0,0.27,1.33
+Loamy,3,Opuntia,0,0.4,1.33
+Loamy,3,Phacelia,0,0.13,0.67
+Loamy,3,Pleuraphis.B,0,0.13,0.67
+Loamy,3,S,33.33,43.47,52.67
+Loamy,3,SLN,0,0.13,0.67
+Loamy,3,Sphaeralcea,0,0.13,0.67
+Loamy,3,Sporobolus.B,0,0.53,2.67
+Loamy,8,Artemisia.tridentata,18.67,18.67,18.67
+Loamy,8,Bouteloua.B,14.67,14.67,14.67
+Loamy,8,Elymus.R,18,18,18
+Loamy,8,Gap2,9.08,9.08,9.08
+Loamy,8,S,34.67,34.67,34.67
+Loamy,8,SLN,5.33,5.33,5.33
+Loamy,10,Artemisia.tridentata,4,6.67,9.33
+Loamy,10,Bouteloua.B,3.33,13.67,24
+Loamy,10,Elymus.R,22.67,27.33,32
+Loamy,10,Gap2,10.13,17.81,25.49
+Loamy,10,Gutierrezia,0,8,16
+Loamy,10,S,26,27.33,28.67
+Loamy,14,Artemisia.frigida,1.33,1.33,1.33
+Loamy,14,Artemisia.tridentata,12.67,12.67,12.67
+Loamy,14,Bouteloua.B,31.33,31.33,31.33
+Loamy,14,Chrysothamnus,0.67,0.67,0.67
+Loamy,14,Elymus.B,26.67,26.67,26.67
+Loamy,14,Elymus.R,1.33,1.33,1.33
+Loamy,14,Gap2,5.28,5.28,5.28
+Loamy,14,Gutierrezia,10.67,10.67,10.67
+Loamy,14,S,10.67,10.67,10.67
+Loamy,15,Achnatherum.B,2.67,2.67,2.67
+Loamy,15,Agropyron.B,5.33,5.33,5.33
+Loamy,15,Artemisia.frigida,18.67,18.67,18.67
+Loamy,15,Bouteloua.B,10,10,10
+Loamy,15,Elymus.B,6.67,6.67,6.67
+Loamy,15,Elymus.R,4.67,4.67,4.67
+Loamy,15,Gap2,12.73,12.73,12.73
+Loamy,15,Gutierrezia,8,8,8
+Loamy,15,S,37.33,37.33,37.33
+Loamy,15,SLN,4.67,4.67,4.67
+Loamy,15,Sphaeralcea,0.67,0.67,0.67
+Loamy,16,Agropyron.B,0,1.67,3.33
+Loamy,16,Artemisia.frigida,0,3.67,7.33
+Loamy,16,Artemisia.tridentata,3.33,5,6.67
+Loamy,16,Bouteloua.B,2.67,9.67,16.67
+Loamy,16,Elymus.B,0,0.33,0.67
+Loamy,16,Elymus.R,5.33,8,10.67
+Loamy,16,Gap2,36.52,38.53,40.53
+Loamy,16,Gutierrezia,2,7.67,13.33
+Loamy,16,Nox,0,0.33,0.67
+Loamy,16,S,30,46.33,62.67
+Loamy,16,SLN,0,1.33,2.67
+Malpais,11,Achnatherum.B,0.67,0.67,0.67
+Malpais,11,Artemisia.tridentata,0.67,0.67,0.67
+Malpais,11,Bouteloua.B,2.67,2.67,2.67
+Malpais,11,Elymus.B,16.67,16.67,16.67
+Malpais,11,Elymus.R,18.67,18.67,18.67
+Malpais,11,Gap2,48.6,48.6,48.6
+Malpais,11,Gutierrezia,10.67,10.67,10.67
+Malpais,11,Nox,9.33,9.33,9.33
+Malpais,11,S,17.33,17.33,17.33
+Malpais,11,SLN,0.67,0.67,0.67
+Malpais,11,Sphaeralcea,0.67,0.67,0.67
+Mountain Outwash,4,Atriplex,0.67,0.67,0.67
+Mountain Outwash,4,Bouteloua.B,16,16,16
+Mountain Outwash,4,Chrysothamnus,14.67,14.67,14.67
+Mountain Outwash,4,Elymus.B,33.33,33.33,33.33
+Mountain Outwash,4,Gap2,5.58,5.58,5.58
+Mountain Outwash,4,Kraschenninikovia.,20,20,20
+Mountain Outwash,4,S,8,8,8
+Mountain Outwash,8,Aristida.B,0.67,0.67,0.67
+Mountain Outwash,8,Artemisia.F,6.67,6.67,6.67
+Mountain Outwash,8,Atriplex,8,8,8
+Mountain Outwash,8,Bouteloua.B,31.33,31.33,31.33
+Mountain Outwash,8,Elymus.R,22,22,22
+Mountain Outwash,8,Gap2,7.51,7.51,7.51
+Mountain Outwash,8,Gutierrezia,6.67,6.67,6.67
+Mountain Outwash,8,Muhlenbergia.B,1.33,1.33,1.33
+Mountain Outwash,8,S,10,10,10
+Mountain Outwash,11,Achnatherum.B,0.67,0.67,0.67
+Mountain Outwash,11,Agropyron.B,4.67,4.67,4.67
+Mountain Outwash,11,Artemisia.tridentata,5.33,5.33,5.33
+Mountain Outwash,11,Bouteloua.B,5.33,5.33,5.33
+Mountain Outwash,11,Elymus.B,2.67,2.67,2.67
+Mountain Outwash,11,Elymus.R,26,26,26
+Mountain Outwash,11,Gap2,49.16,49.16,49.16
+Mountain Outwash,11,Machaeranthera,0.67,0.67,0.67
+Mountain Outwash,11,Nox,14.67,14.67,14.67
+Mountain Outwash,11,S,24,24,24
+Mountain Outwash,13,Artemisia.tridentata,0.62,0.62,0.62
+Mountain Outwash,13,Atriplex,2.5,2.5,2.5
+Mountain Outwash,13,Bouteloua.B,51.25,51.25,51.25
+Mountain Outwash,13,Elymus.B,2.5,2.5,2.5
+Mountain Outwash,13,Gap2,9.7,9.7,9.7
+Mountain Outwash,13,Gutierrezia,5,5,5
+Mountain Outwash,13,Nox,0.62,0.62,0.62
+Mountain Outwash,13,S,13.12,13.12,13.12
+Mountain Outwash,13,Sporobolus.B,0.62,0.62,0.62
+Mountain Outwash,14,Artemisia.tridentata,1.33,3.56,7.33
+Mountain Outwash,14,Atriplex,0,1.78,3.33
+Mountain Outwash,14,Bouteloua.B,25.33,30.89,35.33
+Mountain Outwash,14,Chrysothamnus,0,1.11,3.33
+Mountain Outwash,14,Elymus.B,0.67,3.78,8
+Mountain Outwash,14,Elymus.R,0,0.22,0.67
+Mountain Outwash,14,Ericameria,0,0.67,2
+Mountain Outwash,14,Eriogonum,0,0.22,0.67
+Mountain Outwash,14,Gap2,0,7.64,14.68
+Mountain Outwash,14,Gutierrezia,8.67,12,14
+Mountain Outwash,14,Hesperostipa.B,0,0.44,1.33
+Mountain Outwash,14,Kraschenninikovia.,0.67,0.67,0.67
+Mountain Outwash,14,Nox,0,3.11,9.33
+Mountain Outwash,14,S,21.33,28.44,38
+Mountain Outwash,14,SLN,0,0.22,0.67
+Mountain Outwash,14,Sphaeralcea,0,0.22,0.67
+Mountain Outwash,15,Artemisia.tridentata,0,2,4
+Mountain Outwash,15,Bouteloua.B,14,17.33,20.67
+Mountain Outwash,15,Chrysothamnus,0,0.33,0.67
+Mountain Outwash,15,Elymus.B,3.33,6.67,10
+Mountain Outwash,15,Elymus.R,0,0.67,1.33
+Mountain Outwash,15,Ericameria,0.67,1.67,2.67
+Mountain Outwash,15,Gap2,20.1,20.96,21.83
+Mountain Outwash,15,Gutierrezia,2.67,9,15.33
+Mountain Outwash,15,Kraschenninikovia.,2.67,2.67,2.67
+Mountain Outwash,15,S,20,30.33,40.67
+Mountain Outwash,15,Sphaeralcea,0,0.33,0.67
+Mountain Outwash,16,Artemisia.frigida,1.33,1.33,1.33
+Mountain Outwash,16,Atriplex,15.33,15.33,15.33
+Mountain Outwash,16,Bouteloua.B,7.33,7.33,7.33
+Mountain Outwash,16,Elymus.B,12.67,12.67,12.67
+Mountain Outwash,16,Elymus.R,1.33,1.33,1.33
+Mountain Outwash,16,Gap2,33.67,33.67,33.67
+Mountain Outwash,16,Gutierrezia,0.67,0.67,0.67
+Mountain Outwash,16,Kraschenninikovia.,2,2,2
+Mountain Outwash,16,S,50.67,50.67,50.67
+Mountain Outwash,16,SLN,0.67,0.67,0.67
+Stony Loam,1,Artemisia.tridentata,18.67,21.78,24
+Stony Loam,1,Bouteloua.B,15.33,21.11,30
+Stony Loam,1,Elymus.B,0,3.33,5.33
+Stony Loam,1,Elymus.R,0,0.22,0.67
+Stony Loam,1,Gap2,13.64,17.32,23.79
+Stony Loam,1,Gutierrezia,2,4.22,6
+Stony Loam,1,Opuntia,0,0.22,0.67
+Stony Loam,1,Pinus.edulis,0,0.22,0.67
+Stony Loam,1,Pleuraphis.B,0,4.44,13.33
+Stony Loam,1,S,21.33,26,28.67
+Stony Loam,1,SLN,0,4,12
+Stony Loam,2,Artemisia.tridentata,26,26,26
+Stony Loam,2,Bouteloua.B,17.33,17.33,17.33
+Stony Loam,2,Elymus.B,0.67,0.67,0.67
+Stony Loam,2,Elymus.R,3.33,3.33,3.33
+Stony Loam,2,Ericameria,0.67,0.67,0.67
+Stony Loam,2,Gap2,33.4,33.4,33.4
+Stony Loam,2,Gutierrezia,1.33,1.33,1.33
+Stony Loam,2,Pinus.edulis,7.33,7.33,7.33
+Stony Loam,2,S,30.67,30.67,30.67
+Stony Loam,3,Aristida.B,0,1.67,3.33
+Stony Loam,3,Artemisia.tridentata,17.33,19.67,22
+Stony Loam,3,Bouteloua.B,3.33,7.67,12
+Stony Loam,3,Chamaesyce,0,0.33,0.67
+Stony Loam,3,Elymus.B,0.67,2,3.33
+Stony Loam,3,Elymus.R,0,1.33,2.67
+Stony Loam,3,Eriogonum,0,0.67,1.33
+Stony Loam,3,Gap2,12.79,18.61,24.43
+Stony Loam,3,Gutierrezia,4,9,14
+Stony Loam,3,Hesperostipa.B,0,0.67,1.33
+Stony Loam,3,Pleuraphis.B,0,1.67,3.33
+Stony Loam,3,S,38.67,41,43.33
+Stony Loam,13,Artemisia.tridentata,14.67,14.67,14.67
+Stony Loam,13,Bouteloua.B,57.33,57.33,57.33
+Stony Loam,13,Elymus.B,14.67,14.67,14.67
+Stony Loam,13,Elymus.R,4.67,4.67,4.67
+Stony Loam,13,S,10,10,10
+Stony Loam,13,SLN,0.67,0.67,0.67
+Swale,8,Androsace,0.67,0.67,0.67
+Swale,8,Artemisia.tridentata,18.67,18.67,18.67
+Swale,8,Bouteloua.B,34,34,34
+Swale,8,Elymus.B,0.67,0.67,0.67
+Swale,8,Elymus.R,34,34,34
+Swale,8,Gap2,9.44,9.44,9.44
+Swale,8,Machaeranthera,7.33,7.33,7.33
+Swale,8,Phlox,0.67,0.67,0.67
+Swale,8,Physaria,4.67,4.67,4.67
+Swale,8,S,18.67,18.67,18.67
+Swale,8,SLN,0.67,0.67,0.67
+Swale,9,Artemisia.tridentata,0,7.11,15.33
+Swale,9,Bouteloua.B,2,3.11,4
+Swale,9,Chamaesyce,0,0.44,1.33
+Swale,9,Elymus.B,0,1.11,3.33
+Swale,9,Elymus.R,54.67,63.33,68.67
+Swale,9,Gap2,2.18,7.93,17.06
+Swale,9,Gutierrezia,0,1.11,2.67
+Swale,9,Nox,0,0.67,1.33
+Swale,9,S,14,16.22,18
+Swale,9,SLN,0,5.56,14.67
+Swale,9,Sphaeralcea,0,0.44,1.33
+Swale,10,Agropyron.B,0,0.33,1.33
+Swale,10,Artemisia.frigida,0,0.83,2
+Swale,10,Artemisia.tridentata,0,2.83,10.67
+Swale,10,Bouteloua.B,5.33,8.67,12
+Swale,10,Elymus.B,0,0.5,2
+Swale,10,Elymus.R,22,28.17,38
+Swale,10,Ericameria,0,0.83,3.33
+Swale,10,Gap2,7.32,22.74,41.22
+Swale,10,Gutierrezia,0,1.17,4
+Swale,10,Hesperostipa.B,0,1,4
+Swale,10,Pinus.edulis,0,0.33,1.33
+Swale,10,S,25.33,30.83,36
+Swale,10,SLN,0,1,4
+Swale,10,Sporobolus.B,0,0.17,0.67
+Swale,10,Tetradymia,0,0.33,1.33
+Swale,11,Artemisia.frigida,0.67,0.67,0.67
+Swale,11,Atriplex,2,2,2
+Swale,11,Bouteloua.B,5.33,5.33,5.33
+Swale,11,Elymus.B,0.67,0.67,0.67
+Swale,11,Elymus.R,12.67,12.67,12.67
+Swale,11,Gap2,53.73,53.73,53.73
+Swale,11,Kraschenninikovia.,0.67,0.67,0.67
+Swale,11,Nox,18,18,18
+Swale,11,S,43.33,43.33,43.33
+Swale,13,Artemisia.tridentata,0,3.78,10.67
+Swale,13,Atriplex,0,0.89,2.67
+Swale,13,Bouteloua.B,48.67,58.22,64.67
+Swale,13,Elymus.B,0,0.44,1.33
+Swale,13,Elymus.R,0,2.67,8
+Swale,13,Ericameria,0,6.44,19.33
+Swale,13,Gap2,4.12,5.16,5.72
+Swale,13,Gutierrezia,0,0.22,0.67
+Swale,13,Muhlenbergia.B,0,4.22,11.33
+Swale,13,Nox,0,2.67,8
+Swale,13,S,10,11.33,12
+Swale,13,SLN,0,0.44,1.33
+Swale,13,Sphaeralcea,0,0.67,2
+Swale,13,Sporobolus.B,0,0.44,1.33
+Swale,14,Artemisia.frigida,5.33,5.33,5.33
+Swale,14,Atriplex,2.67,2.67,2.67
+Swale,14,Bouteloua.B,37.33,37.33,37.33
+Swale,14,Elymus.B,0.67,0.67,0.67
+Swale,14,Elymus.R,5.33,5.33,5.33
+Swale,14,Gap2,10.84,10.84,10.84
+Swale,14,Gutierrezia,11.33,11.33,11.33
+Swale,14,S,31.33,31.33,31.33
+Swale,15,Artemisia.tridentata,2,2.33,2.67
+Swale,15,Atriplex,0,0.33,0.67
+Swale,15,Bouteloua.B,10.67,15.33,20
+Swale,15,Elymus.B,0,7,14
+Swale,15,Elymus.R,5.33,6,6.67
+Swale,15,Gap2,11.62,15.39,19.16
+Swale,15,Gutierrezia,2,3,4
+Swale,15,Nox,1.33,10.33,19.33
+Swale,15,S,26,27,28
+Swale,15,SLN,0.67,0.67,0.67
+Swale,15,Sphaeralcea,0,0.67,1.33
+Swale,16,Agropyron.B,0,3.78,10.67
+Swale,16,Artemisia.frigida,0,4,12
+Swale,16,Artemisia.tridentata,2,2.67,4
+Swale,16,Atriplex,0,5.11,15.33
+Swale,16,Bouteloua.B,0.67,6,15.33
+Swale,16,Elymus.B,0,0.22,0.67
+Swale,16,Elymus.R,0,7.11,15.33
+Swale,16,Ericameria,0,3.33,10
+Swale,16,Gap2,30.61,40.28,56.57
+Swale,16,Gutierrezia,0.67,1.56,2
+Swale,16,Kraschenninikovia.,0,0.67,1.33
+Swale,16,Muhlenbergia.B,0,0.67,2
+Swale,16,S,51.33,58.89,64.67
+Swale,16,SLN,0,0.89,2.67
+Swale,16,Sphaeralcea,0,0.22,0.67
