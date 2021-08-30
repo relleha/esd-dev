@@ -56,12 +56,12 @@ unique(sites.assigned$Slope_Shape)
 mesicalkplains <- filter(sites.assigned, SiteGroup == "1: Gorge Rim" | SiteGroup ==
                            "2: Mesic Alkaline Plains")
 mesicalkplains <- mesicalkplains %>%
-  mutate(ESConcept = ifelse(Slope > 4 & SurfaceFrags > 20 & GR > 30 | 
-                            SurfaceFrags > 20 & GR > 30 & Slope_Shape == "LV" |
-                            SurfaceFrags > 20 & GR > 30 & Slope_Shape == "CV" |
-                            SurfaceFrags > 20 & GR > 30 & Slope_Shape == "VV" |
-                            SurfaceFrags > 20 & GR > 30 & Slope_Shape == "VC" | 
-                            SurfaceFrags > 20 & GR > 30 & Slope_Shape == "VL", "Gravelly Slopes",
+  mutate(ESConcept = ifelse(Slope > 4 & SurfaceFrags > 20 & GR > 30 & MaxFrags > 34| 
+                            SurfaceFrags > 20 & Slope_Shape == "LV" & MaxFrags > 34|
+                            SurfaceFrags > 20 & Slope_Shape == "CV" & MaxFrags > 34|
+                            SurfaceFrags > 20 & Slope_Shape == "VV" & MaxFrags > 34|
+                            SurfaceFrags > 20 & Slope_Shape == "VC" & MaxFrags > 34| 
+                            SurfaceFrags > 20 & Slope_Shape == "VL"& MaxFrags > 34, "Gravelly Slopes",
                               ifelse(Slope < 5 & SurfaceFrags > 20, "Stony Loam",
                                 ifelse(SurfaceFrags < 20, "Loamy", "NA"))))
 
@@ -70,36 +70,46 @@ m.a.pl.summary <- select(mesicalkplains, PrimaryKey, PlotID, ESConcept, SiteGrou
                          Clay0:PSC, BR:GR)
 x <- filter(m.a.pl.summary, ESConcept == "NA")
 
-
+mesicloamy <- sites.assigned %>%
+  filter(SiteGroup == "5: Mesic Loamy Plains")
 mesicloamy <- sites.assigned %>%
   filter(SiteGroup == "5: Mesic Loamy Plains") %>%
   mutate(ESConcept = ifelse(Slope < 4 & MaxFrags < 15 & SandEst0 < 46 & SandEst15 < 46 &
                               SandEst30 < 46, "Swale",
-                                   ifelse(ElevationFT > 8000 & Slope > 4, "Foothill Loam", "NA")))
+                                   ifelse(Slope > 4, "Loamy", "NA")))
 m.l.summary <- select(mesicloamy, PrimaryKey, PlotID, ESConcept, SiteGroup, Cluster, 
                          ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
                          Clay0:PSC, BR:GR)
 x <- filter(m.l.summary, ESConcept == "NA")
+x <- filter(mesicloamy, ESConcept == "NA")
+
+
 
 frigidalk <- sites.assigned %>%
   filter(SiteGroup == "3: Frigid Alkaline Plains") %>%
-  mutate(ESConcept = ifelse(Eff0 > 3, "Limy Bench",
-                             ifelse(Eff0 < 4 & ElevationFT > 8000 & Frags0 > 30 & Frags15 > 30
-                                    & Frags30 > 30 & Frags60 > 30, "Mountain Outwash", "NA")))
+  mutate(ESConcept = ifelse(grepl("skeletal", PSC) | MaxFrags > 35, "Foothills 12-14", "Limy Bench"))
+
 f.alk.summary <- select(frigidalk, PrimaryKey, PlotID, ESConcept, SiteGroup, Cluster, 
-                                       ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
-                                       Clay0:PSC, BR:GR)
+                        ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
+                        Clay0:PSC, BR:GR)
 table(f.alk.summary$ESConcept)
 x <- filter(f.alk.summary, ESConcept == "NA")
 
+
+
 frigidloam <- sites.assigned %>%
   filter(SiteGroup == "6: Frigid Loamy Plains") %>%
-  mutate(ESConcept = ifelse(Slope < 4 & MaxFrags < 20, "Swale",
-                            ifelse(Slope > 4 & ElevationFT > 8000, "Foothill Loam",
-                                   ifelse(SurfaceFrags > 20 & Elevation < 8300, "Mountain Outwash", "NA"))))
+  mutate(ESConcept = ifelse(Slope < 4 & MaxFrags < 15 & SandEst0 < 46 & SandEst15 < 46
+                            & SandEst30 < 46, "Swale",
+                            ifelse(Slope > 3 & ElevationFT > 8000, "Foothill Loam",
+                                   ifelse(ElevationFT < 8400 & SandEst30 > SandEst0, "Loamy", "NA"))))
 f.l.summary <- select(frigidloam, PrimaryKey, PlotID, ESConcept, SiteGroup, Cluster, 
                         ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
                         Clay0:PSC, BR:GR)
+table(f.l.summary$ESConcept)
+x <- filter(f.l.summary, ESConcept == "NA")
+
+
 
 unique(sites.assigned$SiteGroup)
 malpais <- sites.assigned %>%
