@@ -1,0 +1,669 @@
+"","ESConcept","Cluster","Species","MinCover","MeanCover","MaxCover"
+"1","Basalt Hill",3,"Agropyron.B",3.33,3.33,3.33
+"2","Basalt Hill",3,"Artemisia.tridentata",20.67,20.67,20.67
+"3","Basalt Hill",3,"Bouteloua.B",2,2,2
+"4","Basalt Hill",3,"Elymus.B",2.67,2.67,2.67
+"5","Basalt Hill",3,"Gap2",33.93,33.93,33.93
+"6","Basalt Hill",3,"Gutierrezia",9.33,9.33,9.33
+"7","Basalt Hill",3,"Muhlenbergia.B",0.67,0.67,0.67
+"8","Basalt Hill",3,"Opuntia",0.67,0.67,0.67
+"9","Basalt Hill",3,"S",37.33,37.33,37.33
+"10","Basalt Hill",6,"Achnatherum.B",0.67,0.67,0.67
+"11","Basalt Hill",6,"Bouteloua.B",4,4,4
+"12","Basalt Hill",6,"Elymus.B",1.33,1.33,1.33
+"13","Basalt Hill",6,"Gap2",41.65,41.65,41.65
+"14","Basalt Hill",6,"Juniperus.monosperma",1.33,1.33,1.33
+"15","Basalt Hill",6,"Pinus.edulis",36,36,36
+"16","Basalt Hill",6,"Piptatheropsis.B",3.33,3.33,3.33
+"17","Basalt Hill",6,"S",12.67,12.67,12.67
+"18","Basalt Hill",14,"Artemisia.frigida",4,4,4
+"19","Basalt Hill",14,"Bouteloua.B",26.67,26.67,26.67
+"20","Basalt Hill",14,"Elymus.B",1.33,1.33,1.33
+"21","Basalt Hill",14,"Elymus.R",2.67,2.67,2.67
+"22","Basalt Hill",14,"Gap2",8.88,8.88,8.88
+"23","Basalt Hill",14,"Gutierrezia",10.67,10.67,10.67
+"24","Basalt Hill",14,"Pinus.edulis",3.33,3.33,3.33
+"25","Basalt Hill",14,"S",24,24,24
+"26","Basalt Hill",14,"SLN",0.67,0.67,0.67
+"27","Basalt Hill",15,"Bouteloua.B",14,14,14
+"28","Basalt Hill",15,"Elymus.B",3.33,3.33,3.33
+"29","Basalt Hill",15,"Elymus.R",1.33,1.33,1.33
+"30","Basalt Hill",15,"Ericameria",2.67,2.67,2.67
+"31","Basalt Hill",15,"Gap2",21.83,21.83,21.83
+"32","Basalt Hill",15,"Gutierrezia",15.33,15.33,15.33
+"33","Basalt Hill",15,"Kraschenninikovia.",2.67,2.67,2.67
+"34","Basalt Hill",15,"S",20,20,20
+"35","Foothills 12-14",4,"Artemisia.arbuscula",0,0.56,3.33
+"36","Foothills 12-14",4,"Artemisia.frigida",0,2,7.33
+"37","Foothills 12-14",4,"Atriplex",0,0.11,0.67
+"38","Foothills 12-14",4,"Bouteloua.B",11.33,17.11,30.67
+"39","Foothills 12-14",4,"Chrysothamnus",0,6,16.67
+"40","Foothills 12-14",4,"Elymus.B",0,9.33,33.33
+"41","Foothills 12-14",4,"Elymus.R",0,0.67,2.67
+"42","Foothills 12-14",4,"Ericameria",0,0.22,1.33
+"43","Foothills 12-14",4,"Gap2",5.58,9.84,12.33
+"44","Foothills 12-14",4,"Gutierrezia",0,1.89,4.67
+"45","Foothills 12-14",4,"Kraschenninikovia.",6,16.44,26.67
+"46","Foothills 12-14",4,"Muhlenbergia.B",0,1.89,7.33
+"47","Foothills 12-14",4,"Piptatheropsis.B",0,0.22,0.67
+"48","Foothills 12-14",4,"S",8,20.11,26.67
+"49","Foothills 12-14",4,"SLN",0,0.33,2
+"50","Foothills 12-14",4,"Sporobolus.B",0,0.44,2.67
+"51","Foothills 12-14",5,"Agropyron.B",0,0.53,2.67
+"52","Foothills 12-14",5,"Artemisia.frigida",0,5.6,23.33
+"53","Foothills 12-14",5,"Artemisia.tridentata",0,0.13,0.67
+"54","Foothills 12-14",5,"Atriplex",0,0.8,4
+"55","Foothills 12-14",5,"Bouteloua.B",2,6.13,10
+"56","Foothills 12-14",5,"Chrysothamnus",0,1.07,5.33
+"57","Foothills 12-14",5,"Elymus.B",2.67,8.53,20.67
+"58","Foothills 12-14",5,"Gap2",4.92,14.55,24.67
+"59","Foothills 12-14",5,"Gutierrezia",0,1.6,5.33
+"60","Foothills 12-14",5,"Kraschenninikovia.",12,19.07,26.67
+"61","Foothills 12-14",5,"Muhlenbergia.B",0,1.33,6
+"62","Foothills 12-14",5,"Nox",0,0.13,0.67
+"63","Foothills 12-14",5,"S",24.67,32.93,44.67
+"64","Foothills 12-14",5,"SLN",0,0.4,1.33
+"65","Foothills 12-14",5,"Sphaeralcea",0,0.27,0.67
+"66","Foothills 12-14",5,"Sporobolus.B",0,0.8,3.33
+"67","Foothills 12-14",14,"Artemisia.tridentata",2,3,4
+"68","Foothills 12-14",14,"Atriplex",0,1,2
+"69","Foothills 12-14",14,"Bouteloua.B",0,16,32
+"70","Foothills 12-14",14,"Elymus.B",0,1.33,2.67
+"71","Foothills 12-14",14,"Gap2",8.24,22.26,36.28
+"72","Foothills 12-14",14,"Gutierrezia",4,6.33,8.67
+"73","Foothills 12-14",14,"Kraschenninikovia.",0,0.33,0.67
+"74","Foothills 12-14",14,"Nox",0,4.67,9.33
+"75","Foothills 12-14",14,"Piptatheropsis.B",0,9.33,18.67
+"76","Foothills 12-14",14,"Psathyrostachus.B",0,10,20
+"77","Foothills 12-14",14,"S",22,30,38
+"78","Foothills 12-14",14,"SLN",0,0.33,0.67
+"79","Foothills 12-14",16,"Artemisia.frigida",1.33,1.33,1.33
+"80","Foothills 12-14",16,"Atriplex",15.33,15.33,15.33
+"81","Foothills 12-14",16,"Bouteloua.B",7.33,7.33,7.33
+"82","Foothills 12-14",16,"Elymus.B",12.67,12.67,12.67
+"83","Foothills 12-14",16,"Elymus.R",1.33,1.33,1.33
+"84","Foothills 12-14",16,"Gap2",33.67,33.67,33.67
+"85","Foothills 12-14",16,"Gutierrezia",0.67,0.67,0.67
+"86","Foothills 12-14",16,"Kraschenninikovia.",2,2,2
+"87","Foothills 12-14",16,"S",50.67,50.67,50.67
+"88","Foothills 12-14",16,"SLN",0.67,0.67,0.67
+"89","Gravelly Slopes",1,"Artemisia.tridentata",16.67,23.33,30
+"90","Gravelly Slopes",1,"Atriplex",0,0.33,0.67
+"91","Gravelly Slopes",1,"Bouteloua.B",16.67,22,27.33
+"92","Gravelly Slopes",1,"Chrysothamnus",0,1.33,2.67
+"93","Gravelly Slopes",1,"Elymus.B",2,5.33,8.67
+"94","Gravelly Slopes",1,"Elymus.R",0,1,2
+"95","Gravelly Slopes",1,"Gap2",21.36,25.56,29.76
+"96","Gravelly Slopes",1,"Gutierrezia",2,2.67,3.33
+"97","Gravelly Slopes",1,"S",23.33,24,24.67
+"98","Gravelly Slopes",2,"Achnatherum.B",0,0.67,1.33
+"99","Gravelly Slopes",2,"Artemisia.tridentata",26,31.33,36.67
+"100","Gravelly Slopes",2,"Bouteloua.B",3.33,4.33,5.33
+"101","Gravelly Slopes",2,"Cercocarpus",0,1,2
+"102","Gravelly Slopes",2,"Elymus.B",0,0.33,0.67
+"103","Gravelly Slopes",2,"Elymus.R",0,4.67,9.33
+"104","Gravelly Slopes",2,"Gap2",17.07,20.83,24.59
+"105","Gravelly Slopes",2,"Gutierrezia",0,0.67,1.33
+"106","Gravelly Slopes",2,"Hesperostipa.B",0,8,16
+"107","Gravelly Slopes",2,"Juniperus.monosperma",0,2.67,5.33
+"108","Gravelly Slopes",2,"Juniperus.scopulorum",0,0.67,1.33
+"109","Gravelly Slopes",2,"Physaria",0,0.33,0.67
+"110","Gravelly Slopes",2,"Pinus.edulis",2.67,3,3.33
+"111","Gravelly Slopes",2,"S",17.33,21.33,25.33
+"112","Gravelly Slopes",2,"Yucca",0,0.33,0.67
+"113","Gravelly Slopes",3,"Achnatherum.B",0,0.33,0.67
+"114","Gravelly Slopes",3,"Artemisia.tridentata",22.67,27,31.33
+"115","Gravelly Slopes",3,"Bouteloua.B",10,11.67,13.33
+"116","Gravelly Slopes",3,"Chrysothamnus",0,0.33,0.67
+"117","Gravelly Slopes",3,"Elymus.B",2.67,2.67,2.67
+"118","Gravelly Slopes",3,"Elymus.R",0,5,10
+"119","Gravelly Slopes",3,"Gap2",28.61,29.67,30.73
+"120","Gravelly Slopes",3,"Gutierrezia",0,4.67,9.33
+"121","Gravelly Slopes",3,"Oxytropis",0,0.67,1.33
+"122","Gravelly Slopes",3,"Pinus.edulis",0,0.33,0.67
+"123","Gravelly Slopes",3,"S",38,38.33,38.67
+"124","Gravelly Slopes",3,"SLN",0.67,0.67,0.67
+"125","Gravelly Slopes",13,"Artemisia.tridentata",0.62,0.62,0.62
+"126","Gravelly Slopes",13,"Atriplex",2.5,2.5,2.5
+"127","Gravelly Slopes",13,"Bouteloua.B",51.25,51.25,51.25
+"128","Gravelly Slopes",13,"Elymus.B",2.5,2.5,2.5
+"129","Gravelly Slopes",13,"Gap2",9.7,9.7,9.7
+"130","Gravelly Slopes",13,"Gutierrezia",5,5,5
+"131","Gravelly Slopes",13,"Nox",0.62,0.62,0.62
+"132","Gravelly Slopes",13,"S",13.12,13.12,13.12
+"133","Gravelly Slopes",13,"Sporobolus.B",0.62,0.62,0.62
+"134","Limy Bench",4,"Artemisia.frigida",0,6.67,22
+"135","Limy Bench",4,"Artemisia.tridentata",0,2.17,8.67
+"136","Limy Bench",4,"Bouteloua.B",4.67,11.83,14.67
+"137","Limy Bench",4,"Chrysothamnus",0,1.5,5.33
+"138","Limy Bench",4,"Elymus.B",3.33,6.67,10
+"139","Limy Bench",4,"Gap2",4.36,13.95,23.27
+"140","Limy Bench",4,"Gutierrezia",1.33,1.83,2.67
+"141","Limy Bench",4,"Kraschenninikovia.",6.67,14.17,22
+"142","Limy Bench",4,"Muhlenbergia.B",0,1.33,4
+"143","Limy Bench",4,"Opuntia",0,0.17,0.67
+"144","Limy Bench",4,"S",24,27.33,32
+"145","Limy Bench",4,"SLN",0,0.67,2.67
+"146","Limy Bench",4,"Sphaeralcea",0,0.5,2
+"147","Limy Bench",5,"Achnatherum.B",0,0.2,1.33
+"148","Limy Bench",5,"Artemisia.frigida",0,3.27,14
+"149","Limy Bench",5,"Atriplex",0,0.53,5.33
+"150","Limy Bench",5,"Bouteloua.B",0,6.07,18
+"151","Limy Bench",5,"Chrysothamnus",0,4.2,11.33
+"152","Limy Bench",5,"Elymus.B",0,3.73,9.33
+"153","Limy Bench",5,"Elymus.R",0,4.4,38
+"154","Limy Bench",5,"Gap2",7.08,18.92,29.32
+"155","Limy Bench",5,"Gutierrezia",0,4,12
+"156","Limy Bench",5,"Kraschenninikovia.",6,18.67,47.33
+"157","Limy Bench",5,"Lepidium",0,0.07,0.67
+"158","Limy Bench",5,"Muhlenbergia.B",0,2.2,7.33
+"159","Limy Bench",5,"Opuntia",0,0.07,0.67
+"160","Limy Bench",5,"Piptatheropsis.B",0,0.4,4
+"161","Limy Bench",5,"S",32.67,37.07,41.33
+"162","Limy Bench",5,"SLN",0,0.27,1.33
+"163","Limy Bench",5,"Sphaeralcea",0,0.2,1.33
+"164","Limy Bench",5,"Tetradymia",0,0.13,1.33
+"165","Limy Bench",8,"Artemisia.tridentata",0,5.67,11.33
+"166","Limy Bench",8,"Bouteloua.B",25.33,29,32.67
+"167","Limy Bench",8,"Chrysothamnus",0,3,6
+"168","Limy Bench",8,"Elymus.B",1.33,2,2.67
+"169","Limy Bench",8,"Elymus.R",13.33,17.67,22
+"170","Limy Bench",8,"Gap2",7.91,12.82,17.73
+"171","Limy Bench",8,"Kraschenninikovia.",0,3,6
+"172","Limy Bench",8,"Muhlenbergia.B",0,2.67,5.33
+"173","Limy Bench",8,"S",16.67,20,23.33
+"174","Limy Bench",8,"SLN",0,0.33,0.67
+"175","Limy Bench",10,"Artemisia.tridentata",11.33,13.33,15.33
+"176","Limy Bench",10,"Bouteloua.B",4.67,8,11.33
+"177","Limy Bench",10,"Chrysothamnus",0,0.33,0.67
+"178","Limy Bench",10,"Elymus.B",0.67,1.67,2.67
+"179","Limy Bench",10,"Elymus.R",18,22,26
+"180","Limy Bench",10,"Ericameria",0,0.67,1.33
+"181","Limy Bench",10,"Gap2",40.08,40.45,40.81
+"182","Limy Bench",10,"Gutierrezia",0,0.33,0.67
+"183","Limy Bench",10,"Opuntia",0,0.33,0.67
+"184","Limy Bench",10,"S",29.33,32.67,36
+"185","Limy Bench",10,"SLN",1.33,3,4.67
+"186","Limy Bench",10,"Sporobolus.B",0,0.33,0.67
+"187","Limy Bench",11,"Achnatherum.B",2,2,2
+"188","Limy Bench",11,"Agropyron.B",10,10,10
+"189","Limy Bench",11,"Artemisia.tridentata",9.33,9.33,9.33
+"190","Limy Bench",11,"Bouteloua.B",4,4,4
+"191","Limy Bench",11,"Elymus.R",12.67,12.67,12.67
+"192","Limy Bench",11,"Gap2",65.92,65.92,65.92
+"193","Limy Bench",11,"Nox",2,2,2
+"194","Limy Bench",11,"S",44.67,44.67,44.67
+"195","Limy Bench",11,"SLN",0.67,0.67,0.67
+"196","Limy Bench",11,"Sporobolus.B",0.67,0.67,0.67
+"197","Limy Bench",13,"Artemisia.tridentata",0.67,0.67,0.67
+"198","Limy Bench",13,"Atriplex",2.67,2.67,2.67
+"199","Limy Bench",13,"Bouteloua.B",64.67,64.67,64.67
+"200","Limy Bench",13,"Gap2",4.12,4.12,4.12
+"201","Limy Bench",13,"Gutierrezia",0.67,0.67,0.67
+"202","Limy Bench",13,"Muhlenbergia.B",11.33,11.33,11.33
+"203","Limy Bench",13,"Nox",8,8,8
+"204","Limy Bench",13,"S",10,10,10
+"205","Limy Bench",13,"SLN",1.33,1.33,1.33
+"206","Limy Bench",13,"Sphaeralcea",2,2,2
+"207","Limy Bench",14,"Artemisia.frigida",5.33,5.33,5.33
+"208","Limy Bench",14,"Atriplex",2.67,2.67,2.67
+"209","Limy Bench",14,"Bouteloua.B",37.33,37.33,37.33
+"210","Limy Bench",14,"Elymus.B",0.67,0.67,0.67
+"211","Limy Bench",14,"Elymus.R",5.33,5.33,5.33
+"212","Limy Bench",14,"Gap2",10.84,10.84,10.84
+"213","Limy Bench",14,"Gutierrezia",11.33,11.33,11.33
+"214","Limy Bench",14,"S",31.33,31.33,31.33
+"215","Limy Bench",15,"Artemisia.tridentata",0.67,7.11,14.67
+"216","Limy Bench",15,"Bouteloua.B",2.67,18.67,28.67
+"217","Limy Bench",15,"Chrysothamnus",0,2.89,8.67
+"218","Limy Bench",15,"Elymus.B",0,0.44,1.33
+"219","Limy Bench",15,"Gap2",33.52,39.72,50.07
+"220","Limy Bench",15,"Gutierrezia",0,0.67,2
+"221","Limy Bench",15,"Nox",0,10.22,28
+"222","Limy Bench",15,"Opuntia",0,0.22,0.67
+"223","Limy Bench",15,"S",34.67,35.56,36.67
+"224","Limy Bench",16,"Artemisia.frigida",0,3,6
+"225","Limy Bench",16,"Artemisia.tridentata",0,6.33,12.67
+"226","Limy Bench",16,"Atriplex",0,4,8
+"227","Limy Bench",16,"Bouteloua.B",2,4.33,6.67
+"228","Limy Bench",16,"Elymus.B",0,0.33,0.67
+"229","Limy Bench",16,"Elymus.R",6.67,7.33,8
+"230","Limy Bench",16,"Gap2",34.91,43.63,52.35
+"231","Limy Bench",16,"Gutierrezia",1.33,6,10.67
+"232","Limy Bench",16,"Kraschenninikovia.",0,1,2
+"233","Limy Bench",16,"Nox",0,0.33,0.67
+"234","Limy Bench",16,"S",34,49.33,64.67
+"235","Limy Bench",16,"SLN",0,0.33,0.67
+"236","Limy Bench",16,"Sphaeralcea",0,0.33,0.67
+"237","Limy Bench",20,"Achnatherum.B",6,6,6
+"238","Limy Bench",20,"Aristida.B",1.33,1.33,1.33
+"239","Limy Bench",20,"Artemisia.frigida",2,2,2
+"240","Limy Bench",20,"Artemisia.nova",24,24,24
+"241","Limy Bench",20,"Bouteloua.B",4,4,4
+"242","Limy Bench",20,"Chrysothamnus",2.67,2.67,2.67
+"243","Limy Bench",20,"Elymus.B",0.67,0.67,0.67
+"244","Limy Bench",20,"Eriogonum",2.67,2.67,2.67
+"245","Limy Bench",20,"Gap2",28.8,28.8,28.8
+"246","Limy Bench",20,"Gutierrezia",2,2,2
+"247","Limy Bench",20,"Kraschenninikovia.",4,4,4
+"248","Limy Bench",20,"S",21.33,21.33,21.33
+"249","Limy Bench",20,"Tetradymia",1.33,1.33,1.33
+"250","Loamy",1,"Artemisia.tridentata",37.33,37.33,37.33
+"251","Loamy",1,"Bouteloua.B",22,22,22
+"252","Loamy",1,"Elymus.B",12,12,12
+"253","Loamy",1,"Elymus.R",23.33,23.33,23.33
+"254","Loamy",1,"Gap2",12.1,12.1,12.1
+"255","Loamy",1,"Gutierrezia",3.33,3.33,3.33
+"256","Loamy",1,"Pleuraphis.B",0.67,0.67,0.67
+"257","Loamy",1,"S",9.33,9.33,9.33
+"258","Loamy",1,"SLN",9.33,9.33,9.33
+"259","Loamy",2,"Artemisia.tridentata",53.33,53.33,53.33
+"260","Loamy",2,"Bouteloua.B",0.67,0.67,0.67
+"261","Loamy",2,"Elymus.R",0.67,0.67,0.67
+"262","Loamy",2,"Gap2",34.44,34.44,34.44
+"263","Loamy",2,"Phacelia",0.67,0.67,0.67
+"264","Loamy",2,"S",37.33,37.33,37.33
+"265","Loamy",2,"SLN",2,2,2
+"266","Loamy",3,"Artemisia.tridentata",18.67,24.67,36
+"267","Loamy",3,"Atriplex",0,2.19,14.67
+"268","Loamy",3,"Bouteloua.B",0,6.1,18.67
+"269","Loamy",3,"Chrysothamnus",0,0.48,3.33
+"270","Loamy",3,"Elymus.B",0,0.57,2.67
+"271","Loamy",3,"Elymus.R",0,3.05,14.67
+"272","Loamy",3,"Gap2",5.32,25.56,50.71
+"273","Loamy",3,"Gutierrezia",0,5.71,18
+"274","Loamy",3,"Lepidium",0,0.1,0.67
+"275","Loamy",3,"Muhlenbergia.B",0,0.19,1.33
+"276","Loamy",3,"Opuntia",0,0.57,1.33
+"277","Loamy",3,"Phacelia",0,0.1,0.67
+"278","Loamy",3,"Pleuraphis.B",0,1.52,6
+"279","Loamy",3,"S",33.33,43.9,52.67
+"280","Loamy",3,"SLN",0,0.1,0.67
+"281","Loamy",3,"Sphaeralcea",0,0.1,0.67
+"282","Loamy",3,"Sporobolus.B",0,0.38,2.67
+"283","Loamy",8,"Agropyron.B",0,0.17,0.67
+"284","Loamy",8,"Aristida.B",0,0.17,0.67
+"285","Loamy",8,"Artemisia.F",0,1.67,6.67
+"286","Loamy",8,"Artemisia.tridentata",0,10,20
+"287","Loamy",8,"Atriplex",0,2,8
+"288","Loamy",8,"Bouteloua.B",14.67,32,57.33
+"289","Loamy",8,"Elymus.B",0,0.83,2.67
+"290","Loamy",8,"Elymus.R",18,28,40
+"291","Loamy",8,"Gap2",0,8.57,17.68
+"292","Loamy",8,"Gutierrezia",0,1.83,6.67
+"293","Loamy",8,"Muhlenbergia.B",0,0.5,1.33
+"294","Loamy",8,"S",7.33,19.5,34.67
+"295","Loamy",8,"SLN",0,3.33,6.67
+"296","Loamy",9,"Artemisia.tridentata",0,3.11,7.33
+"297","Loamy",9,"Bouteloua.B",2,5.78,8.67
+"298","Loamy",9,"Elymus.B",1.33,1.78,2
+"299","Loamy",9,"Elymus.R",34.67,48.67,58.67
+"300","Loamy",9,"Gap2",6.36,43.61,66.25
+"301","Loamy",9,"Nox",0,1.78,3.33
+"302","Loamy",9,"Opuntia",0,0.22,0.67
+"303","Loamy",9,"S",13.33,18,22.67
+"304","Loamy",9,"SLN",0,7.11,18.67
+"305","Loamy",9,"Sporobolus.B",0,0.22,0.67
+"306","Loamy",10,"Agropyron.B",0,0.67,1.33
+"307","Loamy",10,"Artemisia.tridentata",4,7.33,10.67
+"308","Loamy",10,"Bouteloua.B",2.67,3,3.33
+"309","Loamy",10,"Chrysothamnus",0,0.67,1.33
+"310","Loamy",10,"Elymus.B",0,2.67,5.33
+"311","Loamy",10,"Elymus.R",20.67,21.67,22.67
+"312","Loamy",10,"Gap2",10.13,21.87,33.6
+"313","Loamy",10,"Gutierrezia",16,21.67,27.33
+"314","Loamy",10,"Phlox",0,1,2
+"315","Loamy",10,"S",26,26.33,26.67
+"316","Loamy",10,"Sphaeralcea",0,0.33,0.67
+"317","Loamy",11,"Achnatherum.B",0,0.33,0.67
+"318","Loamy",11,"Agropyron.B",0,5.5,16.67
+"319","Loamy",11,"Artemisia.frigida",0,1.33,5.33
+"320","Loamy",11,"Artemisia.tridentata",0,3.5,8
+"321","Loamy",11,"Bouteloua.B",0,2.67,5.33
+"322","Loamy",11,"Chrysothamnus",0,0.83,3.33
+"323","Loamy",11,"Elymus.B",0,1.33,2.67
+"324","Loamy",11,"Elymus.R",14,20,26
+"325","Loamy",11,"Gap2",49.16,56.11,62.29
+"326","Loamy",11,"Gutierrezia",0,1.17,3.33
+"327","Loamy",11,"Machaeranthera",0,0.17,0.67
+"328","Loamy",11,"Nox",0,5.83,14.67
+"329","Loamy",11,"Psathyrostachus.B",0,2.17,8.67
+"330","Loamy",11,"S",24,26.17,31.33
+"331","Loamy",11,"SLN",0,1.17,4.67
+"332","Loamy",11,"Sphaeralcea",0,0.33,1.33
+"333","Loamy",11,"Sporobolus.B",0,0.83,3.33
+"334","Loamy",14,"Artemisia.tridentata",7.33,12,16.67
+"335","Loamy",14,"Atriplex",0,1.67,3.33
+"336","Loamy",14,"Bouteloua.B",21.33,23.33,25.33
+"337","Loamy",14,"Chrysothamnus",0,6.67,13.33
+"338","Loamy",14,"Elymus.B",0.67,6,11.33
+"339","Loamy",14,"Elymus.R",0,2.67,5.33
+"340","Loamy",14,"Gap2",0,7.34,14.68
+"341","Loamy",14,"Gutierrezia",4,8.67,13.33
+"342","Loamy",14,"Hesperostipa.B",0,0.67,1.33
+"343","Loamy",14,"Kraschenninikovia.",0,0.33,0.67
+"344","Loamy",14,"S",11.33,16.33,21.33
+"345","Loamy",14,"SLN",0,0.33,0.67
+"346","Loamy",14,"Sphaeralcea",0,0.33,0.67
+"347","Loamy",15,"Achnatherum.B",0,0.67,2.67
+"348","Loamy",15,"Agropyron.B",0,8,26.67
+"349","Loamy",15,"Artemisia.frigida",0,4.67,18.67
+"350","Loamy",15,"Artemisia.tridentata",0,5.67,14.67
+"351","Loamy",15,"Atriplex",0,0.17,0.67
+"352","Loamy",15,"Bouteloua.B",6,13.33,20
+"353","Loamy",15,"Elymus.B",0,2,6.67
+"354","Loamy",15,"Elymus.R",4.67,5.5,6.67
+"355","Loamy",15,"Ericameria",0,0.17,0.67
+"356","Loamy",15,"Gap2",12.73,23.59,39.71
+"357","Loamy",15,"Gutierrezia",0,3.83,8
+"358","Loamy",15,"Nox",0,0.33,1.33
+"359","Loamy",15,"S",18.67,29.5,37.33
+"360","Loamy",15,"SLN",0,4.83,14
+"361","Loamy",15,"Sphaeralcea",0,0.5,1.33
+"362","Loamy",16,"Achnatherum.B",0,0.17,0.67
+"363","Loamy",16,"Agropyron.B",0,9.33,33.33
+"364","Loamy",16,"Artemisia.frigida",0,1.83,7.33
+"365","Loamy",16,"Artemisia.tridentata",2,5,8
+"366","Loamy",16,"Atriplex",0,3.83,15.33
+"367","Loamy",16,"Bouteloua.B",0.67,6.33,16.67
+"368","Loamy",16,"Elymus.B",0,0.67,2
+"369","Loamy",16,"Elymus.R",0.67,5.67,10.67
+"370","Loamy",16,"Ericameria",0,0.67,2.67
+"371","Loamy",16,"Gap2",27.96,40.4,56.57
+"372","Loamy",16,"Gutierrezia",0.67,4.5,13.33
+"373","Loamy",16,"Kraschenninikovia.",0,0.17,0.67
+"374","Loamy",16,"Nox",0,0.17,0.67
+"375","Loamy",16,"S",30,48,62.67
+"376","Loamy",16,"SLN",0,1.33,2.67
+"377","Loamy",16,"Sphaeralcea",0,0.5,1.33
+"378","Malpais",2,"Artemisia.tridentata",38.67,38.67,38.67
+"379","Malpais",2,"Bouteloua.B",4.67,4.67,4.67
+"380","Malpais",2,"Gap2",26.09,26.09,26.09
+"381","Malpais",2,"S",31.33,31.33,31.33
+"382","Malpais",3,"Artemisia.tridentata",22,22,22
+"383","Malpais",3,"Bouteloua.B",12,12,12
+"384","Malpais",3,"Elymus.B",0.67,0.67,0.67
+"385","Malpais",3,"Gap2",24.43,24.43,24.43
+"386","Malpais",3,"Gutierrezia",4,4,4
+"387","Malpais",3,"S",43.33,43.33,43.33
+"388","Malpais",4,"Artemisia.frigida",0,0.17,0.67
+"389","Malpais",4,"Bouteloua.B",13.33,18.5,26.67
+"390","Malpais",4,"Chrysothamnus",0,1.33,4
+"391","Malpais",4,"Elymus.B",4,8,14.67
+"392","Malpais",4,"Elymus.R",0,3.67,14.67
+"393","Malpais",4,"Gap2",4.04,8.26,13.8
+"394","Malpais",4,"Gutierrezia",0,0.5,0.67
+"395","Malpais",4,"Kraschenninikovia.",14.67,16.83,19.33
+"396","Malpais",4,"Muhlenbergia.B",0.67,1.67,4
+"397","Malpais",4,"Piptatheropsis.B",0,0.17,0.67
+"398","Malpais",4,"S",17.33,20.67,28
+"399","Malpais",4,"SLN",0,0.17,0.67
+"400","Malpais",4,"Sporobolus.B",0,0.33,1.33
+"401","Malpais",5,"Artemisia.frigida",2,2,2
+"402","Malpais",5,"Bouteloua.B",10.67,10.67,10.67
+"403","Malpais",5,"Elymus.B",2.67,2.67,2.67
+"404","Malpais",5,"Gap2",36.35,36.35,36.35
+"405","Malpais",5,"Kraschenninikovia.",30.67,30.67,30.67
+"406","Malpais",5,"S",44,44,44
+"407","Malpais",10,"Artemisia.tridentata",9.33,17,24.67
+"408","Malpais",10,"Bouteloua.B",10.67,17.33,24
+"409","Malpais",10,"Elymus.R",32,36.67,41.33
+"410","Malpais",10,"Erigeron",0,0.33,0.67
+"411","Malpais",10,"Gap2",25.49,29.37,33.24
+"412","Malpais",10,"Gutierrezia",0,1,2
+"413","Malpais",10,"S",28.67,30.67,32.67
+"414","Malpais",10,"Sphaeralcea",0,0.33,0.67
+"415","Malpais",11,"Achnatherum.B",0.67,0.67,0.67
+"416","Malpais",11,"Artemisia.tridentata",0.67,0.67,0.67
+"417","Malpais",11,"Bouteloua.B",2.67,2.67,2.67
+"418","Malpais",11,"Elymus.B",16.67,16.67,16.67
+"419","Malpais",11,"Elymus.R",18.67,18.67,18.67
+"420","Malpais",11,"Gap2",48.6,48.6,48.6
+"421","Malpais",11,"Gutierrezia",10.67,10.67,10.67
+"422","Malpais",11,"Nox",9.33,9.33,9.33
+"423","Malpais",11,"S",17.33,17.33,17.33
+"424","Malpais",11,"SLN",0.67,0.67,0.67
+"425","Malpais",11,"Sphaeralcea",0.67,0.67,0.67
+"426","Malpais",13,"Artemisia.tridentata",14.67,14.67,14.67
+"427","Malpais",13,"Bouteloua.B",57.33,57.33,57.33
+"428","Malpais",13,"Elymus.B",14.67,14.67,14.67
+"429","Malpais",13,"Elymus.R",4.67,4.67,4.67
+"430","Malpais",13,"S",10,10,10
+"431","Malpais",13,"SLN",0.67,0.67,0.67
+"432","Malpais",14,"Artemisia.frigida",0,0.67,1.33
+"433","Malpais",14,"Artemisia.tridentata",1.33,7,12.67
+"434","Malpais",14,"Bouteloua.B",31.33,33.33,35.33
+"435","Malpais",14,"Chrysothamnus",0.67,2,3.33
+"436","Malpais",14,"Elymus.B",8,17.33,26.67
+"437","Malpais",14,"Elymus.R",0.67,1,1.33
+"438","Malpais",14,"Ericameria",0,1,2
+"439","Malpais",14,"Eriogonum",0,0.33,0.67
+"440","Malpais",14,"Gap2",0,2.64,5.28
+"441","Malpais",14,"Gutierrezia",10.67,12.33,14
+"442","Malpais",14,"Kraschenninikovia.",0,0.33,0.67
+"443","Malpais",14,"S",10.67,18.33,26
+"444","Malpais",15,"Bouteloua.B",14,14,14
+"445","Malpais",15,"Elymus.B",6.67,6.67,6.67
+"446","Malpais",15,"Gap2",27.96,27.96,27.96
+"447","Malpais",15,"Gutierrezia",20.67,20.67,20.67
+"448","Malpais",15,"Kraschenninikovia.",4,4,4
+"449","Malpais",15,"Muhlenbergia.B",0.67,0.67,0.67
+"450","Malpais",15,"Nox",0.67,0.67,0.67
+"451","Malpais",15,"S",17.33,17.33,17.33
+"452","Rocky Foothills",6,"Achnatherum.B",0,0.22,1.33
+"453","Rocky Foothills",6,"Bouteloua.B",0,1.89,4.67
+"454","Rocky Foothills",6,"Elymus.B",0,0.11,0.67
+"455","Rocky Foothills",6,"Elymus.R",0,0.44,2.67
+"456","Rocky Foothills",6,"Eriogonum",0,0.11,0.67
+"457","Rocky Foothills",6,"Gap2",37.57,41.08,46.76
+"458","Rocky Foothills",6,"Juniperus.monosperma",0,0.11,0.67
+"459","Rocky Foothills",6,"Juniperus.scopulorum",0,1.44,4.67
+"460","Rocky Foothills",6,"Koeleria.B",0,1.11,4
+"461","Rocky Foothills",6,"Pinus.edulis",31.33,46.56,56
+"462","Rocky Foothills",6,"Piptatheropsis.B",0,2.11,12.67
+"463","Rocky Foothills",6,"Pleuraphis.B",0,0.22,1.33
+"464","Rocky Foothills",6,"S",11.33,14.67,17.33
+"465","Rocky Foothills",6,"Sporobolus.B",0,2.67,8.67
+"466","Rocky Foothills",7,"Achnatherum.B",0,1,2
+"467","Rocky Foothills",7,"Artemisia.tridentata",0,0.33,0.67
+"468","Rocky Foothills",7,"Bouteloua.B",6.67,8,9.33
+"469","Rocky Foothills",7,"Elymus.B",0,0.33,0.67
+"470","Rocky Foothills",7,"Elymus.R",0,1.67,3.33
+"471","Rocky Foothills",7,"Gap2",31.47,43.42,55.37
+"472","Rocky Foothills",7,"Juniperus.monosperma",0,9,18
+"473","Rocky Foothills",7,"Koeleria.B",0,0.67,1.33
+"474","Rocky Foothills",7,"Pinus.edulis",4,5.67,7.33
+"475","Rocky Foothills",7,"S",14.67,15.33,16
+"476","Rocky Foothills",7,"SLN",0,0.33,0.67
+"477","Rocky Foothills",8,"Artemisia.frigida",2.67,2.67,2.67
+"478","Rocky Foothills",8,"Bouteloua.B",18,18,18
+"479","Rocky Foothills",8,"Elymus.B",6,6,6
+"480","Rocky Foothills",8,"Elymus.R",35.33,35.33,35.33
+"481","Rocky Foothills",8,"Gap2",9.35,9.35,9.35
+"482","Rocky Foothills",8,"Gutierrezia",4.67,4.67,4.67
+"483","Rocky Foothills",8,"Hesperostipa.B",0.67,0.67,0.67
+"484","Rocky Foothills",8,"Juniperus.monosperma",1.33,1.33,1.33
+"485","Rocky Foothills",8,"Kraschenninikovia.",1.33,1.33,1.33
+"486","Rocky Foothills",8,"S",16,16,16
+"487","Rocky Foothills",8,"SLN",0.67,0.67,0.67
+"488","Rocky Foothills",13,"Bouteloua.B",43.33,43.33,43.33
+"489","Rocky Foothills",13,"Chrysothamnus",0.67,0.67,0.67
+"490","Rocky Foothills",13,"Elymus.R",13.33,13.33,13.33
+"491","Rocky Foothills",13,"Ericameria",0.67,0.67,0.67
+"492","Rocky Foothills",13,"Gutierrezia",12,12,12
+"493","Rocky Foothills",13,"S",15.33,15.33,15.33
+"494","Rocky Foothills",13,"Yucca",1.33,1.33,1.33
+"495","Rocky Foothills",14,"Artemisia.frigida",5.33,5.33,5.33
+"496","Rocky Foothills",14,"Artemisia.tridentata",1.33,1.33,1.33
+"497","Rocky Foothills",14,"Bouteloua.B",26.67,26.67,26.67
+"498","Rocky Foothills",14,"Elymus.B",6.67,6.67,6.67
+"499","Rocky Foothills",14,"Ericameria",1.33,1.33,1.33
+"500","Rocky Foothills",14,"Gap2",10.28,10.28,10.28
+"501","Rocky Foothills",14,"Gutierrezia",7.33,7.33,7.33
+"502","Rocky Foothills",14,"Juniperus.monosperma",1.33,1.33,1.33
+"503","Rocky Foothills",14,"Nox",0.67,0.67,0.67
+"504","Rocky Foothills",14,"Rhus",1.33,1.33,1.33
+"505","Rocky Foothills",14,"S",30,30,30
+"506","Rocky Foothills",14,"SLN",0.67,0.67,0.67
+"507","Rocky Foothills",19,"Achnatherum.B",4,4,4
+"508","Rocky Foothills",19,"Artemisia.tridentata",0.67,0.67,0.67
+"509","Rocky Foothills",19,"Bouteloua.B",22,22,22
+"510","Rocky Foothills",19,"Elymus.B",6.67,6.67,6.67
+"511","Rocky Foothills",19,"Ericameria",1.33,1.33,1.33
+"512","Rocky Foothills",19,"Eriogonum",0.67,0.67,0.67
+"513","Rocky Foothills",19,"Festuca.B",1.33,1.33,1.33
+"514","Rocky Foothills",19,"Gap2",40.55,40.55,40.55
+"515","Rocky Foothills",19,"Gutierrezia",2.67,2.67,2.67
+"516","Rocky Foothills",19,"Heterotheca",1.33,1.33,1.33
+"517","Rocky Foothills",19,"Hymenoxys",1.33,1.33,1.33
+"518","Rocky Foothills",19,"Koeleria.B",1.33,1.33,1.33
+"519","Rocky Foothills",19,"Penstemon",3.33,3.33,3.33
+"520","Rocky Foothills",19,"S",14.67,14.67,14.67
+"521","Rocky Foothills",19,"Sedge",2,2,2
+"522","Rocky Foothills",19,"SLN",0.67,0.67,0.67
+"523","Rocky Foothills",19,"Sporobolus.B",0.67,0.67,0.67
+"524","Rocky Foothills",20,"Atriplex",0.67,0.67,0.67
+"525","Rocky Foothills",20,"Bouteloua.B",6.67,6.67,6.67
+"526","Rocky Foothills",20,"Elymus.B",3.33,3.33,3.33
+"527","Rocky Foothills",20,"Elymus.R",8.67,8.67,8.67
+"528","Rocky Foothills",20,"Ericameria",2.67,2.67,2.67
+"529","Rocky Foothills",20,"Gap2",63.45,63.45,63.45
+"530","Rocky Foothills",20,"Gutierrezia",5.33,5.33,5.33
+"531","Rocky Foothills",20,"Kraschenninikovia.",2,2,2
+"532","Rocky Foothills",20,"Muhlenbergia.B",4,4,4
+"533","Rocky Foothills",20,"Nox",2.67,2.67,2.67
+"534","Rocky Foothills",20,"Opuntia",0.67,0.67,0.67
+"535","Rocky Foothills",20,"S",46.67,46.67,46.67
+"536","Rocky Foothills",20,"SLN",12,12,12
+"537","Rocky Foothills",20,"Yucca",0.67,0.67,0.67
+"538","Stony Loam",1,"Artemisia.tridentata",18.67,21.33,24
+"539","Stony Loam",1,"Bouteloua.B",15.33,25.67,39.33
+"540","Stony Loam",1,"Elymus.B",0,3,5.33
+"541","Stony Loam",1,"Elymus.R",0,0.17,0.67
+"542","Stony Loam",1,"Gap2",4.04,14,23.79
+"543","Stony Loam",1,"Gutierrezia",2,11.5,33.33
+"544","Stony Loam",1,"Kraschenninikovia.",0,0.17,0.67
+"545","Stony Loam",1,"Opuntia",0,0.5,1.33
+"546","Stony Loam",1,"Pinus.edulis",0,0.17,0.67
+"547","Stony Loam",1,"Pleuraphis.B",0,3.33,13.33
+"548","Stony Loam",1,"S",16,23.5,28.67
+"549","Stony Loam",1,"SLN",0,3,12
+"550","Stony Loam",2,"Artemisia.tridentata",26,26,26
+"551","Stony Loam",2,"Bouteloua.B",17.33,17.33,17.33
+"552","Stony Loam",2,"Elymus.B",0.67,0.67,0.67
+"553","Stony Loam",2,"Elymus.R",3.33,3.33,3.33
+"554","Stony Loam",2,"Ericameria",0.67,0.67,0.67
+"555","Stony Loam",2,"Gap2",33.4,33.4,33.4
+"556","Stony Loam",2,"Gutierrezia",1.33,1.33,1.33
+"557","Stony Loam",2,"Pinus.edulis",7.33,7.33,7.33
+"558","Stony Loam",2,"S",30.67,30.67,30.67
+"559","Stony Loam",3,"Aristida.B",0,1.67,3.33
+"560","Stony Loam",3,"Artemisia.tridentata",17.33,18,18.67
+"561","Stony Loam",3,"Bouteloua.B",0,1.67,3.33
+"562","Stony Loam",3,"Chamaesyce",0,0.33,0.67
+"563","Stony Loam",3,"Chrysothamnus",0,2.67,5.33
+"564","Stony Loam",3,"Elymus.B",0,1.67,3.33
+"565","Stony Loam",3,"Elymus.R",0,1.33,2.67
+"566","Stony Loam",3,"Ericameria",0,0.67,1.33
+"567","Stony Loam",3,"Eriogonum",0,0.67,1.33
+"568","Stony Loam",3,"Gap2",12.79,29.85,46.91
+"569","Stony Loam",3,"Gutierrezia",0,7,14
+"570","Stony Loam",3,"Hesperostipa.B",0,0.67,1.33
+"571","Stony Loam",3,"Pleuraphis.B",0,1.67,3.33
+"572","Stony Loam",3,"S",36,37.33,38.67
+"573","Stony Loam",14,"Artemisia.tridentata",4.67,4.67,4.67
+"574","Stony Loam",14,"Bouteloua.B",33.33,33.33,33.33
+"575","Stony Loam",14,"Elymus.B",2.67,2.67,2.67
+"576","Stony Loam",14,"Gap2",6.82,6.82,6.82
+"577","Stony Loam",14,"Gutierrezia",16,16,16
+"578","Stony Loam",14,"Kraschenninikovia.",5.33,5.33,5.33
+"579","Stony Loam",14,"Muhlenbergia.B",12,12,12
+"580","Stony Loam",14,"S",20.67,20.67,20.67
+"581","Stony Loam",14,"Sphaeralcea",1.33,1.33,1.33
+"582","Stony Loam",15,"Artemisia.tridentata",4,4,4
+"583","Stony Loam",15,"Bouteloua.B",20.67,20.67,20.67
+"584","Stony Loam",15,"Chrysothamnus",0.67,0.67,0.67
+"585","Stony Loam",15,"Elymus.B",10,10,10
+"586","Stony Loam",15,"Ericameria",0.67,0.67,0.67
+"587","Stony Loam",15,"Gap2",20.1,20.1,20.1
+"588","Stony Loam",15,"Gutierrezia",2.67,2.67,2.67
+"589","Stony Loam",15,"Kraschenninikovia.",2.67,2.67,2.67
+"590","Stony Loam",15,"S",40.67,40.67,40.67
+"591","Stony Loam",15,"Sphaeralcea",0.67,0.67,0.67
+"592","Swale",8,"Androsace",0.67,0.67,0.67
+"593","Swale",8,"Artemisia.tridentata",18.67,18.67,18.67
+"594","Swale",8,"Bouteloua.B",34,34,34
+"595","Swale",8,"Elymus.B",0.67,0.67,0.67
+"596","Swale",8,"Elymus.R",34,34,34
+"597","Swale",8,"Gap2",9.44,9.44,9.44
+"598","Swale",8,"Machaeranthera",7.33,7.33,7.33
+"599","Swale",8,"Phlox",0.67,0.67,0.67
+"600","Swale",8,"Physaria",4.67,4.67,4.67
+"601","Swale",8,"S",18.67,18.67,18.67
+"602","Swale",8,"SLN",0.67,0.67,0.67
+"603","Swale",9,"Artemisia.tridentata",0,7.11,15.33
+"604","Swale",9,"Bouteloua.B",2,3.11,4
+"605","Swale",9,"Chamaesyce",0,0.44,1.33
+"606","Swale",9,"Elymus.B",0,1.11,3.33
+"607","Swale",9,"Elymus.R",54.67,63.33,68.67
+"608","Swale",9,"Gap2",2.18,7.93,17.06
+"609","Swale",9,"Gutierrezia",0,1.11,2.67
+"610","Swale",9,"Nox",0,0.67,1.33
+"611","Swale",9,"S",14,16.22,18
+"612","Swale",9,"SLN",0,5.56,14.67
+"613","Swale",9,"Sphaeralcea",0,0.44,1.33
+"614","Swale",10,"Agropyron.B",0,0.27,1.33
+"615","Swale",10,"Artemisia.frigida",0,0.67,2
+"616","Swale",10,"Artemisia.tridentata",0,2.93,10.67
+"617","Swale",10,"Atriplex",0,0.13,0.67
+"618","Swale",10,"Bouteloua.B",0,6.93,12
+"619","Swale",10,"Elymus.B",0,0.67,2
+"620","Swale",10,"Elymus.R",22,30.27,38.67
+"621","Swale",10,"Ericameria",0,0.67,3.33
+"622","Swale",10,"Gap2",7.32,24.38,41.22
+"623","Swale",10,"Gutierrezia",0,0.93,4
+"624","Swale",10,"Hesperostipa.B",0,0.8,4
+"625","Swale",10,"Pinus.edulis",0,0.27,1.33
+"626","Swale",10,"S",20.67,28.8,36
+"627","Swale",10,"SLN",0,0.8,4
+"628","Swale",10,"Sporobolus.B",0,0.13,0.67
+"629","Swale",10,"Tetradymia",0,0.27,1.33
+"630","Swale",11,"Artemisia.frigida",0.67,0.67,0.67
+"631","Swale",11,"Atriplex",2,2,2
+"632","Swale",11,"Bouteloua.B",5.33,5.33,5.33
+"633","Swale",11,"Elymus.B",0.67,0.67,0.67
+"634","Swale",11,"Elymus.R",12.67,12.67,12.67
+"635","Swale",11,"Gap2",53.73,53.73,53.73
+"636","Swale",11,"Kraschenninikovia.",0.67,0.67,0.67
+"637","Swale",11,"Nox",18,18,18
+"638","Swale",11,"S",43.33,43.33,43.33
+"639","Swale",13,"Artemisia.tridentata",0,5.33,10.67
+"640","Swale",13,"Bouteloua.B",48.67,55,61.33
+"641","Swale",13,"Elymus.B",0,0.67,1.33
+"642","Swale",13,"Elymus.R",0,4,8
+"643","Swale",13,"Ericameria",0,9.67,19.33
+"644","Swale",13,"Gap2",5.64,5.68,5.72
+"645","Swale",13,"Muhlenbergia.B",0,0.67,1.33
+"646","Swale",13,"S",12,12,12
+"647","Swale",13,"Sporobolus.B",0,0.67,1.33
+"648","Swale",15,"Artemisia.tridentata",2.67,2.67,2.67
+"649","Swale",15,"Bouteloua.B",10.67,10.67,10.67
+"650","Swale",15,"Elymus.B",14,14,14
+"651","Swale",15,"Elymus.R",6.67,6.67,6.67
+"652","Swale",15,"Gap2",11.62,11.62,11.62
+"653","Swale",15,"Gutierrezia",4,4,4
+"654","Swale",15,"Nox",19.33,19.33,19.33
+"655","Swale",15,"S",26,26,26
+"656","Swale",15,"SLN",0.67,0.67,0.67
+"657","Swale",16,"Agropyron.B",0,5.33,10.67
+"658","Swale",16,"Artemisia.frigida",0,6,12
+"659","Swale",16,"Artemisia.tridentata",2,3,4
+"660","Swale",16,"Bouteloua.B",2,8.67,15.33
+"661","Swale",16,"Elymus.B",0,0.33,0.67
+"662","Swale",16,"Elymus.R",0,7.67,15.33
+"663","Swale",16,"Ericameria",0,5,10
+"664","Swale",16,"Gap2",30.61,32.14,33.67
+"665","Swale",16,"Gutierrezia",0.67,1.33,2
+"666","Swale",16,"Kraschenninikovia.",0,0.67,1.33
+"667","Swale",16,"Muhlenbergia.B",0,1,2
+"668","Swale",16,"S",51.33,58,64.67

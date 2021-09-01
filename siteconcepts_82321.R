@@ -38,15 +38,14 @@ sites.assigned <- subset(sites.assigned, !(sites.assigned$PrimaryKey %in% mtnmal
 # Shallows first
 shallows <- sites.assigned %>%
   filter(Depth < 55) %>%
-  mutate(ESConcept = ifelse(Slope < 4 & ElevationFT < 8000, "Malpais",
-                            ifelse(Slope > 3 & Eff0 > 3 & Frags0 > 15 & Frags15 > 15 &
-                                     Frags30 > 15, "Basalt Hill",
+  mutate(ESConcept = ifelse(Slope < 5 & ElevationFT < 8000, "Malpais",
+                            ifelse(Slope > 3 & Eff0 > 3 & MaxFrags > 15, "Basalt Hill",
                       ifelse(Slope > 3 & Eff0 < 4 & ElevationFT > 8000, "Rocky Foothills", "NA"))))
 shallows.summary <- select(shallows, PrimaryKey, PlotID, ESConcept, SiteGroup, Cluster, 
                          ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
                          Clay0:PSC, BR:GR)
 table(shallows$ESConcept)
-
+x <- filter(shallows.summary, ESConcept == "NA")
 sites.assigned <- subset(sites.assigned, !(sites.assigned$PrimaryKey %in% shallows$PrimaryKey))
 
 
@@ -56,38 +55,40 @@ unique(sites.assigned$Slope_Shape)
 mesicalkplains <- filter(sites.assigned, SiteGroup == "1: Gorge Rim" | SiteGroup ==
                            "2: Mesic Alkaline Plains")
 mesicalkplains <- mesicalkplains %>%
-  mutate(ESConcept = ifelse(Slope > 4 & SurfaceFrags > 20 & GR > 30 & MaxFrags > 34| 
-                            SurfaceFrags > 20 & Slope_Shape == "LV" & MaxFrags > 34|
-                            SurfaceFrags > 20 & Slope_Shape == "CV" & MaxFrags > 34|
-                            SurfaceFrags > 20 & Slope_Shape == "VV" & MaxFrags > 34|
-                            SurfaceFrags > 20 & Slope_Shape == "VC" & MaxFrags > 34| 
-                            SurfaceFrags > 20 & Slope_Shape == "VL"& MaxFrags > 34, "Gravelly Slopes",
-                              ifelse(Slope < 5 & SurfaceFrags > 20, "Stony Loam",
-                                ifelse(SurfaceFrags < 20, "Loamy", "NA"))))
+  mutate(ESConcept = ifelse(Slope > 4 & MaxFrags > 34| 
+                            SurfaceFrags > 15 & Slope_Shape == "LV" & MaxFrags > 34|
+                            SurfaceFrags > 15 & Slope_Shape == "CV" & MaxFrags > 34|
+                            SurfaceFrags > 15 & Slope_Shape == "VV" & MaxFrags > 34|
+                            SurfaceFrags > 15 & Slope_Shape == "VC" & MaxFrags > 34| 
+                            SurfaceFrags > 15 & Slope_Shape == "VL"& MaxFrags > 34, "Gravelly Slopes",
+                              ifelse(Slope < 5 & SurfaceFrags > 15, "Stony Loam",
+                                ifelse(SurfaceFrags < 16, "Loamy", "NA"))))
 
 m.a.pl.summary <- select(mesicalkplains, PrimaryKey, PlotID, ESConcept, SiteGroup, Cluster, 
                          ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
                          Clay0:PSC, BR:GR)
+table(m.a.pl.summary$ESConcept)
 x <- filter(m.a.pl.summary, ESConcept == "NA")
 
-mesicloamy <- sites.assigned %>%
-  filter(SiteGroup == "5: Mesic Loamy Plains")
+
 mesicloamy <- sites.assigned %>%
   filter(SiteGroup == "5: Mesic Loamy Plains") %>%
   mutate(ESConcept = ifelse(Slope < 4 & MaxFrags < 15 & SandEst0 < 46 & SandEst15 < 46 &
                               SandEst30 < 46, "Swale",
-                                   ifelse(Slope > 4, "Loamy", "NA")))
+                                   ifelse(Slope > 3 & MaxFrags < 35, "Loamy", 
+                                          ifelse(Slope > 4 & MaxFrags > 34, "Gravelly Slopes", "NA"))))
 m.l.summary <- select(mesicloamy, PrimaryKey, PlotID, ESConcept, SiteGroup, Cluster, 
                          ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
                          Clay0:PSC, BR:GR)
+table(m.l.summary$ESConcept)
 x <- filter(m.l.summary, ESConcept == "NA")
-x <- filter(mesicloamy, ESConcept == "NA")
+
 
 
 
 frigidalk <- sites.assigned %>%
   filter(SiteGroup == "3: Frigid Alkaline Plains") %>%
-  mutate(ESConcept = ifelse(grepl("skeletal", PSC) | MaxFrags > 35, "Foothills 12-14", "Limy Bench"))
+  mutate(ESConcept = ifelse(grepl("skeletal", PSC) | MaxFrags > 35, "Foothills 12-14", "Limy Bench", "NA"))
 
 f.alk.summary <- select(frigidalk, PrimaryKey, PlotID, ESConcept, SiteGroup, Cluster, 
                         ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
@@ -101,8 +102,7 @@ frigidloam <- sites.assigned %>%
   filter(SiteGroup == "6: Frigid Loamy Plains") %>%
   mutate(ESConcept = ifelse(Slope < 4 & MaxFrags < 15 & SandEst0 < 46 & SandEst15 < 46
                             & SandEst30 < 46, "Swale",
-                            ifelse(Slope > 3 & ElevationFT > 8000, "Foothill Loam",
-                                   ifelse(ElevationFT < 8400 & SandEst30 > SandEst0, "Loamy", "NA"))))
+                            ifelse(Slope > 3 & ElevationFT > 8000, "Foothill Loam", "Loamy")))
 f.l.summary <- select(frigidloam, PrimaryKey, PlotID, ESConcept, SiteGroup, Cluster, 
                         ClusterGroup, ElevationFT, Elevation, Slope, MLRA, SurfGR:Depth,
                         Clay0:PSC, BR:GR)
@@ -111,22 +111,11 @@ x <- filter(f.l.summary, ESConcept == "NA")
 
 
 
-unique(sites.assigned$SiteGroup)
-malpais <- sites.assigned %>%
-  filter(SiteGroup == "3: Frigid Alkaline Plains" | SiteGroup == "1: Gorge Rim" |
-           SiteGroup == "2: Mesic Alkaline Plains" | SiteGroup == "5: Mesic Loamy Plains" |
-           SiteGroup == "6: Frigid Loamy Plains") %>%
-  filter(Slope < 8 & Elevation < 8000 & Depth < 50)
-x <- filter(sites.assigned, BR > 0 & Depth < 51)
-x <- filter(esconcepts, PlotID == "Gravelly Loam - 53" | PlotID == "Guadalupe (South) 02" |
-              PlotID == "Gravelly Slopes - 34")
-
-
 
 
 
 # Join all groups
-esconcepts <- atcaerna %>%
+esconcepts <- shallows %>%
   rbind(mesicalkplains) %>%
   rbind(mesicloamy) %>%
   rbind(frigidalk) %>%
@@ -138,14 +127,14 @@ table(esconcepts$ESConcept)
 library(ggplot2)
 library(ggridges)
 esconcepts <- filter(esconcepts, ESConcept != "NA")
-ggplot(esconcepts, aes(x = Eff15, y = ESConcept, fill = ESConcept)) +
+ggplot(esconcepts, aes(x = Slope, y = ESConcept, fill = ESConcept)) +
   geom_density_ridges()
 
 x <- filter(esconcepts, ESConcept == "Swale")
 # Remove plots in black sage
 esconcepts <- filter(esconcepts, ClusterGroup != "Black Sage")
 # Save csv
-write.csv(esconcepts, "esconcepts82521.csv")
+write.csv(esconcepts, "esconcepts83121.csv")
 
 
 # Make summary tables
@@ -179,7 +168,7 @@ esconcept.summary <- esconcept.mins %>%
   mutate_if(is.numeric, round, digits = 2)
 
 # Write to csv
-write.csv(esconcept.summary, "esconcept.summary.82521.csv")
+write.csv(esconcept.summary, "esconcept.summary.83121.csv")
 
 # Pull species richness in
 sprich <- read.csv("sprich.csv")
@@ -192,5 +181,8 @@ concepts <- select(esconcepts, PrimaryKey, ESConcept, Cluster)
 
 sprich <- left_join(sprich, concepts)
 sprich <- filter(sprich, !is.na(ESConcept))
+sprich <- select(sprich, -PrimaryKey)
+sprich <- unique(sprich)
+sprich <- select(sprich, ESConcept, Cluster, Group, Species)
 # Write to csv
-write.csv(sprich, "sprich.esconcepts.82521.csv")
+write.csv(sprich, "sprich.esconcepts.83121.csv")
