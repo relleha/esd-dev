@@ -5,7 +5,7 @@
 
 # Set working directory
 # setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
-setwd("C:\\Users\\aheller\\Documents\\Analysis\\ESD-DEV-TOOL\\Tables")
+setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 
 # Install/load
 library(tidyverse)
@@ -140,7 +140,7 @@ litter <- litter %>%
 groundcover <- pct_cover_all_ground(lpi.tall.study, tall = TRUE, by_line = FALSE)
 # Spread to wide table 
 groundcover <- spread(groundcover, indicator, percent)
-# Choose indicators to keep
+C# Choose indicators to keep
 # Don't pull bare soil from this table; this S indicator is providing a value for bare soil whether or not 
 # plant cover was present
 # LMF uses code RF for rock fragments; AIM uses R; combine
@@ -148,6 +148,9 @@ groundcover <- select(groundcover, PrimaryKey, BR, R, RF, BY, CB, GR, ST)
 groundcover <- groundcover %>%
   mutate(R = ifelse(R == 0, RF, R)) %>%
   select(-RF)
+# Optional: cover table of moss, lichen crusts, cyanobacterial crusts (any hit)
+soilcrusts <- select(groundcover, PrimaryKey, CY, LC, M)
+write.csv(soilcrusts, "soilcrusts.csv")
 # Join cover indicators
 lpi.indicators <- bare.soil %>%
   left_join(litter) %>%
