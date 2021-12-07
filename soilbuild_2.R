@@ -4,7 +4,6 @@
 # This script should be run after definestudyarea.R and relies on definitions established within that script
 
 # Set working directory
-# setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 setwd("C:\\Users\\aheller\\Documents\\Analysis\\esd-dev\\Tables")
 
 # Install/load
@@ -382,12 +381,15 @@ particle.size.calc <- mutate(particle.size.calc, ClayMult = PercentClay * Horizo
                              FragMult = TotalFragments * HorizonThickness)
 # Sum these values
 particle.size.calc <- particle.size.calc %>%
-  group_by(PrimaryKey) %>%
-  mutate(WeightedClay = (sum(ClayMult))/Depth,
-         WeightedSand = (sum(SandMult))/Depth,
-         WeightedFrags = (sum(FragMult))/Depth) 
+  dplyr::group_by(PrimaryKey) %>%
+  dplyr::mutate(ClaySum = sum(ClayMult),
+                SandSum = sum(SandMult),
+                FragSum = sum(FragMult)) %>%
+  dplyr::mutate(WeightedClay = ClaySum/Depth,
+                WeightedSand = SandSum/Depth,
+                WeightedFrags = FragSum/Depth)
 # Round up to whole number
-particle.size.calc[12:14] <- round(particle.size.calc[12:14], 0)
+particle.size.calc[15:17] <- round(particle.size.calc[15:17], 0)
 # Subset to important variables, and collapse...we want just one value per plot
 particle.size.calc <- select(particle.size.calc, PrimaryKey, Depth, WeightedClay:WeightedFrags)
 particle.size.calc <- distinct(particle.size.calc)
@@ -406,10 +408,22 @@ particle.size.calc <- particle.size.calc %>%
                                                                                      ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay < 35 & WeightedClay > 17 & WeightedSand > 14, "fine-loamy",
                                                                                             ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay < 18 & WeightedSand > 15, "coarse-loamy",
                                                                                                    ifelse(WeightedFrags < 35 & Depth > 50 & WeightedClay < 18 & WeightedSand < 15, "coarse-silty", NA))))))))))))))
+# Assign simple PSCs
+particle.size.calc <- particle.size.calc %>%
+  mutate(PSC.ESD = ifelse(WeightedClay < 16 & WeightedSand > 69, "sandy",
+                          ifelse(WeightedClay < 36 & WeightedSand < 70, "loamy",
+                                 ifelse(WeightedClay > 35, "clayey", "unclassified"))))
+
 # Are any plots missing an assignment (classified to NA)? If so, why?
 missingdatacheck <- filter(particle.size.calc, is.na(PSC))
+# Bring sandy PSCs over from psc
+particle.size.calc <- dplyr::mutate(particle.size.calc, PSCS.COMB = ifelse(PSC == "sandy" |
+                                                                             PSC == "sandy-skeletal",
+                                                                           "sandy", PSC.ESD))
 # Just save selected variables
-pscs <- select(particle.size.calc, PrimaryKey, PSC)
+pscs <- select(particle.size.calc, PrimaryKey, PSC, PSC.ESD, PSCS.COMB)
+
+
 # Write to csv
 write.csv(pscs, "pscs.csv")
 

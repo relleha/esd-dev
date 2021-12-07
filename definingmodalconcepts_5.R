@@ -66,7 +66,8 @@ plot(fit, p.max = 0.05, col = "red")
 # First, create a matrix of environmental variables
 names(analysis.table)
 env <- select(analysis.table, Elevation, Slope, AvgPrecip, Depth, Clay15, Clay30, Eff0,
-              Eff15, TreatCat, PSC, PH_30cm)
+              Eff15, TreatCat, PSC, PSC.ESD, PSCS.COMB, PH_30cm)
+ordiplot(vegPCA, type = "text")
 fit <- envfit(vegPCA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 fit
 plot(fit, p.max = 0.05, col = "blue")
@@ -131,8 +132,8 @@ topmems<- inner_join(topmems, analysis.table)
 
 # Here, checking cluster 3 as the envfit vectors indicate that V3 should coincide with high cover of PIED
 clustercheck <- topmems %>%
-  filter(Cluster == "V10") %>%
-  select(ID:PrimaryKey, Kraschenninikovia.) 
+  filter(Cluster == "V14") %>%
+  select(ID:PrimaryKey, Bouteloua.B) 
 
 # Save to csv, once validated
 write.csv(topmems, "topmems.csv")
@@ -201,7 +202,7 @@ high.freq <- sprich.high %>%
   filter(Count > 0) %>%
   select(-Count) %>%
   group_by(Cluster, Group) %>%
-  summarize(Count = n()) %>%
+  dplyr::summarize(Count = n()) %>%
   mutate(Frequency = ifelse(Cluster == "V1" | Cluster == "V14" | Cluster == "V16", (Count*100)/6,
                             ifelse(Cluster == "V2" | Cluster == "V15", (Count*100)/11,
                                    ifelse(Cluster == "V3", (Count*100)/14,
@@ -233,6 +234,9 @@ plot(eff.fso, xlab = "Value", ylab = "Apparent")
 # FSO on predicted soil pH at 30 cm
 ph.fso <- fso(analysis.table$PH_30cm, fg.foliar.dist)
 plot(ph.fso, xlab = "Value", ylab = "Apparent")
+# FSO on rock frags
+frags.fso <- fso(analysis.table$Frags30, fg.foliar.dist)
+plot(frags.fso, xlab = "ValueFrags", ylab = "Apparent")
 # The following will run FSO on multiple variables
 # The correlations of each are displayed with summary() and a correlation matrix of the derived fuzzy sets
 # They can be plotted by name
