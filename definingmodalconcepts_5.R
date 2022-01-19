@@ -11,6 +11,14 @@ library(cluster)
 analysis.table <- read.csv("analysis.table.csv")
 analysis.table <- select(analysis.table, -X)
 
+# Modify standard depths for CART (updated 1/19/22)
+# Should revise in soilbuild script
+# Modify standard depths
+analysis.table <- analysis.table %>%
+  dplyr::mutate_at(.vars = vars(Clay0:Texture60),
+                   ~na_if(., 99))
+
+
 # NAs now omitted in "build analysis table"
 # Analyses can't handle NA values
 # If there are columns that have produced a lot of NAs that aren't desired for this part of the analysis, get rid of them
@@ -66,7 +74,7 @@ plot(fit, p.max = 0.05, col = "red")
 # First, create a matrix of environmental variables
 names(analysis.table)
 env <- select(analysis.table, Elevation, Slope, AvgPrecip, Depth, Clay15, Clay30, Eff0,
-              Eff15, TreatCat, PSC, PSC.ESD, PSCS.COMB, PH_30cm)
+              Eff15, TreatCat, PSC, PH_30cm)
 ordiplot(vegPCA, type = "text")
 fit <- envfit(vegPCA, env, perm = 999, na.rm = TRUE, choices = c(1, 2, 3))
 fit
@@ -132,8 +140,29 @@ topmems<- inner_join(topmems, analysis.table)
 
 # Here, checking cluster 3 as the envfit vectors indicate that V3 should coincide with high cover of PIED
 clustercheck <- topmems %>%
-  filter(Cluster == "V14") %>%
-  select(ID:PrimaryKey, Bouteloua.B) 
+  filter(Cluster == "V3") %>%
+  select(ID:PrimaryKey, Pinus.edulis) 
+
+# Rename clusters#Edited cluster numbers to use for spiders
+topmem.summary <- topmems %>%
+  dplyr::select(Abies:Yucca, S, Gap2, Cluster) %>%
+  gather(Species, MeanCover, Abies:Gap2, factor_key = FALSE) %>%
+  group_by(Cluster, Species) %>%
+  select_if(is.numeric) %>%
+  summarise_all(funs(mean)) %>%
+  filter(MeanCover > 0)
+# Sort by highest
+topmem.summary <- topmem.summary %>%
+  group_by(Cluster) %>%
+  arrange(desc(MeanCover), .by_group = TRUE)
+# Use lookup table to rename
+clusternames <- read.csv("clusternames.csv")
+# Join
+topmems <- dplyr::left_join(topmems, clusternames, by = "Cluster")
+
+
+
+
 
 # Save to csv, once validated
 write.csv(topmems, "topmems.csv")
