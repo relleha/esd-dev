@@ -17,3 +17,13 @@ high.mems <- read.csv("highmems.csv")
 high.mems <- high.mems %>%
   dplyr::mutate_at(.vars = vars(Clay0:Texture60),
                    ~na_if(., 99))
+
+
+
+unique(high.mems$PSC)
+
+pscs <- read.csv("pscs.csv")
+
+high.mems <- left_join(high.mems, pscs)
+high.mems <- select(high.mems, -X)
+write.csv(high.mems, "high.mems.12022.csv")
