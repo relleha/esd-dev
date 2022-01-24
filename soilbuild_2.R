@@ -202,7 +202,7 @@ soil.standards <- soil.standards %>%
          Frags30 = if_else(HorizonDepthUpper < 30 & 29 < HorizonDepthLower, TotalFragments, NA_integer_),
          Frags60 = if_else(HorizonDepthUpper < 60 & 59 < HorizonDepthLower, TotalFragments, NA_integer_))
 # Extract depth of each soil pit
-depth.restrict <- soil.data.table%>%
+depth.restrict <- soil.data.table %>%
   group_by(PrimaryKey) %>%
   slice(which.max(HorizonDepthLower)) %>%
   select(PrimaryKey, Depth = HorizonDepthLower)
@@ -414,6 +414,21 @@ particle.size.calc <- particle.size.calc %>%
                           ifelse(WeightedClay < 36 & WeightedSand < 70, "loamy",
                                  ifelse(WeightedClay > 35, "clayey", "unclassified"))))
 
+
+particle.size.calc <- particle.size.calc %>%
+  mutate(PSC.NRCS = ifelse(WeightedClay > 35 & WeightedClay < 61, "clayey fine",
+                           ifelse(WeightedClay > 60, "clayey very-fine",
+                                  ifelse(WeightedClay > 17 & WeightedClay < 36 & WeightedSand > 14, "fine-loamy",
+                                         ifelse(WeightedClay > 17 & WeightedClay < 36 & WeightedSand < 15, "fine-silty",
+                                                ifelse(WeightedClay < 18 & WeightedSand < 15, "course-silty",
+                                                       ifelse(WeightedClay < 18 & WeightedSand > 15, "coarse-loamy",
+                                                              ifelse(WeightedClay < 14 & WeightedSand > 69, "sandy", "unclassified"))))))))
+
+
+
+
+table(particle.size.calc$PSC.NRCS)
+
 # Are any plots missing an assignment (classified to NA)? If so, why?
 missingdatacheck <- filter(particle.size.calc, is.na(PSC))
 # Bring sandy PSCs over from psc
@@ -421,7 +436,7 @@ particle.size.calc <- dplyr::mutate(particle.size.calc, PSCS.COMB = ifelse(PSC =
                                                                              PSC == "sandy-skeletal",
                                                                            "sandy", PSC.ESD))
 # Just save selected variables
-pscs <- select(particle.size.calc, PrimaryKey, PSC, PSC.ESD, PSCS.COMB)
+pscs <- select(particle.size.calc, PrimaryKey, PSC, PSC.NRCS, PSC.ESD)
 
 
 # Write to csv
