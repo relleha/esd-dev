@@ -9,7 +9,7 @@ library(cluster)
 
 # Read in analysis.table, if not loaded
 analysis.table <- read.csv("analysis.table.csv")
-analysis.table <- select(analysis.table, -X)
+analysis.table <- dplyr::select(analysis.table, -X)
 
 # Modify standard depths for CART (updated 1/19/22)
 # Should revise in soilbuild script
@@ -30,7 +30,7 @@ analysis.table <- analysis.table %>%
 ## analysis.table <- na.omit(analysis.table)
 names(analysis.table)
 # Give each row an ID column (rownumber)
-analysis.table <- mutate(analysis.table, ID = rownames(analysis.table))
+analysis.table <- dplyr::mutate(analysis.table, ID = rownames(analysis.table))
 analysis.table$ID <- as.numeric(analysis.table$ID)
 
 
@@ -39,7 +39,7 @@ analysis.table$ID <- as.numeric(analysis.table$ID)
 # First convert foliar data to presence-absence and count occurence 
 # to eliminate functional groups present in only one plot
 fg.count <- analysis.table %>%
-  select(ID, Abies:Yucca, S, Gap2) %>%
+  dplyr::select(ID, Abies:Yucca, S, Gap2) %>%
   gather(key = "Species", value = "percent", Abies:Gap2) %>%
   mutate(percent = ifelse(percent == 0, 0, 1)) %>%
   filter(percent == 1) %>%
@@ -50,7 +50,7 @@ fg.count <- analysis.table %>%
 fg.foliar <- analysis.table %>%
   select(ID, Abies:Yucca, S, Gap2) 
 # Convert to tall table
-fg.foliar <-gather(fg.foliar, key = "Species", value = "Percent", Abies:Gap2)
+fg.foliar <- gather(fg.foliar, key = "Species", value = "Percent", Abies:Gap2)
 # Remote rows with NAs present
 fg.foliar <- na.omit(fg.foliar)
 # Subset to keep groups with count > 1
